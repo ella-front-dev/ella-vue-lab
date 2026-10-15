@@ -13,9 +13,10 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 ## 구조
 - `src/api/useAxios.js` → `src/composable/actions/*` → 화면. 응답 `{ code, msg, data }`, 성공 `0000`
 - `src/end-point/`: API 주소, `src/paths/routingPath.js`: 화면 주소, `src/routes/`: 라우터·가드
-- `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.expire()`, `__mock.reset()`
+- `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.bizCase(name)`, `__mock.expire()`, `__mock.reset()`
 - 화면: 메인, 로그인, 공고 목록·상세, 등록·수정(`/job/regist?jobId=`, 기업 회원만). 삭제는 상세에서
 - 기업 홈(`/biz/home`, 기업 회원만, 로그인 후 기본 이동): `pages/biz/BizHome.vue` + 영역별 `components/biz/home/`. API `/v1/biz/{company,summary,jobs,jobs/:id/repost,talents/recommend}`, `/v1/{notices,faqs}`. 아직 없는 화면으로 가는 버튼은 `showPreparing()`
+- 기업 홈 MSW 데이터: 공고(`mocks/db.js`)에 상품·결제·검수·예약·게재 일시·등록 경로·담당자·근무 지역·입금 정보, 회사·임시저장·이력서 원본은 `mocks/bizDb.js`. 판단용 API `/v1/biz/{drafts,resumes}`, `jobs?status=ALL&size=0`(전부), `POST jobs/:id/publish`(예약 공고 즉시 게재). 배너 등 상황은 콘솔 `__mock.bizCase('deposit')` (목록·설명은 `mocks/bizCase.js`, 저장 데이터는 그대로 두고 `/v1/biz/*` 응답만 바꾼다). 공고 데이터는 한 번 저장되면 그날 날짜로 굳으므로, 이 데이터가 추가되기 전에 저장했거나 날이 바뀌어 입금 기한·예약일이 지났으면 `__mock.reset()`
 - 기업 홈 로직: `src/composable/utils/biz-home/` 순수 함수(배너, 영업허가증, 최근 일자리, 일자리 탭, 컨설턴트, 인재, 코치마크, 메뉴 가드, 집계). 날짜는 `now`, 무작위는 `random`을 인자로 받는다. 미정 값은 `config.js`, 문구는 `messages.js`, 이동할 화면은 `targets.js`(없는 화면은 `null`). 테스트는 같은 폴더 `__tests__/`. 아직 화면에 연결하지 않음
 - 공고 상태(MSW): `OPEN` 진행 중, `WAIT` 대기, `CLOSED` 마감. 공개 목록에는 진행 중만. 예전에 저장된 MSW 데이터는 전부 진행 중으로 보이니 콘솔에서 `__mock.reset()`
 - 라우트 `meta.companyOnly`: 기업 회원만 (가드가 확인)

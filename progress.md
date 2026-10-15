@@ -11,7 +11,17 @@
 
 ## 다음 세션에서 이어갈 것
 - **순서 (2026-10-15 사용자 결정)**: front 공통 기준 정리 → **웹(front) 기능 구현 계획 작성·승인** → 구현 → mobile → admin
-- **기업 홈 로직 1단계 완료** (`feat/biz-home-logic`, 2026-10-15): 로직 명세(`_doc/plan/biz-home-logic-spec.md`)의 노출·판단 로직을 `apps/front/src/composable/utils/biz-home/` 순수 함수로. Vitest 0.34.6 + @vue/test-utils 2.4.6 + jsdom 22.1.0 추가(사용자 승인, npm 11.19.0으로 설치). 테스트 76개 통과(명세 §14 전부 + 경계값·날짜 보충), reviewer 차단 이슈 없음(날짜 null 처리·입금 기한·시간대 권장 반영), lint 0, build 성공
+- **▶ 다음: 기업 홈 3단계 화면 연결** (배너, 최근 일자리, 탭·대기 중 버튼, 컨설턴트, 인재, 집계, 코치마크). 지금 화면(`components/biz/home/*`)이 쓰는 옛 응답 필드(`consultant`, `certifiedUntil`, `products`, `talents/recommend`의 `maskedName` 등)는 3단계에서 화면을 바꾼 뒤 정리
+  - 3단계에서 함께: **로그인 화면에 테스트 ID/PW 미리 입력** (사용자 요청). 개발 모드(MSW)에서만, 빌드 결과물에는 들어가지 않게
+  - 화면 쪽 조립: `BannerContext`는 `company`(license·pendingPayments·promotions·coupons·passes) + `jobs?status=ALL&size=0` + 진행 중 공고의 `unreadCount` 합. 인재는 `resumes`의 `appliedIds`+`viewedIds`를 `excludeIds`로
+- **기업 홈 2단계 MSW 데이터 확장 완료** (`feat/biz-home-mock`, 2026-10-15): 기존 응답은 그대로 두고 필드·API만 더함
+  - 공고(`mocks/db.js`): 상품·결제·검수·예약·`postedAt`·등록 경로·담당자·근무 지역·입금 정보. 대기 공고는 biz01에 예약·입금 대기·무료 검수 전·후 4건, biz02에 경우 없음(UNKNOWN) 1건. 공개 목록·상세에서는 결제·담당자 항목을 뺌. 등록은 회사 지역, 재등록은 원래 공고 지역
+  - 회사·임시저장·이력서(`mocks/bizDb.js`, `COMPANIES`를 db.js에서 옮김): biz01 직접 가입·영업허가증 대상 아님·이용권·쿠폰·프로모션, biz02 가입 대행·영업허가증 신청. `products`는 이용권·쿠폰에서 계산
+  - API: `GET /v1/biz/drafts`, `GET /v1/biz/resumes`, `jobs?status=ALL&size=0`, `POST /v1/biz/jobs/:id/publish`(결제 완료 예약 대기만, 아니면 E409). `actions/useBiz.js`에 함수 추가(아직 화면에서 안 씀)
+  - 상황 바꾸기 `__mock.bizCase(name)` (`mocks/bizCase.js`): 배너 하나만 대상이 되는 13가지 + `no-jobs`·`first-job`·`recent-draft`. 저장 데이터는 그대로, `/v1/biz/*` 응답만 바꿈
+  - reviewer 차단 이슈 없음. 반영: 씨드 게재 시각을 그날 0시로(09시 전 `recent-draft`가 틀리던 문제), deposit 상황은 실제 입금 대기 공고 사용, reset 안내. 남겨 둔 것: `reregister`는 등록·시작·게재일만 옮김(종료일 그대로), 화면의 `products` 값이 이용권·쿠폰 기준으로 바뀜(biz01 쿠폰 4→2, biz02 열람권 3→0, 의도)
+  - 확인: 모든 상황 × biz01·biz02를 1단계 순수 함수에 넣어 의도한 배너 하나만 나오는지 node로 확인(스크립트는 커밋 안 함), 즉시 게재·재등록·공개 항목 숨김 확인. lint 0, 테스트 76 통과, build 성공, 결과물에 MSW 데이터 없음
+- **기업 홈 로직 1단계 완료** (`feat/biz-home-logic`, 2026-10-15, main 병합): 로직 명세(`_doc/plan/biz-home-logic-spec.md`)의 노출·판단 로직을 `apps/front/src/composable/utils/biz-home/` 순수 함수로. Vitest 0.34.6 + @vue/test-utils 2.4.6 + jsdom 22.1.0 추가(사용자 승인, npm 11.19.0으로 설치). 테스트 76개 통과(명세 §14 전부 + 경계값·날짜 보충), reviewer 차단 이슈 없음(날짜 null 처리·입금 기한·시간대 권장 반영), lint 0, build 성공
   - 계획 (사용자 승인): 1단계 순수 함수+테스트 → **2단계 MSW 데이터 확장**(공고 상품·결제·검수·예약·등록 경로·담당자·입금 정보, 임시저장, 영업허가증, 가입 방식, 이용권·쿠폰·프로모션, 이력서 원본·지원/열람 ID, 즉시 게재 API, 배너 시나리오) → 3단계 화면 연결(배너, 최근 일자리, 탭·대기 중 버튼, 컨설턴트, 인재, 집계, 코치마크) → 4단계 메뉴 가드(기업 메뉴만 연결, 메인 헤더 "회원 서비스"는 함수만)
   - 판단은 프론트 순수 함수, MSW는 원본 데이터만 (명세 방식). 이름 가리기는 명세의 `OO`
   - 미확정(⚠️) 항목 답변 자료는 아직 없음 → 명세 가정값으로 `config.js`에
