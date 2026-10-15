@@ -1,5 +1,6 @@
 import { http } from 'msw';
-import { CATEGORIES, deleteJob, findJob, findJobs, insertJob, updateJob } from '@/mocks/db.js';
+import { CATEGORIES, deleteJob, findJob, findJobs, insertJob, publicJob, updateJob } from '@/mocks/db.js';
+import { COMPANIES } from '@/mocks/bizDb.js';
 import { requireCompany } from '@/mocks/auth.js';
 import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
 
@@ -42,7 +43,7 @@ export const jobHandlers = [
     const countView = new URL(request.url).searchParams.get('edit') !== 'Y';
     const job = findJob(params.jobId, { countView });
     if (!job) return fail('E404', '공고를 찾을 수 없어요.');
-    return ok(job);
+    return ok(publicJob(job));
   }),
 
   http.post(`${P}/v1/jobs`, async ({ request }) => {
@@ -53,7 +54,8 @@ export const jobHandlers = [
     const body = await request.json();
     const invalid = validate(body);
     if (invalid) return invalid;
-    return ok({ jobId: insertJob(body, user.userId).jobId });
+    // 근무 지역은 회사 주소 지역으로
+    return ok({ jobId: insertJob({ ...body, area: COMPANIES[user.userId]?.area }, user.userId).jobId });
   }),
 
   http.put(`${P}/v1/jobs/:jobId`, async ({ request, params }) => {

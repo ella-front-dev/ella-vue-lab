@@ -5,18 +5,25 @@ import { bizHandlers } from '@/mocks/handlers/biz.js';
 import { boardHandlers } from '@/mocks/handlers/board.js';
 import { resetDb } from '@/mocks/db.js';
 import { SCENARIOS } from '@/mocks/scenario.js';
+import { BIZ_CASES } from '@/mocks/bizCase.js';
 
 /*
  * 개발 모드에서만 켜는 MSW. 브라우저 콘솔에서 쓰는 도구
  *  - __mock.scenario('empty')         : 시나리오 바꾸고 새로고침
  *  - __mock.expire()                  : 지금까지 받은 액세스 토큰을 만료
  *  - __mock.expire({ refresh: true }) : 리프레시 토큰까지 만료
- *  - __mock.reset()                   : 시나리오·토큰·데이터를 처음 상태로
+ *  - __mock.bizCase('deposit')        : 기업 홈 상황 바꾸고 새로고침 (목록은 mocks/bizCase.js)
+ *  - __mock.reset()                   : 시나리오·기업 홈 상황·토큰·데이터를 처음 상태로
  */
 const mockTools = {
   scenario(name = 'success') {
     if (!SCENARIOS.includes(name)) return console.warn(`[msw] 시나리오: ${SCENARIOS.join(', ')}`);
     localStorage.setItem('mswScenario', name);
+    location.reload();
+  },
+  bizCase(name = 'default') {
+    if (!Object.hasOwn(BIZ_CASES, name)) return console.warn(`[msw] 기업 홈 상황: ${Object.keys(BIZ_CASES).join(', ')}`);
+    localStorage.setItem('mswBizCase', name);
     location.reload();
   },
   expire({ refresh = false } = {}) {
@@ -25,7 +32,7 @@ const mockTools = {
     if (refresh) localStorage.setItem('mswRefreshExpireBefore', now);
   },
   reset() {
-    ['mswScenario', 'mswTokenTtl', 'mswExpireBefore', 'mswRefreshExpireBefore', 'mswRevoked'].forEach(key =>
+    ['mswScenario', 'mswBizCase', 'mswTokenTtl', 'mswExpireBefore', 'mswRefreshExpireBefore', 'mswRevoked'].forEach(key =>
       localStorage.removeItem(key),
     );
     resetDb();
