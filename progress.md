@@ -18,7 +18,9 @@
   - 정리: `/v1/biz/summary`·`talents/recommend` API·핸들러·`TALENTS`·`bizSummary`, 회사 응답의 `consultant`·`certifiedUntil`·`products` 삭제
   - 확인: lint 0, 테스트 76 통과, build 성공, reviewer 차단 이슈 없음(코치마크 재표시·키보드 반영)
   - **TODO 브라우저 확인 (사용자가 나중에)**: `__mock.reset()` 후 biz01·biz02로 `__mock.bizCase(...)` 상황별 배너·최근 일자리·탭 버튼(즉시 게재·입금 안내)·재등록·인재·코치마크, 로그인 미리 입력, `VITE_STYLE=private` 배치. 남긴 것: 임시저장 조회 실패 시 최근 공고가 임시저장을 빼고 보임, 다시 불러오면 배너·인재가 바뀜(무작위)
-- **▶ 다음: 4단계 메뉴 가드** (기업 메뉴만 연결, 메인 헤더 "회원 서비스"는 함수만)
+- **기업 홈 4단계 메뉴 가드 완료** (`feat/biz-home-guard`, 2026-10-16): `navGuard.js`에 `goMenu(router, menu, isLoggedIn)` 추가, 기업 헤더(`HeaderLayout.vue`) 메뉴 5개를 연결. 미로그인이면 `/auth/login?redirect=원래주소`(LoginPage의 `safeRedirect`와 같은 키). 아직 없는 화면(공고 관리·인재 검색·상품 관리·결제 내역)은 로그인 여부와 상관없이 `showPreparing()` (돌아갈 화면이 없어서, 사용자 승인). 메인 헤더 "회원 서비스"(`CONFIRM_LOGIN`, `MSG.loginConfirm`)는 화면에 연결하지 않고 함수·테스트만. 로고 링크·"공고 등록" 버튼은 범위 밖. lint 0, 테스트 81 통과, build 성공
+  - **TODO 브라우저 확인 (사용자가 나중에)**: 로그아웃 상태(또는 `__mock.expire()` 후)에서 기업 헤더 메뉴 클릭 → 로그인 화면 → 로그인 뒤 원래 화면으로 복귀, 준비 중 알림(로그인·미로그인 모두), 헤더 "홈" 선택 표시, `VITE_STYLE=private`에서 메뉴 버튼 모양(`:to` 링크에서 클릭 버튼으로 바뀜)
+- **▶ 다음**: 기업 홈 1~4단계 끝. 남은 것은 W2~W5(보류), admin, mobile — 사용자가 요청할 때
 - **기업 홈 2단계 MSW 데이터 확장 완료** (`feat/biz-home-mock`, 2026-10-15, main 병합): 기존 응답은 그대로 두고 필드·API만 더함
   - 공고(`mocks/db.js`): 상품·결제·검수·예약·`postedAt`·등록 경로·담당자·근무 지역·입금 정보. 대기 공고는 biz01에 예약·입금 대기·무료 검수 전·후 4건, biz02에 경우 없음(UNKNOWN) 1건. 공개 목록·상세에서는 결제·담당자 항목을 뺌. 등록은 회사 지역, 재등록은 원래 공고 지역
   - 회사·임시저장·이력서(`mocks/bizDb.js`, `COMPANIES`를 db.js에서 옮김): biz01 직접 가입·영업허가증 대상 아님·이용권·쿠폰·프로모션, biz02 가입 대행·영업허가증 신청. `products`는 이용권·쿠폰에서 계산
@@ -74,7 +76,10 @@
 - [ ] 공개 문서는 README에: 루트 README(개요), 앱별 README(실행법, MSW 사용법, 새 화면 추가하는 법)
 
 ## 할 일 — 3부
-- [ ] 기능 구현 계획 수립
+- [x] 기능 구현 계획 수립 (웹 W1~W5, 기업 홈 우선)
+- [x] 기업 홈 1단계 로직(`feat/biz-home-logic`) → 2단계 MSW 데이터(`feat/biz-home-mock`) → 3단계 화면 연결(`feat/biz-home-screen`) → 4단계 메뉴 가드(`feat/biz-home-guard`)
+- [ ] TODO 브라우저 확인: 3단계·4단계 항목은 위 "다음 세션에서 이어갈 것"에 적어 둠 (사용자가 나중에)
+- [ ] (보류) W2 공고·지원자 관리, W3 인재 검색·면접 제안, W4 공지·FAQ, W5 상품·쿠폰 조회 — 사용자가 요청할 때
 
 ## 완료
 - 2026-10-15 하네스 정비: 편집 후 lint 훅을 앱 단위·셸 없이·warning 0 기준으로, `.env` 읽기 차단을 하위 폴더까지, 앱 더미 env 커밋 허용, `_doc/`·`styles/private/` git 제외, 루트 CLAUDE.md 작성, reviewer에 비공개 자료 유출 검사 추가, 진행 기록을 이 파일로 통합
