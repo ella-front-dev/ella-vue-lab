@@ -7,5 +7,17 @@
 !.env.example
 *.pem
 
+# 앱의 더미 env는 커밋한다 (xxx·localhost만).
+# 실제 값은 .env.local / .env.*.local에만 둔다 (계속 무시됨)
+!apps/*/.env
+!apps/*/.env.dev
+!apps/*/.env.stg
+!apps/*/.env.prd
+
+# 비공개 참고 자료와 비공개 스타일 (로컬 전용)
+_doc/
+apps/*/src/styles/private/
+
 node_modules/
 .DS_Store
+._doc

@@ -11,8 +11,8 @@
       "Bash(pnpm publish *)"
     ],
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
       "Read(./**/*.pem)",
       "Bash(rm -rf *)",
       "Bash(git push --force *)",

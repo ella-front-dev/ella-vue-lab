@@ -1,30 +1,53 @@
 # 채용 서비스 개발 실험
 
-<!--
-막는 실패: 에이전트가 매 세션 같은 질문을 하거나, 프로젝트 규칙을 모른 채 코드를 쓰는 것.
-원칙: 100줄 이내. "항상 지킬 것"만 둔다. 가끔 쓰는 절차는 Skill로 옮긴다.
-[대괄호]를 모두 채운 뒤 이 주석은 지워도 된다.
--->
-
 ## 프로젝트
-- 한 줄 설명: [무엇을 하는 프로젝트인지]
-- 스택: [예: React 19 + TypeScript, Vite]
-- 패키지 매니저: [예: pnpm] — 다른 매니저(npm, yarn)로 설치하지 말 것
+- 한 줄 설명: 채용 서비스 프론트엔드 3종(PC 웹, 관리자, 모바일 웹)을 직접 작성하는 실험 저장소. **퍼블릭으로 바뀔 수 있다**
+- 스택: Vue 3 + Vite 4 + Vuetify 3 + Pinia + axios (JavaScript). 백엔드 없음 → 개발 모드에서 MSW로 API 흉내
+- 구조: 도구 없는 모노레포. `apps/` 아래 앱마다 독립 프로젝트 (workspaces 안 씀, lockfile·패키지 매니저 앱별)
+- 패키지 매니저: 앱별로 고정 — 다른 매니저로 설치하지 말 것
+
+| 앱 | 폴더 | 패키지 매니저 |
+|---|---|---|
+| PC 웹 | `apps/front` | npm 11.19.0 |
+| 관리자 | `apps/admin` | pnpm 11 |
+| 모바일 웹 | `apps/mobile` | npm 11.19.0 |
+
+Node 24.21.0. 앱 폴더는 아직 없다 (`progress.md` 참고).
+
+## 비공개 참고 자료와 공개 범위
+`_doc/`에 비공개 참고 자료가 있다 (git 제외). **참고만 하고 코드는 직접 작성한다.**
+
+| 무엇 | 위치 | git |
+|---|---|---|
+| 비공개 참고 자료 | `_doc/` | 제외 |
+| 앱 코드 | `apps/*` | 커밋 |
+| 비공개 스타일 (참고 자료의 CSS, 로컬 확인용) | `apps/*/src/styles/private/` | 제외 |
+| 공개 스타일 (직접 작성, 같은 클래스 이름) | `apps/*/src/styles/public/` | 커밋 |
+
+- 참고 자료에서 가져와도 되는 것: 패키지 버전, 폴더 구조, 설계 방식(3층 API, 응답 형식, 인증 흐름), `.env` 키 이름(값은 더미)
+- 어느 CSS를 쓸지는 `.env.local`의 `VITE_STYLE=private`으로 고른다. `private/`이 없으면 `public/`을 쓴다 (clone해도 바로 실행됨)
+- 커밋되는 파일(코드, 주석, 문서, 커밋 메시지)에는 참고 자료의 출처를 짐작할 수 있는 표현을 쓰지 않는다
 
 ## 명령어
-- 개발 서버: `[pnpm dev]`
-- 테스트: `[pnpm test]`
-- 린트/타입체크: `[pnpm lint]` / `[pnpm typecheck]`
+앱 폴더 안에서 실행한다. 앱별 세부 명령은 `apps/{앱}/CLAUDE.md`
+- 개발 서버: `npm run dev` (admin은 `pnpm dev`)
+- 테스트: 없음
+- 린트: `npm run lint` (admin은 `pnpm lint`). 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
 
 ## 구조
-- `[src/components]`: [설명]
-- `[src/lib]`: [설명]
+- `apps/front`, `apps/admin`, `apps/mobile`: 앱 (각자 `CLAUDE.md`를 둔다)
+- `.claude/hooks/`: 세션 정보, 위험 명령 차단, 편집 후 lint (고친 파일이 속한 앱의 eslint로 그 파일만 검사)
+- `progress.md`: 저장소 전체의 유일한 진행 기록
+
+앱별 `CLAUDE.md`에 적을 것: 스택·버전, 패키지 매니저와 설치 명령, dev·lint·build 명령, 인증 방식, CSS 전환 방법
 
 ## 하지 말 것
 - 요청받지 않은 파일·의존성 추가 금지
 - 테스트를 지우거나 skip 처리해서 통과시키지 말 것
-- `.env`, 키, 토큰을 읽거나 출력하지 말 것
-- [프로젝트별 금지 사항]
+- `.env`, 키, 토큰을 읽거나 출력하지 말 것. 앱의 `.env`, `.env.dev/stg/prd`에는 더미 값(`xxx`, `localhost`)만 넣어 커밋한다. 실제 값은 `.env.local`에만. 예외: `reviewer`는 더미 값인지 확인하려고 앱 env의 diff를 볼 수 있다
+- **`_doc/`의 코드·CSS·lockfile을 커밋 대상 파일에 복사하지 말 것.** 참고 자료의 CSS는 `src/styles/private/`에만. 한 번 커밋하면 지워도 기록에 남는다
+- 회사·서비스 이름, 실제 도메인·IP, 키 값, 사람 이름을 넣지 말 것. 비공개 스타일로 찍은 화면 스크린샷을 커밋하지 말 것
+- 앱의 패키지 매니저를 바꾸거나 lockfile을 함부로 갱신하지 말 것 (`npm update`, `npm audit fix`, `@latest` 금지)
 
 ## 작업 방식
 - 큰 작업은 먼저 계획을 보여주고 승인받은 뒤 구현한다
