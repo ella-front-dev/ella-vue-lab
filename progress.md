@@ -26,12 +26,13 @@
 
 ## 할 일 — 2부 (`apps/`, 커밋)
 - [x] 시작 전 결정: API 주소·결과 코드를 일반적인 이름으로 바꾼다 (2026-10-15)
-- [ ] `apps/front` 세팅: 참고 자료와 같은 버전의 `package.json`(직접 작성, lockfile은 새로 생성), vite·eslint 설정, 더미 env, CSS 전환(`styles/private` ↔ `styles/public`), 앱 `CLAUDE.md`
-- [ ] `apps/front` 뼈대: 진입점, 라우터·가드, Pinia, API 3층 구조, 알림·로딩 (참고 자료 front 03~07, 직접 작성)
-- [ ] `apps/front` MSW: 서버별 핸들러, 메모리 DB, 시나리오 전환 (요구사항: `_doc/sample-guide/CLAUDE.md` 5장)
-- [ ] `apps/front` 화면 예제: 목록·상세·등록·팝업·로그인 (참고 자료 front 09)
-- [ ] 공개 스타일(`styles/public`): 같은 클래스 이름으로 직접 작성
-- [ ] `apps/mobile`, `apps/admin` 같은 방식으로
+- [x] `apps/front` 세팅·뼈대·MSW(조회)·화면(로그인·목록·상세) — main 병합 (2026-10-15)
+- [x] `apps/front` 마무리 (`feat/front-finish`, 2026-10-15): 401 중복 처리·재발급 timeout, MSW 등록·수정·삭제, 등록·수정 화면, 상세 삭제(기업 회원), 공개 CSS 보강
+  - 남음: 브라우저 확인(이 PC에서 Chrome 자동 조작 불가 → 사용자 수동 확인). 권장: 수정 모드 제목, 작성자 본인만 수정·삭제(현재 기업 회원 누구나)
+- [ ] 공통 기준 정리: front 기준으로 세 앱 공통 구조·인증·MSW·CSS 전환
+- [ ] `apps/admin` (pnpm): 관리자 로그인, 공고 관리(목록·등록·수정·삭제)
+- [ ] `apps/mobile` (npm): front 조회 화면을 모바일 레이아웃으로
+- 원칙: 세션당 한 단계, 단계마다 lint·build → reviewer → 커밋·병합
 - [ ] 공개 문서는 README에: 루트 README(개요), 앱별 README(실행법, MSW 사용법, 새 화면 추가하는 법)
 
 ## 할 일 — 3부

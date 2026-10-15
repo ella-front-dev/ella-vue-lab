@@ -1,14 +1,52 @@
-/* 공개 스타일 (최소) */
+/* 공개 스타일 */
+:root {
+  --c-text: #222;
+  --c-sub: #666;
+  --c-muted: #888;
+  --c-line: #e5e5e5;
+  --c-bg-soft: #f7f8fa;
+}
+
+/* 레이아웃 */
 .app-title { margin-left: 16px; font-weight: 700; font-size: 1.2rem; color: inherit; text-decoration: none; }
-.user-name { margin: 0 8px; font-size: 0.9rem; }
-.page { max-width: 960px; }
-.page h1 { margin: 16px 0; font-size: 1.6rem; }
-.main-page, .not-found { padding: 64px 0; text-align: center; }
-.main-page p { margin-bottom: 24px; }
-.login-page { max-width: 360px; margin: 0 auto; }
-.job-list .search { display: flex; gap: 8px; align-items: center; }
-.job-list .total { margin: 16px 0 8px; }
-.empty { padding: 48px 0; text-align: center; color: #888; }
-.job-detail .category, .job-detail .meta { color: #666; }
-.job-detail .description { margin: 24px 0; white-space: pre-line; }
+.user-name { margin: 0 8px; font-size: 0.9rem; color: var(--c-sub); }
+.page { max-width: 960px; padding-bottom: 64px; }
+.page h1 { margin: 24px 0 16px; font-size: 1.6rem; color: var(--c-text); }
+.actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 24px; }
+.empty { padding: 48px 0; text-align: center; color: var(--c-muted); }
+
+/* 메인·404·점검 */
+.main-page, .not-found { padding: 80px 0; text-align: center; }
+.main-page p { margin-bottom: 24px; color: var(--c-sub); }
+.not-found h1 { margin-bottom: 24px; }
 .maintenance { padding: 120px 16px; text-align: center; }
+.maintenance p { color: var(--c-sub); }
+
+/* 로그인 */
+.login-page { max-width: 360px; margin: 40px auto 0; }
+.login-page .v-btn { margin-top: 8px; }
+
+/* 공고 목록 */
+.job-list .search { display: flex; gap: 8px; align-items: center; }
+.job-list .search .v-select { max-width: 180px; }
+.job-list .list-head { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; }
+.job-list .v-list-item { border-bottom: 1px solid var(--c-line); }
+.job-list .v-pagination { margin-top: 16px; }
+
+/* 공고 상세 */
+.job-detail .category { margin-top: 24px; font-size: 0.9rem; color: var(--c-sub); }
+.job-detail h1 { margin-top: 4px; }
+.job-detail .meta { font-size: 0.9rem; color: var(--c-muted); }
+.job-detail .description {
+  margin: 24px 0; padding: 24px; min-height: 160px;
+  background: var(--c-bg-soft); border-radius: 8px; white-space: pre-line;
+}
+.job-detail .actions { justify-content: space-between; }
+
+/* 공고 등록·수정 */
+.job-regist { max-width: 640px; }
+
+@media (max-width: 600px) {
+  .job-list .search { flex-direction: column; align-items: stretch; }
+  .job-list .search .v-select { max-width: none; }
+}

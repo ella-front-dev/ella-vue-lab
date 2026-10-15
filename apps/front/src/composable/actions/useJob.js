@@ -7,9 +7,9 @@ export const actionJobList = async params => {
   return result?.data;
 };
 
-// 채용 공고 상세
-export const actionJobDetail = async jobId => {
-  const result = await axios.call({ url: `${API.job.jobs}/${jobId}`, method: 'GET' });
+// 채용 공고 상세. 수정 화면에서는 { edit: 'Y' }로 조회수를 올리지 않는다
+export const actionJobDetail = async (jobId, params) => {
+  const result = await axios.call({ url: `${API.job.jobs}/${jobId}`, method: 'GET', params });
   return result?.data;
 };
 

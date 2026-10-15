@@ -16,7 +16,10 @@
       <v-btn type="submit" color="primary">검색</v-btn>
     </v-form>
 
-    <p class="total">전체 {{ totalCount }}건</p>
+    <div class="list-head">
+      <p class="total">전체 {{ totalCount }}건</p>
+      <v-btn v-if="authStore.isCompany" color="primary" :to="Path.job.regist">공고 등록</v-btn>
+    </div>
 
     <v-list v-if="list.length" lines="two">
       <v-list-item
@@ -37,12 +40,14 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Path from '@/paths/routingPath.js';
+import useAuthStore from '@/stores/useAuthStore.js';
 import useCommonStore from '@/stores/useCommonStore.js';
 import { actionCategoryList, actionJobList } from '@/composable/actions/useJob.js';
 import { showFail } from '@/composable/utils/alertUtil.js';
 
 const PAGE_SIZE = 10;
 const router = useRouter();
+const authStore = useAuthStore();
 const commonStore = useCommonStore();
 const query = reactive({ page: 1, keyword: '', categoryCode: null });
 const categories = ref([]);

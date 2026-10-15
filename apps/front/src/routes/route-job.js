@@ -14,4 +14,11 @@ export const routeJob = [
     component: () => import('@/pages/job/JobDetail.vue'),
     meta: { title: '채용 공고 상세' },
   },
+  {
+    // ?jobId=가 있으면 수정, 없으면 등록
+    path: Path.job.regist,
+    name: 'JobRegist',
+    component: () => import('@/pages/job/JobRegist.vue'),
+    meta: { title: '채용 공고 등록', requiresAuth: true },
+  },
 ];

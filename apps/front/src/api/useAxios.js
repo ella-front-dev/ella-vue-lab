@@ -27,16 +27,27 @@ let refreshing = null;
 
 const refreshToken = async () => {
   const authStore = useAuthStore();
-  const res = await axios.post(API.auth.refreshToken, { refreshToken: authStore.refreshToken });
+  // 인터셉터를 다시 타지 않게 기본 axios로 보내되, 응답이 없을 때 멈추지 않게 timeout을 준다
+  const res = await axios.post(
+    API.auth.refreshToken,
+    { refreshToken: authStore.refreshToken },
+    { timeout: 10000 },
+  );
   if (res.data?.code !== '0000') throw new Error(res.data?.msg);
   authStore.setTokens(res.data.data);
 };
 
-const expireSession = async () => {
-  useAuthStore().setLogout();
-  await showAlert({ contents: ['로그인 정보가 만료되었어요. 다시 로그인해 주세요.'] });
-  const { default: router } = await import('@/routes/index.js');
-  await router.push({ path: Path.auth.login, query: { redirect: router.currentRoute.value.fullPath } });
+// 401이 동시에 여러 개 와도 알림·화면 이동은 한 번만
+let expiring = null;
+
+const expireSession = () => {
+  expiring ??= (async () => {
+    useAuthStore().setLogout();
+    await showAlert({ contents: ['로그인 정보가 만료되었어요. 다시 로그인해 주세요.'] });
+    const { default: router } = await import('@/routes/index.js');
+    await router.push({ path: Path.auth.login, query: { redirect: router.currentRoute.value.fullPath } });
+  })().finally(() => (expiring = null));
+  return expiring;
 };
 
 instance.interceptors.response.use(
