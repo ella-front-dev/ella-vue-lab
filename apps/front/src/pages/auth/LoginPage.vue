@@ -41,7 +41,9 @@ const onLogin = async () => {
       return;
     }
     authStore.setLogin(result.data);
-    router.replace(safeRedirect(route.query.redirect));
+    // 돌아갈 화면이 없으면 기업 회원은 기업 홈으로
+    const fallback = authStore.isCompany ? Path.biz.home : Path.main;
+    router.replace(route.query.redirect ? safeRedirect(route.query.redirect) : fallback);
   } catch (e) {
     showFail(e.response?.data);
   } finally {

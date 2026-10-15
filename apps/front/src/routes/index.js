@@ -2,8 +2,10 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionRefreshToken, actionVerifyToken } from '@/composable/actions/useAuth.js';
+import { showAlert } from '@/composable/utils/alertUtil.js';
 import { routeAuth } from '@/routes/route-auth.js';
 import { routeJob } from '@/routes/route-job.js';
+import { routeBiz } from '@/routes/route-biz.js';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -16,6 +18,7 @@ const router = createRouter({
     },
     ...routeAuth,
     ...routeJob,
+    ...routeBiz,
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
@@ -52,8 +55,12 @@ const ensureValidToken = async () => {
 
 router.beforeEach(async to => {
   if (!to.meta.requiresAuth) return true;
-  if (await ensureValidToken()) return true;
-  return { path: Path.auth.login, query: { redirect: to.fullPath } };
+  if (!(await ensureValidToken())) return { path: Path.auth.login, query: { redirect: to.fullPath } };
+  if (to.meta.companyOnly && !useAuthStore().isCompany) {
+    showAlert({ contents: ['기업 회원만 이용할 수 있어요.'] });
+    return Path.main;
+  }
+  return true;
 });
 
 router.afterEach(to => {

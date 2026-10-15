@@ -52,3 +52,11 @@ export const authenticate = request => {
   if (state === 'expired') return { response: fail('AUTH002', '로그인 정보가 만료되었어요.', 401) };
   return { response: fail('AUTH001', '로그인 정보가 없거나 올바르지 않아요.', 401) };
 };
+
+// 로그인 + 기업 회원 확인. 통과하면 { user }, 아니면 { response }
+export const requireCompany = request => {
+  const auth = authenticate(request);
+  if (auth.response) return auth;
+  if (auth.user.memberType !== 'COMPANY') return { response: fail('E403', '기업 회원만 할 수 있어요.') };
+  return auth;
+};
