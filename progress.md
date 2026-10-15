@@ -14,7 +14,8 @@
 - **front 공통 기준 정리** (`feat/front-base`): 레이아웃(`PageLayout` + `meta.layout.pageType`), 알림·로딩·점검 컴포넌트 분리, 공개 CSS를 비공개 스타일과 같은 파일 나눔·레이아웃 클래스 이름으로, 공고 수정·삭제는 작성자 본인만(MSW `ownerId`, 계정 `biz02` 추가). lint 0·build 성공(비공개 폴더 없이도), 결과물에 MSW 없음
 - **다음: 웹 기능 구현 계획**. 시안 `_doc/img/기업서비스 홈_a·b.jpg`(기업 회원 홈 대시보드) 기준. 시안에 실제 회사·사람 이름, 전화번호가 있으니 배치만 참고하고 글자·이미지는 쓰지 않는다. 비공개 스타일 `biz.css` 앞부분이 기업서비스 홈 스타일
 - front API 설계: 응답 `{code,msg,data}`, 성공 `0000`, 인증 `/api/auth/v1/{login,logout,token/verify,token/refresh,system/status}`, 공고 `/api/job/v1/jobs(/:jobId)`·`/categories`. 401+AUTH002 → 재발급 1회 후 재시도
-- 브라우저 화면 확인은 아직 한 번도 안 함 (사용자 수동 확인 필요)
+- 2026-10-15 브라우저 확인: 로그인, 목록, 상세(작성자만 수정·삭제 버튼), 남의 공고 수정 주소 차단, 등록, 토큰 만료 후 재발급, `VITE_STYLE=private` 전환 정상. Vuetify 테마 주 색상을 공개 CSS와 맞춤. 남은 확인: 삭제, 로그아웃, 점검 화면, 빈 목록 시나리오
+- `.env*`는 읽지 않는다. 비공개 스타일로 띄울 때는 `VITE_STYLE=private npx vite serve --port 8081 --mode dev`처럼 환경 변수로 넘긴다 (다른 포트는 로그인 정보가 따로 저장됨)
 - 참고 자료 폴더 이름이 `_doc/sample-guide_v1`로 바뀜. `_doc/rehearsal/`은 이 PC에 없음
 - 이 PC 환경(2026-10-15 확인): Node 22.23.2, npm 10.9.8, pnpm 11.22.0 → 기준(Node 24.21.0, npm 11.19.0)과 다름. `npm ci`는 이 버전으로 했고 lockfile 변경 없음. npm·pnpm 설치를 동시에 돌리지 말 것
 - 비공개 스타일 준비법 (git 제외): 참고 자료 `front/files/css/*.css`를 `apps/front/src/styles/private/`에 복사 → 참고 자료의 대체 자산 스크립트로 `src/styles/private/assets/`에 생성 → CSS의 `@/assets/`를 `./assets/`로 치환
