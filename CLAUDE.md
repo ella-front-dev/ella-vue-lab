@@ -31,7 +31,7 @@ Node 24.21.0. 앱 폴더는 아직 없다 (`progress.md` 참고).
 ## 명령어
 앱 폴더 안에서 실행한다. 앱별 세부 명령은 `apps/{앱}/CLAUDE.md`
 - 개발 서버: `npm run dev` (admin은 `pnpm dev`)
-- 테스트: 없음
+- 테스트: front만 `npm run test` (Vitest 0.34, Vite 4에 맞춘 버전이라 올리지 말 것). admin·mobile은 없음
 - 린트: `npm run lint` (admin은 `pnpm lint`). 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
 
 ## 구조

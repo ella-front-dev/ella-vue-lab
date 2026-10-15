@@ -6,6 +6,7 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 ## 명령 (이 폴더에서, npm 11.19.0만 사용)
 - 설치: `npm ci` (lockfile 갱신 금지)
 - 개발 서버: `npm run dev` (http://localhost:8080, `--mode dev`, MSW 켜짐. `VITE_USE_MSW=N`이면 끔)
+- 테스트: `npm run test` (Vitest 0.34.6, 한 번 실행), `npm run test:watch`. 테스트 파일은 `src/**/*.test.js`. 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom` + `@vue/test-utils`
 - 린트: `npm run lint` (error 0, warning 0)
 - 빌드: `npm run build` (prd), `build:dev`, `build:stg`
 
@@ -15,6 +16,7 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.expire()`, `__mock.reset()`
 - 화면: 메인, 로그인, 공고 목록·상세, 등록·수정(`/job/regist?jobId=`, 기업 회원만). 삭제는 상세에서
 - 기업 홈(`/biz/home`, 기업 회원만, 로그인 후 기본 이동): `pages/biz/BizHome.vue` + 영역별 `components/biz/home/`. API `/v1/biz/{company,summary,jobs,jobs/:id/repost,talents/recommend}`, `/v1/{notices,faqs}`. 아직 없는 화면으로 가는 버튼은 `showPreparing()`
+- 기업 홈 로직: `src/composable/utils/biz-home/` 순수 함수(배너, 영업허가증, 최근 일자리, 일자리 탭, 컨설턴트, 인재, 코치마크, 메뉴 가드, 집계). 날짜는 `now`, 무작위는 `random`을 인자로 받는다. 미정 값은 `config.js`, 문구는 `messages.js`, 이동할 화면은 `targets.js`(없는 화면은 `null`). 테스트는 같은 폴더 `__tests__/`. 아직 화면에 연결하지 않음
 - 공고 상태(MSW): `OPEN` 진행 중, `WAIT` 대기, `CLOSED` 마감. 공개 목록에는 진행 중만. 예전에 저장된 MSW 데이터는 전부 진행 중으로 보이니 콘솔에서 `__mock.reset()`
 - 라우트 `meta.companyOnly`: 기업 회원만 (가드가 확인)
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `biz` 기업 회원 메뉴, `common` 로고만, `none` 헤더·푸터 없음)
