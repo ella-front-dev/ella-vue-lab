@@ -1,0 +1,17 @@
+import Path from '@/paths/routingPath.js';
+
+// meta.requiresAuth: 로그인해야 들어갈 수 있는 화면 (라우터 가드가 토큰을 확인한다)
+export const routeJob = [
+  {
+    path: Path.job.list,
+    name: 'JobList',
+    component: () => import('@/pages/job/JobList.vue'),
+    meta: { title: '채용 공고' },
+  },
+  {
+    path: Path.job.detail,
+    name: 'JobDetail',
+    component: () => import('@/pages/job/JobDetail.vue'),
+    meta: { title: '채용 공고 상세' },
+  },
+];

@@ -48,6 +48,7 @@ Node 24.21.0. 앱 폴더는 아직 없다 (`progress.md` 참고).
 - **`_doc/`의 코드·CSS·lockfile을 커밋 대상 파일에 복사하지 말 것.** 참고 자료의 CSS는 `src/styles/private/`에만. 한 번 커밋하면 지워도 기록에 남는다
 - 회사·서비스 이름, 실제 도메인·IP, 키 값, 사람 이름을 넣지 말 것. 비공개 스타일로 찍은 화면 스크린샷을 커밋하지 말 것
 - 앱의 패키지 매니저를 바꾸거나 lockfile을 함부로 갱신하지 말 것 (`npm update`, `npm audit fix`, `@latest` 금지)
+- 커밋 메시지·PR 설명에 `Co-Authored-By`, "Generated with" 같은 AI 표기를 넣지 말 것
 
 ## 작업 방식
 - 큰 작업은 먼저 계획을 보여주고 승인받은 뒤 구현한다
