@@ -3,7 +3,7 @@ import 'vuetify/styles';
 import { createVuetify } from 'vuetify';
 
 export default createVuetify({
-  // 주 색상은 공개 스타일 base.css의 --c-primary와 맞춘다
+  // 주 색상은 공개 스타일 base.css의 --primary-blue-900와 맞춘다
   theme: {
     defaultTheme: 'light',
     themes: {

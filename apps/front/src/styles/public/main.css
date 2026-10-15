@@ -12,5 +12,4 @@
 /* 페이지 */
 @import 'member.css'; /* 로그인 */
 @import 'content.css'; /* 채용 공고 */
-@import 'biz.css'; /* 기업 회원 홈 */
 @import 'mainPage.css'; /* 메인, 404, 점검 */

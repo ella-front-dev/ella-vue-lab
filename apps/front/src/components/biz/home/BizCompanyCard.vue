@@ -1,29 +1,29 @@
 <template>
   <div class="biz-home-card biz-company">
     <div class="biz-company-head">
-      <span class="biz-company-logo" aria-hidden="true">{{ initial }}</span>
+      <span class="biz-company-logo title-20 text-primary-900" aria-hidden="true">{{ initial }}</span>
       <div>
-        <p class="name">{{ company?.companyName }}</p>
-        <p class="manager">{{ company?.managerName }}</p>
+        <p class="title-20">{{ company?.companyName }}</p>
+        <p class="txt-14 text-gray-600">{{ company?.managerName }}</p>
       </div>
     </div>
 
     <div class="biz-company-consultant">
       <template v-if="company?.consultant">
-        <span class="biz-home-chip">담당 컨설턴트</span>
-        <p>{{ company.consultant.name }}</p>
-        <p>{{ company.consultant.phone }}</p>
+        <v-chip class="flag _primary" size="small">담당 컨설턴트</v-chip>
+        <p class="txt-14">{{ company.consultant.name }}</p>
+        <p class="txt-14">{{ company.consultant.phone }}</p>
       </template>
-      <p v-else class="consultant-empty">배정된 담당 컨설턴트가 없어요.</p>
+      <p v-else class="txt-14 text-gray-500">배정된 담당 컨설턴트가 없어요.</p>
     </div>
 
-    <p v-if="company?.certifiedUntil" class="biz-company-cert">
-      <v-icon icon="mdi-check-decagram" size="18" color="primary" />
+    <p v-if="company?.certifiedUntil" class="biz-company-cert txt-12 text-bold">
+      <v-icon icon="mdi-check-decagram" size="16" class="text-primary-900" />
       기업 정보 인증 (~{{ company.certifiedUntil }})
     </p>
-    <button v-else type="button" class="biz-company-cert is-required" @click="showPreparing">
-      기업 정보 인증이 필요해요
-    </button>
+    <v-btn v-else class="btn _secondary _size36" variant="flat" block @click="showPreparing">
+      기업 정보 인증하기
+    </v-btn>
   </div>
 </template>
 

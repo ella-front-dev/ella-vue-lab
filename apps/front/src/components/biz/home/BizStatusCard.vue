@@ -1,23 +1,25 @@
 <template>
   <div class="biz-home-card biz-status">
-    <h2 class="biz-home-card-title">공고·지원자 현황</h2>
+    <p class="biz-home-card-title title-18">공고·지원자 현황</p>
 
     <ul class="biz-status-stats">
       <li v-for="stat in stats" :key="stat.label">
-        <span>{{ stat.label }}</span>
-        <strong>{{ stat.value.toLocaleString() }}</strong>
+        <span class="title-14">{{ stat.label }}</span>
+        <strong class="title-20 text-primary-900">{{ stat.value.toLocaleString() }}</strong>
       </li>
     </ul>
 
     <div v-if="summary?.recentJob" class="biz-status-recent">
-      <span class="biz-home-chip">최근 등록한 공고</span>
-      <router-link :to="detailOf(summary.recentJob.jobId)" class="biz-status-tit">{{ summary.recentJob.title }}</router-link>
+      <span class="biz-home-chip txt-12 text-bold">최근 등록한 공고</span>
+      <router-link :to="detailOf(summary.recentJob.jobId)" class="biz-status-tit title-18">
+        {{ summary.recentJob.title }}
+      </router-link>
       <div class="biz-status-recent-foot">
-        <ul class="biz-home-meta">
+        <ul class="biz-home-meta txt-12 text-gray-600">
           <li>공고 번호 : {{ summary.recentJob.jobId }}</li>
           <li>게재 기간 : {{ summary.recentJob.startDate }} ~ {{ summary.recentJob.closeDate }}</li>
         </ul>
-        <v-btn color="primary" :loading="reposting" @click="onRepost">재등록하기</v-btn>
+        <v-btn class="btn _primary _size40" variant="flat" :loading="reposting" @click="onRepost">재등록하기</v-btn>
       </div>
     </div>
 
@@ -27,37 +29,40 @@
         :key="tab.status"
         type="button"
         role="tab"
+        class="title-14"
         :aria-selected="status === tab.status"
         :class="{ on: status === tab.status }"
         @click="changeTab(tab.status)"
       >
-        {{ tab.name }} <span>({{ counts[tab.status] ?? 0 }})</span>
+        {{ tab.name }} <span class="text-primary-900">({{ counts[tab.status] ?? 0 }})</span>
       </button>
     </div>
 
     <ul v-if="jobs.length" class="biz-status-jobs">
       <li v-for="job in jobs" :key="job.jobId">
         <div class="biz-status-job-info">
-          <router-link :to="detailOf(job.jobId)" class="biz-status-tit">{{ job.title }}</router-link>
-          <ul class="biz-home-meta">
+          <router-link :to="detailOf(job.jobId)" class="biz-status-tit title-14">{{ job.title }}</router-link>
+          <ul class="biz-home-meta txt-12 text-gray-600">
             <li>{{ job.categoryName }}</li>
             <li>공고 번호 : {{ job.jobId }}</li>
             <li>게재 기간 : {{ job.startDate }} ~ {{ job.closeDate }}</li>
           </ul>
         </div>
         <div class="biz-status-job-count">
-          <p>
-            조회/지원<strong>{{ job.viewCount }} / {{ job.applicantCount }}</strong>
+          <p class="txt-12 text-gray-600">
+            조회/지원<strong class="title-14 text-primary-900">{{ job.viewCount }} / {{ job.applicantCount }}</strong>
           </p>
-          <p>
-            미열람<strong>{{ job.unreadCount }}</strong>
+          <p class="txt-12 text-gray-600">
+            미열람<strong class="title-14 text-primary-900">{{ job.unreadCount }}</strong>
           </p>
         </div>
       </li>
     </ul>
-    <p v-else-if="loaded" class="list-empty">{{ status === 'OPEN' ? '진행 중인' : '대기 중인' }} 공고가 없어요.</p>
+    <p v-else-if="loaded" class="list-empty txt-14">{{ status === 'OPEN' ? '진행 중인' : '대기 중인' }} 공고가 없어요.</p>
 
-    <button type="button" class="biz-home-more" @click="showPreparing">공고 더 보기</button>
+    <div class="biz-home-more-wrap">
+      <v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text" @click="showPreparing">공고 더 보기</v-btn>
+    </div>
   </div>
 </template>
 

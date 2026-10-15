@@ -1,19 +1,19 @@
 <template>
   <div class="biz-home-card biz-board" :class="`biz-board-${type}`">
     <div class="biz-home-card-head">
-      <h2 class="biz-home-card-title">{{ title }}</h2>
-      <button type="button" class="biz-home-more" @click="showPreparing">더 보기</button>
+      <p class="title-18">{{ title }}</p>
+      <v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text" @click="showPreparing">더 보기</v-btn>
     </div>
 
     <ul v-if="items.length" class="biz-board-list">
       <li v-for="item in items" :key="item.id">
-        <button type="button" @click="showPreparing">
-          <span class="text">{{ item.text }}</span>
-          <span v-if="item.date" class="item-date">{{ item.date }}</span>
+        <button type="button" class="txt-13" @click="showPreparing">
+          <span class="board-text">{{ item.text }}</span>
+          <span v-if="item.date" class="item-date txt-12 text-gray-500">{{ item.date }}</span>
         </button>
       </li>
     </ul>
-    <p v-else class="list-empty">등록된 글이 없어요.</p>
+    <p v-else class="list-empty txt-14">등록된 글이 없어요.</p>
   </div>
 </template>
 

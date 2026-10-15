@@ -12,7 +12,7 @@
 
 .main-page p {
   margin-bottom: 24px;
-  color: var(--c-text-sub);
+  color: var(--cool-gray-600);
 }
 
 /* 점검 */
@@ -22,5 +22,5 @@
 }
 
 .maintenance p {
-  color: var(--c-text-sub);
+  color: var(--cool-gray-600);
 }
