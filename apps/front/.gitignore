@@ -1,0 +1,8 @@
+node_modules/
+dist*/
+*.local
+.env.local
+.env.*.local
+
+# 비공개 스타일 (로컬 확인용)
+src/styles/private/

@@ -10,6 +10,10 @@
 1부: 비공개 참고 자료 보완(`_doc/` 안, 10~13단계) → 2부: `apps/` 직접 작성 → 3부: 기능 구현
 
 ## 다음 세션에서 이어갈 것
+- **2부 front 완료** (2026-10-15, main 병합). 로그인·공고 목록·상세, 공개 CSS 최소. lint·build 통과, reviewer 차단 이슈 없음
+  - API 설계: 응답 `{code,msg,data}`, 성공 `0000`, 인증 `/api/auth/v1/{login,logout,token/verify,token/refresh,system/status}`, 공고 `/api/job/v1/jobs(/:jobId)`·`/categories`. 401+AUTH002 → 재발급 1회 후 재시도
+  - 후속(권장): `useAxios.js`에서 401 동시 발생 시 `expireSession()` 한 번만 실행되게, 재발급 요청에 timeout. 브라우저 화면 확인 안 함
+  - 다음: admin 또는 mobile
 - 1부 10~12단계 완료(10단계 브라우저 화면 확인만 보류: 회사 PC 보안으로 Chrome 자동 조작 불가). 13단계 마무리 남음. 세부는 `_doc/sample-guide/CLAUDE.md` 4·6장
 - 이 PC: pnpm 11.28.2 설치함(2026-10-15). 네트워크가 매우 느림. npm·pnpm 설치를 동시에 돌리지 말 것 (같은 폴더 동시 설치로 실패한 적 있음)
 - 1부 작업물(문서, 리허설 앱 `_doc/rehearsal/*`)은 전부 `_doc/` 안에만 둔다
