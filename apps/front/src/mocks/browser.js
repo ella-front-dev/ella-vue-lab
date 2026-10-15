@@ -1,6 +1,8 @@
 import { setupWorker } from 'msw/browser';
 import { authHandlers } from '@/mocks/handlers/auth.js';
 import { jobHandlers } from '@/mocks/handlers/job.js';
+import { bizHandlers } from '@/mocks/handlers/biz.js';
+import { boardHandlers } from '@/mocks/handlers/board.js';
 import { resetDb } from '@/mocks/db.js';
 import { SCENARIOS } from '@/mocks/scenario.js';
 
@@ -32,7 +34,7 @@ const mockTools = {
 };
 
 export const startMock = async () => {
-  const worker = setupWorker(...authHandlers, ...jobHandlers);
+  const worker = setupWorker(...authHandlers, ...jobHandlers, ...bizHandlers, ...boardHandlers);
   await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
   window.__mock = mockTools;
 };

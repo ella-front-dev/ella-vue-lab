@@ -14,6 +14,9 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - `src/end-point/`: API 주소, `src/paths/routingPath.js`: 화면 주소, `src/routes/`: 라우터·가드
 - `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.expire()`, `__mock.reset()`
 - 화면: 메인, 로그인, 공고 목록·상세, 등록·수정(`/job/regist?jobId=`, 기업 회원만). 삭제는 상세에서
+- 기업 홈(`/biz/home`, 기업 회원만, 로그인 후 기본 이동): `pages/biz/BizHome.vue` + 영역별 `components/biz/home/`. API `/v1/biz/{company,summary,jobs,jobs/:id/repost,talents/recommend}`, `/v1/{notices,faqs}`. 아직 없는 화면으로 가는 버튼은 `showPreparing()`
+- 공고 상태(MSW): `OPEN` 진행 중, `WAIT` 대기, `CLOSED` 마감. 공개 목록에는 진행 중만. 예전에 저장된 MSW 데이터는 전부 진행 중으로 보이니 콘솔에서 `__mock.reset()`
+- 라우트 `meta.companyOnly`: 기업 회원만 (가드가 확인)
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `biz` 기업 회원 메뉴, `common` 로고만, `none` 헤더·푸터 없음)
 - 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`. 화면 전용 클래스는 비공개 스타일에 같은 이름이 없는지 확인하고 쓴다 (겹치면 `VITE_STYLE=private`에서 엉뚱한 스타일이 입혀짐)
 - 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`

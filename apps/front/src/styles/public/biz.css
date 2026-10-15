@@ -1,0 +1,669 @@
+/*
+ * 기업 회원 홈 (pages/biz/BizHome.vue, components/biz/home/)
+ * 위쪽 배치: 왼쪽 현황 카드 | 가운데 혜택·보유 상품 | 오른쪽 회사 정보, 그 아래 추천 인재
+ */
+.biz-home-page {
+  padding-bottom: 0;
+}
+
+.biz-home-page button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* 공통 조각 */
+.biz-home-card {
+  padding: 24px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-bg);
+}
+
+.biz-home-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.biz-home-card-title {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.biz-home-card-head .biz-home-card-title {
+  margin: 0;
+}
+
+.biz-home-section-title {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.biz-home-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--c-primary);
+  border: 1px solid var(--c-primary-light);
+  border-radius: 999px;
+  background: var(--c-bg);
+}
+
+.biz-home-chip.is-small {
+  padding: 0 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--c-primary-bg);
+}
+
+.biz-home-meta li {
+  position: relative;
+  padding-left: 10px;
+  font-size: 0.8rem;
+  color: var(--c-text-sub);
+}
+
+.biz-home-meta li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--c-text-muted);
+}
+
+.biz-home-page .biz-home-more {
+  font-size: 0.8rem;
+  color: var(--c-text-sub);
+}
+
+.biz-home-page .biz-home-more::after {
+  content: ' ›';
+}
+
+/* 위쪽 배치 */
+.biz-home-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-areas:
+    'status promo company'
+    'status product company'
+    'status talent talent';
+  grid-template-rows: auto auto 1fr;
+  gap: 20px;
+}
+
+.area-status { grid-area: status; }
+.area-promo { grid-area: promo; }
+.area-product { grid-area: product; }
+.area-company { grid-area: company; }
+.area-talent { grid-area: talent; }
+
+/* 현황 */
+.biz-status-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 16px 20px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  background: var(--c-bg-soft);
+}
+
+.biz-status-stats li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.biz-status-stats li + li {
+  border-left: 1px solid var(--c-line);
+}
+
+.biz-status-stats strong {
+  font-size: 1.3rem;
+  color: var(--c-primary);
+}
+
+.biz-status-recent {
+  margin-top: 24px;
+}
+
+.biz-status-recent .biz-status-tit {
+  display: block;
+  overflow: hidden;
+  margin: 10px 0 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.biz-status-recent-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.biz-status-tabs {
+  display: flex;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--c-text);
+}
+
+.biz-home-page .biz-status-tabs button {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--c-text-muted);
+  border: 1px solid var(--c-line);
+  border-bottom: 0;
+  background: var(--c-bg-soft);
+}
+
+.biz-home-page .biz-status-tabs button.on {
+  color: var(--c-text);
+  border-color: var(--c-text);
+  background: var(--c-bg);
+}
+
+.biz-status-tabs button span {
+  color: var(--c-primary);
+}
+
+.biz-status-jobs li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.biz-status-job-info {
+  min-width: 0;
+}
+
+.biz-status-job-info .biz-status-tit {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 8px;
+  font-weight: 700;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.biz-status-job-info .biz-status-tit:hover,
+.biz-status-recent .biz-status-tit:hover {
+  color: var(--c-primary);
+}
+
+.biz-status-job-count {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.biz-status-job-count p {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  margin: 0;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  color: var(--c-text-sub);
+  border: 1px solid var(--c-primary-soft);
+  border-radius: 8px;
+  background: var(--c-primary-bg);
+}
+
+.biz-status-job-count strong {
+  font-size: 0.85rem;
+  color: var(--c-primary);
+}
+
+.biz-status .biz-home-more {
+  display: block;
+  margin: 16px 0 0 auto;
+}
+
+/* 혜택 배너 */
+.biz-home-promo {
+  padding: 20px;
+  color: #fff;
+  border-radius: var(--radius);
+  background: var(--c-primary);
+}
+
+.biz-home-promo .sub {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.biz-home-promo .promo-tit {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.biz-home-promo .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  opacity: 0.9;
+}
+
+.biz-home-promo .v-btn {
+  color: var(--c-primary);
+  background: #fff;
+}
+
+/* 보유 상품 */
+.biz-product-items li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-size: 0.85rem;
+}
+
+.biz-product-items strong {
+  margin-left: auto;
+  color: var(--c-primary);
+}
+
+/* 회사 정보 */
+.biz-company {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.biz-company-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.biz-company-head p {
+  margin: 0;
+}
+
+.biz-company-head .name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.biz-company-head .manager {
+  font-size: 0.85rem;
+  color: var(--c-text-sub);
+}
+
+.biz-company-logo {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--c-primary);
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  background: var(--c-primary-bg);
+}
+
+.biz-company-consultant {
+  flex: 1;
+  padding: 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  background: var(--c-bg-soft);
+}
+
+.biz-company-consultant p {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.biz-company-consultant .consultant-empty {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+
+.biz-company-cert {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 10px;
+  font-size: 0.8rem;
+  border-radius: 8px;
+  background: var(--c-bg-soft);
+}
+
+.biz-home-page .biz-company-cert.is-required {
+  justify-content: center;
+  color: var(--c-error);
+  text-align: center;
+}
+
+/* 추천 인재 */
+.biz-talent {
+  border: 0;
+  background: var(--c-bg-soft);
+}
+
+.biz-talent-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.biz-home-page .biz-talent-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  background: var(--c-bg);
+}
+
+.biz-talent-item .biz-home-chip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.biz-talent-item .who {
+  font-size: 0.8rem;
+}
+
+.biz-talent-item .talent-tit {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.9rem;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.biz-talent-item .row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  color: var(--c-text-sub);
+  white-space: nowrap;
+}
+
+.biz-talent-item em {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+/* 띠 배너 */
+.biz-home-banners {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.biz-home-page .biz-home-banners button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 24px 32px;
+  border-radius: var(--radius);
+}
+
+.biz-home-banners strong {
+  font-size: 1.15rem;
+}
+
+.biz-home-banners span {
+  grid-column: 1;
+  font-size: 0.85rem;
+  color: var(--c-text-sub);
+}
+
+.biz-home-banners .v-icon {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  opacity: 0.7;
+}
+
+.biz-home-page .biz-home-banners .is-green { background: #ecf8df; }
+.biz-home-page .biz-home-banners .is-purple { background: #e9ebfb; }
+
+/* TIP, 부가 서비스 */
+.biz-guide-tips {
+  margin-top: 40px;
+  padding: 40px 0;
+  background: var(--c-primary-bg);
+}
+
+.biz-guide-tips ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.biz-guide-tips li {
+  padding: 24px;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--c-bg);
+}
+
+.biz-guide-tips p {
+  margin: 0 0 10px;
+  color: var(--c-text-sub);
+}
+
+.biz-guide-tips strong {
+  color: var(--c-text);
+}
+
+.biz-home-page .biz-guide-tips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--c-primary);
+}
+
+.biz-guide > .cont-block-inner {
+  margin-top: 40px;
+}
+
+.biz-guide-services {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 20px 24px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+}
+
+.biz-home-page .biz-guide-services button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.biz-guide-services .icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--c-primary);
+  border-radius: 50%;
+  background: var(--c-primary-bg);
+}
+
+/* 공지사항, 자주하는 질문, 옆 배너 */
+.biz-home-boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.7fr;
+  gap: 20px;
+  margin: 40px 0 0;
+}
+
+.biz-home-page .biz-board-list button {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 0;
+  font-size: 0.85rem;
+}
+
+.biz-board-list .text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.biz-board-list .item-date {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--c-text-muted);
+}
+
+.biz-board-notice .text::before {
+  content: '·';
+  margin-right: 6px;
+}
+
+.biz-board-faq .text::before {
+  content: 'Q';
+  margin-right: 8px;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+
+.biz-home-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.biz-home-page .biz-home-side button {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+  line-height: 1.5;
+  border-radius: var(--radius);
+}
+
+.biz-home-page .biz-home-side .is-mint {
+  flex: 1;
+  background: #e5f7f6;
+}
+
+.biz-home-page .biz-home-side .is-pink {
+  flex-direction: row;
+  align-items: center;
+  background: #fbeef6;
+}
+
+.biz-home-side .biz-home-chip {
+  align-self: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .biz-home-top {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'status status'
+      'promo company'
+      'product company'
+      'talent talent';
+  }
+
+  .biz-home-boards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .biz-home-side {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .biz-guide-services {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .biz-home-top {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'status' 'promo' 'product' 'company' 'talent';
+  }
+
+  .biz-status-stats {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
+  }
+
+  .biz-status-stats li + li {
+    border-left: 0;
+  }
+
+  .biz-status-jobs li,
+  .biz-status-recent-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .biz-talent-list,
+  .biz-home-banners,
+  .biz-guide-tips ul,
+  .biz-home-boards {
+    grid-template-columns: 1fr;
+  }
+
+  .biz-guide-services {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .biz-home-side {
+    flex-direction: column;
+  }
+}

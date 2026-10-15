@@ -1,6 +1,6 @@
 import { http } from 'msw';
 import { CATEGORIES, deleteJob, findJob, findJobs, insertJob, updateJob } from '@/mocks/db.js';
-import { authenticate } from '@/mocks/auth.js';
+import { requireCompany } from '@/mocks/auth.js';
 import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
 
 // 채용 공고 서버 흉내. 조회는 로그인 없이, 등록은 기업 회원만, 수정·삭제는 작성자 본인만
@@ -9,14 +9,6 @@ const P = import.meta.env.VITE_JOB_PREFIX;
 const validate = ({ title, categoryCode, closeDate }) => {
   if (!title?.trim() || !categoryCode || !closeDate) return fail('E400', '필수 항목을 입력해 주세요.');
   return undefined;
-};
-
-// 로그인 + 기업 회원 확인. 통과하면 { user }, 아니면 { response }
-const requireCompany = request => {
-  const auth = authenticate(request);
-  if (auth.response) return auth;
-  if (auth.user.memberType !== 'COMPANY') return { response: fail('E403', '기업 회원만 할 수 있어요.') };
-  return auth;
 };
 
 // 수정·삭제할 공고 찾기 + 작성자 본인 확인. 통과하면 { job }, 아니면 { response }

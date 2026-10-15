@@ -9,6 +9,9 @@ const Path = {
     detail: '/job/detail',
     regist: '/job/regist',
   },
+  biz: {
+    home: '/biz/home',
+  },
 };
 
 export default Path;
