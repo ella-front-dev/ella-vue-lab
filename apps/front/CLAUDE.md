@@ -15,9 +15,9 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - `src/end-point/`: API 주소, `src/paths/routingPath.js`: 화면 주소, `src/routes/`: 라우터·가드
 - `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.bizCase(name)`, `__mock.expire()`, `__mock.reset()`
 - 화면: 메인, 로그인, 공고 목록·상세, 등록·수정(`/job/regist?jobId=`, 기업 회원만). 삭제는 상세에서
-- 기업 홈(`/biz/home`, 기업 회원만, 로그인 후 기본 이동): `pages/biz/BizHome.vue` + 영역별 `components/biz/home/`. API `/v1/biz/{company,summary,jobs,jobs/:id/repost,talents/recommend}`, `/v1/{notices,faqs}`. 아직 없는 화면으로 가는 버튼은 `showPreparing()`
-- 기업 홈 MSW 데이터: 공고(`mocks/db.js`)에 상품·결제·검수·예약·게재 일시·등록 경로·담당자·근무 지역·입금 정보, 회사·임시저장·이력서 원본은 `mocks/bizDb.js`. 판단용 API `/v1/biz/{drafts,resumes}`, `jobs?status=ALL&size=0`(전부), `POST jobs/:id/publish`(예약 공고 즉시 게재). 배너 등 상황은 콘솔 `__mock.bizCase('deposit')` (목록·설명은 `mocks/bizCase.js`, 저장 데이터는 그대로 두고 `/v1/biz/*` 응답만 바꾼다). 공고 데이터는 한 번 저장되면 그날 날짜로 굳으므로, 이 데이터가 추가되기 전에 저장했거나 날이 바뀌어 입금 기한·예약일이 지났으면 `__mock.reset()`
-- 기업 홈 로직: `src/composable/utils/biz-home/` 순수 함수(배너, 영업허가증, 최근 일자리, 일자리 탭, 컨설턴트, 인재, 코치마크, 메뉴 가드, 집계). 날짜는 `now`, 무작위는 `random`을 인자로 받는다. 미정 값은 `config.js`, 문구는 `messages.js`, 이동할 화면은 `targets.js`(없는 화면은 `null`). 테스트는 같은 폴더 `__tests__/`. 아직 화면에 연결하지 않음
+- 기업 홈(`/biz/home`, 기업 회원만, 로그인 후 기본 이동): `pages/biz/BizHome.vue` + 영역별 `components/biz/home/`. API `/v1/biz/{company,jobs,drafts,resumes,jobs/:id/repost,jobs/:id/publish}`, `/v1/{notices,faqs}`. 화면은 원본 데이터를 받아 `biz-home` 순수 함수로 배너·현황·최근 일자리·탭·컨설턴트·인재·코치마크를 정한다(`BizHome.vue`). 아직 없는 화면으로 가는 버튼은 `showPreparing()`
+- 기업 홈 MSW 데이터: 공고(`mocks/db.js`)에 상품·결제·검수·예약·게재 일시·등록 경로·담당자·근무 지역·입금 정보, 회사·임시저장·이력서 원본은 `mocks/bizDb.js`. `jobs?status=ALL&size=0`(전부), `POST jobs/:id/publish`(예약 공고 즉시 게재). 배너 등 상황은 콘솔 `__mock.bizCase('deposit')` (목록·설명은 `mocks/bizCase.js`, 저장 데이터는 그대로 두고 `/v1/biz/*` 응답만 바꾼다). 공고 데이터는 한 번 저장되면 그날 날짜로 굳으므로, 이 데이터가 추가되기 전에 저장했거나 날이 바뀌어 입금 기한·예약일이 지났으면 `__mock.reset()`
+- 기업 홈 로직: `src/composable/utils/biz-home/` 순수 함수(배너, 영업허가증, 최근 일자리, 일자리 탭, 컨설턴트, 인재, 코치마크, 메뉴 가드, 집계). 날짜는 `now`, 무작위는 `random`을 인자로 받는다. 미정 값은 `config.js`, 문구는 `messages.js`, 이동할 화면은 `targets.js`(없는 화면은 `null`). 테스트는 같은 폴더 `__tests__/`. 코치마크 저장(쿠키·sessionStorage)도 `coachmark.js`
 - 공고 상태(MSW): `OPEN` 진행 중, `WAIT` 대기, `CLOSED` 마감. 공개 목록에는 진행 중만. 예전에 저장된 MSW 데이터는 전부 진행 중으로 보이니 콘솔에서 `__mock.reset()`
 - 라우트 `meta.companyOnly`: 기업 회원만 (가드가 확인)
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `biz` 기업 회원 메뉴, `common` 로고만, `none` 헤더·푸터 없음)
@@ -26,7 +26,7 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 
 ## 인증
 로그인 시 액세스·리프레시 토큰을 Pinia(persist)에 저장. API가 401+AUTH002면 재발급 1회 후 재시도, 실패하면 로그아웃 후 로그인 화면. `meta.requiresAuth` 화면은 가드가 토큰을 확인한다.
-테스트 계정(MSW): `user01`(개인) / `biz01`·`biz02`(기업), 비밀번호 `test1234`. 공고 수정·삭제는 작성자 본인만 (`ownerId`). 예전에 저장된 MSW 데이터는 전부 biz01 것으로 보이니, biz02 공고를 보려면 콘솔에서 `__mock.reset()`
+테스트 계정(MSW): `user01`(개인) / `biz01`·`biz02`(기업), 비밀번호 `test1234`. 개발 모드(MSW)에서는 로그인 화면에 `biz01`/`test1234`가 미리 채워진다(운영 빌드에는 없음). 공고 수정·삭제는 작성자 본인만 (`ownerId`). 예전에 저장된 MSW 데이터는 전부 biz01 것으로 보이니, biz02 공고를 보려면 콘솔에서 `__mock.reset()`
 
 ## CSS 전환
 `.env.local`에 `VITE_STYLE=private`이고 `src/styles/private/main.css`가 있으면 그것을, 아니면 `src/styles/public/main.css`를 쓴다.

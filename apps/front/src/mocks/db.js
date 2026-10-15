@@ -34,23 +34,6 @@ export const AREAS = [
   { big: '부산', mid: '해운대구' },
 ];
 
-// 추천 인재. 이름은 가린 형태로만 내려준다
-export const TALENTS = Array.from({ length: 8 }, (_, i) => ({
-  talentId: 500 + i,
-  maskedName: `${['김', '이', '박', '최', '정', '강', '조', '윤'][i]}○○`,
-  gender: i % 2 ? '여' : '남',
-  age: 24 + ((i * 7) % 25),
-  title: [
-    '책임감 있게 끝까지 해내는 지원자입니다',
-    '소통을 잘하고 빠르게 배웁니다',
-    '현장 경험이 많은 경력자입니다',
-    '꼼꼼하게 일정을 관리합니다',
-  ][i % 4],
-  regions: [['부산 해운대구'], ['대전 유성구', '대전 서구'], ['인천 연수구'], ['광주 북구', '광주 동구']][i % 4],
-  career: i % 3 === 0 ? '신입' : `경력 ${1 + ((i * 5) % 17)}년`,
-  jobs: [CATEGORIES[i % CATEGORIES.length].categoryName, CATEGORIES[(i + 2) % CATEGORIES.length].categoryName],
-}));
-
 export const NOTICES = [
   '시스템 정기 작업 일정 안내',
   '기업 회원 이용약관 개정 안내',
@@ -274,21 +257,6 @@ export const deleteJob = jobId => {
 
 // 기업 회원의 공고 (최신 등록순). 기업 홈 상황(__mock.bizCase)을 입힌 복사본
 export const ownJobs = ownerId => applyCaseToJobs(load().jobs.filter(job => job.ownerId === ownerId));
-
-// 기업 홈 현황: 진행 중 공고 수, 총 지원자, 미열람 지원자, 최근 공고
-export const bizSummary = ownerId => {
-  const jobs = ownJobs(ownerId);
-  const sum = key => jobs.reduce((total, job) => total + job[key], 0);
-  const { description: _d, ...recentJob } = jobs[0] ?? {};
-  return {
-    stats: {
-      openJobCount: jobs.filter(job => job.status === 'OPEN').length,
-      applicantCount: sum('applicantCount'),
-      unreadCount: sum('unreadCount'),
-    },
-    recentJob: jobs.length ? recentJob : null,
-  };
-};
 
 // 기업 회원의 상태별 공고: 목록 + 상태별 건수. status=ALL이면 전부, size가 0이면 개수 제한 없음
 export const findBizJobs = (ownerId, { status = 'OPEN', size = 3 }) => {

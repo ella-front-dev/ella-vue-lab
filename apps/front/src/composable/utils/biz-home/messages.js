@@ -90,3 +90,23 @@ export const BANNER_MSG = {
     button: '확인하기',
   },
 };
+
+export const COACHMARK_MSG = {
+  title: '기업 홈, 이렇게 써 보세요',
+  items: [
+    '진행 중인 공고와 지원자 수를 한눈에 확인해요.',
+    '배너에서 입금·쿠폰·이용권 소식을 알려 드려요.',
+    '추천 인재에게 먼저 연락해 보세요.',
+  ],
+  dontShow: '다시 보지 않기',
+  close: '닫기',
+};
+
+export const HOME_MSG = {
+  repostConfirm: '같은 내용으로 오늘부터 30일 동안 게재할까요?',
+  repostConfirmText: '재등록',
+  repostDone: jobId => `재등록했어요. (공고 번호 ${jobId})`,
+  publishConfirmText: '게재',
+  certify: '기업 정보 인증',
+  noConsultant: '담당자 정보를 준비하고 있어요.',
+};
