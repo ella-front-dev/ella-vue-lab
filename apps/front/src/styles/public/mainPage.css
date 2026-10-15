@@ -1,0 +1,26 @@
+/* 메인, 404 */
+.main-page,
+.not-found {
+  text-align: center;
+}
+
+.main-page .cont-block-inner,
+.not-found .cont-block-inner {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.main-page p {
+  margin-bottom: 24px;
+  color: var(--c-text-sub);
+}
+
+/* 점검 */
+.maintenance {
+  padding: 120px 16px;
+  text-align: center;
+}
+
+.maintenance p {
+  color: var(--c-text-sub);
+}

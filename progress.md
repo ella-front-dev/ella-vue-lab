@@ -10,26 +10,30 @@
 1부: 비공개 참고 자료 보완(`_doc/` 안, 10~13단계) → 2부: `apps/` 직접 작성 → 3부: 기능 구현
 
 ## 다음 세션에서 이어갈 것
-- **2부 front 완료** (2026-10-15, main 병합). 로그인·공고 목록·상세, 공개 CSS 최소. lint·build 통과, reviewer 차단 이슈 없음
-  - API 설계: 응답 `{code,msg,data}`, 성공 `0000`, 인증 `/api/auth/v1/{login,logout,token/verify,token/refresh,system/status}`, 공고 `/api/job/v1/jobs(/:jobId)`·`/categories`. 401+AUTH002 → 재발급 1회 후 재시도
-  - 후속(권장): `useAxios.js`에서 401 동시 발생 시 `expireSession()` 한 번만 실행되게, 재발급 요청에 timeout. 브라우저 화면 확인 안 함
-  - 다음: admin 또는 mobile
-- 1부 10~12단계 완료(10단계 브라우저 화면 확인만 보류: 회사 PC 보안으로 Chrome 자동 조작 불가). 13단계 마무리 남음. 세부는 `_doc/sample-guide/CLAUDE.md` 4·6장
-- 이 PC: pnpm 11.28.2 설치함(2026-10-15). 네트워크가 매우 느림. npm·pnpm 설치를 동시에 돌리지 말 것 (같은 폴더 동시 설치로 실패한 적 있음)
-- 1부 작업물(문서, 리허설 앱 `_doc/rehearsal/*`)은 전부 `_doc/` 안에만 둔다
+- **순서 (2026-10-15 사용자 결정)**: front 공통 기준 정리 → **웹(front) 기능 구현 계획 작성·승인** → 구현 → mobile → admin
+- **front 공통 기준 정리** (`feat/front-base`): 레이아웃(`PageLayout` + `meta.layout.pageType`), 알림·로딩·점검 컴포넌트 분리, 공개 CSS를 비공개 스타일과 같은 파일 나눔·레이아웃 클래스 이름으로, 공고 수정·삭제는 작성자 본인만(MSW `ownerId`, 계정 `biz02` 추가). lint 0·build 성공(비공개 폴더 없이도), 결과물에 MSW 없음
+- **다음: 웹 기능 구현 계획**. 시안 `_doc/img/기업서비스 홈_a·b.jpg`(기업 회원 홈 대시보드) 기준. 시안에 실제 회사·사람 이름, 전화번호가 있으니 배치만 참고하고 글자·이미지는 쓰지 않는다. 비공개 스타일 `biz.css` 앞부분이 기업서비스 홈 스타일
+- front API 설계: 응답 `{code,msg,data}`, 성공 `0000`, 인증 `/api/auth/v1/{login,logout,token/verify,token/refresh,system/status}`, 공고 `/api/job/v1/jobs(/:jobId)`·`/categories`. 401+AUTH002 → 재발급 1회 후 재시도
+- 브라우저 화면 확인은 아직 한 번도 안 함 (사용자 수동 확인 필요)
+- 참고 자료 폴더 이름이 `_doc/sample-guide_v1`로 바뀜. `_doc/rehearsal/`은 이 PC에 없음
+- 이 PC 환경(2026-10-15 확인): Node 22.23.2, npm 10.9.8, pnpm 11.22.0 → 기준(Node 24.21.0, npm 11.19.0)과 다름. `npm ci`는 이 버전으로 했고 lockfile 변경 없음. npm·pnpm 설치를 동시에 돌리지 말 것
+- 비공개 스타일 준비법 (git 제외): 참고 자료 `front/files/css/*.css`를 `apps/front/src/styles/private/`에 복사 → 참고 자료의 대체 자산 스크립트로 `src/styles/private/assets/`에 생성 → CSS의 `@/assets/`를 `./assets/`로 치환
+- 차단 훅이 강제 삭제 명령을 막는다 (명령 안의 글자만 있어도). 임시 폴더는 새 이름으로 만든다
+- 1부 작업물은 전부 `_doc/` 안에만 둔다
 
 ## 할 일 — 1부 (`_doc/` 안, 커밋 안 함)
 - [x] 10단계 MSW: 작성·lint·build·API 시험 완료 (브라우저 확인 보류)
 - [x] 11단계 개발 문서("새 화면 추가하는 법"), 전체 개요 — front 문서대로 화면 추가해 검증
 - [x] 12단계 리허설: 가이드 재조립 결과가 리허설 앱과 동일
-- [ ] 13단계 마무리: 링크·용어 통일, 재점검
+- [x] 13단계 마무리: 링크·용어 통일, 재점검 (참고 자료 CLAUDE.md 기준 완료)
 
 ## 할 일 — 2부 (`apps/`, 커밋)
 - [x] 시작 전 결정: API 주소·결과 코드를 일반적인 이름으로 바꾼다 (2026-10-15)
 - [x] `apps/front` 세팅·뼈대·MSW(조회)·화면(로그인·목록·상세) — main 병합 (2026-10-15)
 - [x] `apps/front` 마무리 (`feat/front-finish`, 2026-10-15): 401 중복 처리·재발급 timeout, MSW 등록·수정·삭제, 등록·수정 화면, 상세 삭제(기업 회원), 공개 CSS 보강
-  - 남음: 브라우저 확인(이 PC에서 Chrome 자동 조작 불가 → 사용자 수동 확인). 권장: 수정 모드 제목, 작성자 본인만 수정·삭제(현재 기업 회원 누구나)
-- [ ] 공통 기준 정리: front 기준으로 세 앱 공통 구조·인증·MSW·CSS 전환
+  - 남음: 브라우저 확인(이 PC에서 Chrome 자동 조작 불가 → 사용자 수동 확인)
+- [x] 공통 기준 정리 (`feat/front-base`, 2026-10-15): 레이아웃·전역 컴포넌트·CSS 파일 나눔·작성자 본인 확인
+- [ ] 웹 기능 구현 계획 (기업 회원 홈 시안 기준) → 승인 후 구현
 - [ ] `apps/admin` (pnpm): 관리자 로그인, 공고 관리(목록·등록·수정·삭제)
 - [ ] `apps/mobile` (npm): front 조회 화면을 모바일 레이아웃으로
 - 원칙: 세션당 한 단계, 단계마다 lint·build → reviewer → 커밋·병합
@@ -40,9 +44,11 @@
 
 ## 완료
 - 2026-10-15 하네스 정비: 편집 후 lint 훅을 앱 단위·셸 없이·warning 0 기준으로, `.env` 읽기 차단을 하위 폴더까지, 앱 더미 env 커밋 허용, `_doc/`·`styles/private/` git 제외, 루트 CLAUDE.md 작성, reviewer에 비공개 자료 유출 검사 추가, 진행 기록을 이 파일로 통합
-- 2026-10-15 이전: 참고 자료 정리 (세부: `_doc/sample-guide/CLAUDE.md` 6장)
+- 2026-10-15 이전: 참고 자료 정리 (세부: `_doc/sample-guide_v1/CLAUDE.md` 6장)
 
 ## 결정 사항
+- 2026-10-15 mobile 전에 웹(front) 기능부터: 기업 회원 홈 시안이 PC용이고 모바일 시안은 아직 없음
+- 2026-10-15 화면 틀은 `section.ly-contents > div.cont-block-inner`, 헤더 종류는 `meta.layout.pageType`: 비공개 스타일과 클래스 이름이 같아야 `VITE_STYLE`만 바꿔 두 스타일을 오갈 수 있음
 - 2026-10-15 앱의 API 주소·결과 코드는 일반적인 이름으로 새로 정한다 (예: `/api/v1/item/...`, 성공 `0000`, 토큰 만료 `AUTH002`): 참고 자료의 주소·코드를 그대로 쓰면 출처를 짐작할 수 있음. 2부는 front부터, `feat/front-app` 브랜치에서
 - 2026-10-15 참고 자료의 원본 lockfile은 쓰지 않는다: `package.json` 범위로 새로 설치하고 lockfile을 새로 만든다. 범위 내 최신에서 빌드가 깨지는 패키지만 버전을 고정한다 (front의 vuetify 3.3.6)
 - 2026-10-15 저장소는 퍼블릭이 될 수 있다 → 앱 코드는 참고 자료를 보고 직접 작성. 참고 자료(`_doc/`)와 비공개 스타일(`apps/*/src/styles/private/`)은 git 제외. 한 번이라도 커밋하면 기록에 남으므로 처음부터 넣지 않는다. 커밋되는 글에는 참고 자료의 출처를 짐작할 표현을 쓰지 않는다

@@ -1,0 +1,30 @@
+<template>
+  <v-app class="wrapper">
+    <header v-if="pageType !== 'none'" class="header" :class="`header-${pageType}`">
+      <header-layout :page-type="pageType" />
+    </header>
+    <main class="ly-container">
+      <slot />
+    </main>
+    <footer v-if="pageType !== 'none'" class="footer">
+      <footer-layout />
+    </footer>
+  </v-app>
+</template>
+
+<script setup>
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import HeaderLayout from '@/components/layout/header/HeaderLayout.vue';
+import FooterLayout from '@/components/layout/footer/FooterLayout.vue';
+
+/*
+ * 레이아웃은 이것 하나다. 라우트의 meta.layout.pageType으로 헤더 종류만 바꾼다
+ *  - main: 기본 (개인 회원·비회원 메뉴)
+ *  - biz: 기업 회원 메뉴
+ *  - common: 로고만 (로그인 등)
+ *  - none: 헤더·푸터 없음
+ */
+const route = useRoute();
+const pageType = computed(() => route.meta.layout?.pageType ?? 'main');
+</script>

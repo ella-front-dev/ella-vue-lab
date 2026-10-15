@@ -1,0 +1,70 @@
+/* 공고 목록 */
+.job-list-page .search {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.job-list-page .search .v-select {
+  max-width: 180px;
+}
+
+.job-list-page .list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 16px 0 8px;
+}
+
+.job-list-page .v-list-item {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.job-list-page .v-pagination {
+  margin-top: 16px;
+}
+
+/* 공고 상세 */
+.job-detail-page .job-category {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--c-text-sub);
+}
+
+.job-detail-page h1 {
+  margin-top: 4px;
+}
+
+.job-detail-page .meta {
+  font-size: 0.9rem;
+  color: var(--c-text-muted);
+}
+
+.job-detail-page .description {
+  min-height: 160px;
+  margin: 24px 0;
+  padding: 24px;
+  background: var(--c-bg-soft);
+  border-radius: var(--radius);
+  white-space: pre-line;
+}
+
+.job-detail-page .actions {
+  justify-content: space-between;
+}
+
+/* 공고 등록·수정 */
+.job-regist-page .cont-block-inner {
+  max-width: 672px;
+}
+
+@media (max-width: 600px) {
+  .job-list-page .search {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .job-list-page .search .v-select {
+    max-width: none;
+  }
+}

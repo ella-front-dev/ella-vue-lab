@@ -17,6 +17,7 @@ export const CATEGORIES = [
 export const USERS = [
   { userId: 'user01', password: 'test1234', userName: '개인 회원', memberType: 'PERSON' },
   { userId: 'biz01', password: 'test1234', userName: '기업 회원', memberType: 'COMPANY' },
+  { userId: 'biz02', password: 'test1234', userName: '다른 기업 회원', memberType: 'COMPANY' },
   { userId: 'lock01', password: 'test1234', userName: '잠긴 회원', memberType: 'PERSON', locked: true },
 ];
 
@@ -43,6 +44,7 @@ const seed = () => {
       closeDate: toDate(addDays(today, 30 - i)),
       createdAt: toDate(addDays(today, -i)),
       viewCount: (i * 37) % 500,
+      ownerId: i % 4 === 3 ? 'biz02' : 'biz01',
     };
   });
   return { jobs, nextId: 1000 + jobs.length };
@@ -57,6 +59,10 @@ const load = () => {
   } catch (e) {
     state = seed();
   }
+  // 작성자 정보가 생기기 전에 저장된 공고는 biz01 것으로 본다
+  state.jobs.forEach(job => {
+    job.ownerId ??= 'biz01';
+  });
   return state;
 };
 
@@ -88,7 +94,7 @@ export const findJob = (jobId, { countView = false } = {}) => {
   return job;
 };
 
-export const insertJob = ({ title, categoryCode, description, closeDate }) => {
+export const insertJob = ({ title, categoryCode, description, closeDate }, ownerId) => {
   const db = load();
   const job = {
     jobId: db.nextId,
@@ -99,6 +105,7 @@ export const insertJob = ({ title, categoryCode, description, closeDate }) => {
     closeDate,
     createdAt: toDate(new Date()),
     viewCount: 0,
+    ownerId,
   };
   db.nextId += 1;
   db.jobs.unshift(job);

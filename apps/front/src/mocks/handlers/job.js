@@ -3,7 +3,7 @@ import { CATEGORIES, deleteJob, findJob, findJobs, insertJob, updateJob } from '
 import { authenticate } from '@/mocks/auth.js';
 import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
 
-// 채용 공고 서버 흉내. 조회는 로그인 없이, 등록·수정·삭제는 기업 회원만
+// 채용 공고 서버 흉내. 조회는 로그인 없이, 등록은 기업 회원만, 수정·삭제는 작성자 본인만
 const P = import.meta.env.VITE_JOB_PREFIX;
 
 const validate = ({ title, categoryCode, closeDate }) => {
@@ -11,12 +11,20 @@ const validate = ({ title, categoryCode, closeDate }) => {
   return undefined;
 };
 
-// 로그인 + 기업 회원 확인. 통과하면 undefined
+// 로그인 + 기업 회원 확인. 통과하면 { user }, 아니면 { response }
 const requireCompany = request => {
   const auth = authenticate(request);
-  if (auth.response) return auth.response;
-  if (auth.user.memberType !== 'COMPANY') return fail('E403', '기업 회원만 할 수 있어요.');
-  return undefined;
+  if (auth.response) return auth;
+  if (auth.user.memberType !== 'COMPANY') return { response: fail('E403', '기업 회원만 할 수 있어요.') };
+  return auth;
+};
+
+// 수정·삭제할 공고 찾기 + 작성자 본인 확인. 통과하면 { job }, 아니면 { response }
+const requireOwnJob = (jobId, user) => {
+  const job = findJob(jobId);
+  if (!job) return { response: fail('E404', '공고를 찾을 수 없어요.') };
+  if (job.ownerId !== user.userId) return { response: fail('E403', '내가 등록한 공고만 수정·삭제할 수 있어요.') };
+  return { job };
 };
 
 export const jobHandlers = [
@@ -46,29 +54,37 @@ export const jobHandlers = [
   }),
 
   http.post(`${P}/v1/jobs`, async ({ request }) => {
-    const blocked = (await common()) ?? requireCompany(request);
+    const blocked = await common();
     if (blocked) return blocked;
+    const { user, response } = requireCompany(request);
+    if (response) return response;
     const body = await request.json();
     const invalid = validate(body);
     if (invalid) return invalid;
-    return ok({ jobId: insertJob(body).jobId });
+    return ok({ jobId: insertJob(body, user.userId).jobId });
   }),
 
   http.put(`${P}/v1/jobs/:jobId`, async ({ request, params }) => {
-    const blocked = (await common()) ?? requireCompany(request);
+    const blocked = await common();
     if (blocked) return blocked;
+    const auth = requireCompany(request);
+    if (auth.response) return auth.response;
+    const own = requireOwnJob(params.jobId, auth.user);
+    if (own.response) return own.response;
     const body = await request.json();
     const invalid = validate(body);
     if (invalid) return invalid;
-    const job = updateJob(params.jobId, body);
-    if (!job) return fail('E404', '공고를 찾을 수 없어요.');
-    return ok({ jobId: job.jobId });
+    return ok({ jobId: updateJob(params.jobId, body).jobId });
   }),
 
   http.delete(`${P}/v1/jobs/:jobId`, async ({ request, params }) => {
-    const blocked = (await common()) ?? requireCompany(request);
+    const blocked = await common();
     if (blocked) return blocked;
-    if (!deleteJob(params.jobId)) return fail('E404', '공고를 찾을 수 없어요.');
+    const auth = requireCompany(request);
+    if (auth.response) return auth.response;
+    const own = requireOwnJob(params.jobId, auth.user);
+    if (own.response) return own.response;
+    deleteJob(params.jobId);
     return ok();
   }),
 ];

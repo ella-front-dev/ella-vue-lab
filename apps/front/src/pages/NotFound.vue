@@ -1,7 +1,9 @@
 <template>
-  <section class="not-found">
-    <h1>페이지를 찾을 수 없어요</h1>
-    <v-btn variant="tonal" :to="Path.main">처음으로</v-btn>
+  <section class="ly-contents not-found">
+    <div class="cont-block-inner">
+      <h1>페이지를 찾을 수 없어요</h1>
+      <v-btn variant="tonal" :to="Path.main">처음으로</v-btn>
+    </div>
   </section>
 </template>
 
