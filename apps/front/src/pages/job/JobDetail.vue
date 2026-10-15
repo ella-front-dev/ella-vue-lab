@@ -8,22 +8,49 @@
     </template>
     <p v-else-if="loaded" class="empty">공고를 불러오지 못했어요.</p>
 
-    <v-btn variant="tonal" :to="Path.job.list">목록으로</v-btn>
+    <div class="actions">
+      <v-btn variant="tonal" :to="Path.job.list">목록으로</v-btn>
+      <template v-if="job && authStore.isCompany">
+        <v-btn color="primary" :to="{ path: Path.job.regist, query: { jobId: job.jobId } }">수정</v-btn>
+        <v-btn color="error" variant="outlined" @click="onDelete">삭제</v-btn>
+      </template>
+    </div>
   </section>
 </template>
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import Path from '@/paths/routingPath.js';
+import useAuthStore from '@/stores/useAuthStore.js';
 import useCommonStore from '@/stores/useCommonStore.js';
-import { actionJobDetail } from '@/composable/actions/useJob.js';
-import { showFail } from '@/composable/utils/alertUtil.js';
+import { actionDeleteJob, actionJobDetail } from '@/composable/actions/useJob.js';
+import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
 
 const route = useRoute();
+const router = useRouter();
+const authStore = useAuthStore();
 const commonStore = useCommonStore();
 const job = ref(null);
 const loaded = ref(false);
+
+const onDelete = async () => {
+  if (!(await showAlert({ type: 'confirm', contents: ['이 공고를 삭제할까요?'], confirmText: '삭제' }))) return;
+  commonStore.setLoading(true);
+  try {
+    const result = await actionDeleteJob(job.value.jobId);
+    if (result?.code !== '0000') {
+      showFail(result);
+      return;
+    }
+    await showAlert({ contents: ['삭제했어요.'] });
+    router.replace(Path.job.list);
+  } catch (e) {
+    showFail(e.response?.data);
+  } finally {
+    commonStore.setLoading(false);
+  }
+};
 
 onMounted(async () => {
   const { jobId } = route.query;
