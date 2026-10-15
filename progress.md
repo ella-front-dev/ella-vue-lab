@@ -14,7 +14,7 @@
 - **▶ 다음: 기업 홈 3단계 화면 연결** (배너, 최근 일자리, 탭·대기 중 버튼, 컨설턴트, 인재, 집계, 코치마크). 지금 화면(`components/biz/home/*`)이 쓰는 옛 응답 필드(`consultant`, `certifiedUntil`, `products`, `talents/recommend`의 `maskedName` 등)는 3단계에서 화면을 바꾼 뒤 정리
   - 3단계에서 함께: **로그인 화면에 테스트 ID/PW 미리 입력** (사용자 요청). 개발 모드(MSW)에서만, 빌드 결과물에는 들어가지 않게
   - 화면 쪽 조립: `BannerContext`는 `company`(license·pendingPayments·promotions·coupons·passes) + `jobs?status=ALL&size=0` + 진행 중 공고의 `unreadCount` 합. 인재는 `resumes`의 `appliedIds`+`viewedIds`를 `excludeIds`로
-- **기업 홈 2단계 MSW 데이터 확장 완료** (`feat/biz-home-mock`, 2026-10-15): 기존 응답은 그대로 두고 필드·API만 더함
+- **기업 홈 2단계 MSW 데이터 확장 완료** (`feat/biz-home-mock`, 2026-10-15, main 병합): 기존 응답은 그대로 두고 필드·API만 더함
   - 공고(`mocks/db.js`): 상품·결제·검수·예약·`postedAt`·등록 경로·담당자·근무 지역·입금 정보. 대기 공고는 biz01에 예약·입금 대기·무료 검수 전·후 4건, biz02에 경우 없음(UNKNOWN) 1건. 공개 목록·상세에서는 결제·담당자 항목을 뺌. 등록은 회사 지역, 재등록은 원래 공고 지역
   - 회사·임시저장·이력서(`mocks/bizDb.js`, `COMPANIES`를 db.js에서 옮김): biz01 직접 가입·영업허가증 대상 아님·이용권·쿠폰·프로모션, biz02 가입 대행·영업허가증 신청. `products`는 이용권·쿠폰에서 계산
   - API: `GET /v1/biz/drafts`, `GET /v1/biz/resumes`, `jobs?status=ALL&size=0`, `POST /v1/biz/jobs/:id/publish`(결제 완료 예약 대기만, 아니면 E409). `actions/useBiz.js`에 함수 추가(아직 화면에서 안 씀)
