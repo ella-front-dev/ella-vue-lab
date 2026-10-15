@@ -9,16 +9,9 @@
       <nav class="header-menu header-menu-bar">
         <ul class="header-menu-list">
           <li v-for="menu in menus" :key="menu.name">
-            <v-btn
-              v-if="menu.path"
-              variant="text"
-              :to="menu.path"
-              class="btn-menu-link"
-              :class="{ on: isActive(menu) }"
-            >
+            <v-btn variant="text" class="btn-menu-link" :class="{ on: isActive(menu) }" @click="onBizMenu(menu)">
               {{ menu.name }}
             </v-btn>
-            <v-btn v-else variant="text" class="btn-menu-link" @click="showPreparing">{{ menu.name }}</v-btn>
           </li>
         </ul>
       </nav>
@@ -79,6 +72,8 @@ import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionLogout } from '@/composable/actions/useAuth.js';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
+import { goMenu } from '@/composable/utils/biz-home/navGuard.js';
+import { TARGET } from '@/composable/utils/biz-home/targets.js';
 
 const props = defineProps({
   pageType: { type: String, required: true },
@@ -96,11 +91,11 @@ const authStore = useAuthStore();
 const MENUS = {
   main: [{ name: '채용 공고', path: Path.job.list, match: '/job/' }],
   biz: [
-    { name: '홈', path: Path.biz.home, match: Path.biz.home },
-    { name: '공고 관리' },
-    { name: '인재 검색' },
-    { name: '상품 관리' },
-    { name: '결제 내역' },
+    { name: '홈', target: TARGET.BIZ_HOME, match: Path.biz.home },
+    { name: '공고 관리', target: TARGET.JOB_MANAGE_ING },
+    { name: '인재 검색', target: TARGET.TALENT_MANAGE },
+    { name: '상품 관리', target: TARGET.PRODUCT_GUIDE },
+    { name: '결제 내역', target: TARGET.JOB_EDIT_PAYMENT },
   ],
 };
 // 기업 회원은 일반 헤더에서도 기업 홈으로 갈 수 있게
@@ -109,7 +104,10 @@ const menus = computed(() => {
   const main = MENUS[props.pageType] ?? MENUS.main;
   return authStore.isCompany ? [...main, { name: '기업 홈', path: Path.biz.home, match: Path.biz.home }] : main;
 });
-const isActive = menu => route.path.startsWith(menu.match);
+const isActive = menu => !!menu.match && route.path.startsWith(menu.match);
+
+// 기업 서비스 메뉴: 미로그인이면 로그인 후 원래 화면으로, 없는 화면이면 "준비 중"
+const onBizMenu = menu => goMenu(router, { from: 'BIZ_GNB', service: 'BIZ', target: menu.target }, authStore.isLogin);
 
 const onLogout = async () => {
   try {
