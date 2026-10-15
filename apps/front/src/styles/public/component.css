@@ -1,0 +1,25 @@
+/* 화면 제목 */
+.ly-contents h1 {
+  margin: 0 0 16px;
+  font-size: 1.6rem;
+}
+
+/* 버튼 묶음 (화면 아래) */
+.actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* 빈 결과 (목록·상세) */
+.list-empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--c-text-muted);
+}
+
+/* 알림 창 */
+.alert-dialog .v-card-text p {
+  margin: 0;
+}

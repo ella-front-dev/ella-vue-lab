@@ -14,10 +14,15 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - `src/end-point/`: API 주소, `src/paths/routingPath.js`: 화면 주소, `src/routes/`: 라우터·가드
 - `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.expire()`, `__mock.reset()`
 - 화면: 메인, 로그인, 공고 목록·상세, 등록·수정(`/job/regist?jobId=`, 기업 회원만). 삭제는 상세에서
+- 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `biz` 기업 회원 메뉴, `common` 로고만, `none` 헤더·푸터 없음)
+- 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`. 화면 전용 클래스는 비공개 스타일에 같은 이름이 없는지 확인하고 쓴다 (겹치면 `VITE_STYLE=private`에서 엉뚱한 스타일이 입혀짐)
+- 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
 
 ## 인증
 로그인 시 액세스·리프레시 토큰을 Pinia(persist)에 저장. API가 401+AUTH002면 재발급 1회 후 재시도, 실패하면 로그아웃 후 로그인 화면. `meta.requiresAuth` 화면은 가드가 토큰을 확인한다.
-테스트 계정(MSW): `user01` / `biz01`, 비밀번호 `test1234`
+테스트 계정(MSW): `user01`(개인) / `biz01`·`biz02`(기업), 비밀번호 `test1234`. 공고 수정·삭제는 작성자 본인만 (`ownerId`). 예전에 저장된 MSW 데이터는 전부 biz01 것으로 보이니, biz02 공고를 보려면 콘솔에서 `__mock.reset()`
 
 ## CSS 전환
 `.env.local`에 `VITE_STYLE=private`이고 `src/styles/private/main.css`가 있으면 그것을, 아니면 `src/styles/public/main.css`를 쓴다.
+- 공개 스타일은 비공개 스타일과 파일 나눔(`base`, `layout`, `component`, 페이지별)과 레이아웃 클래스 이름(`wrapper`, `header`, `header-top`, `logo`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등)을 같게 둔다
+- 비공개 스타일이 참조하는 이미지·폰트는 `src/styles/private/assets/`에 대체 파일로 둔다 (git 제외)

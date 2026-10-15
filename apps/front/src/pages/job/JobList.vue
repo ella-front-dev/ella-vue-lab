@@ -1,38 +1,39 @@
 <template>
-  <section class="job-list">
-    <h1>채용 공고</h1>
+  <section class="ly-contents job-list-page">
+    <div class="cont-block-inner">
+      <h1>채용 공고</h1>
 
-    <v-form class="search" @submit.prevent="search">
-      <v-select
-        v-model="query.categoryCode"
-        :items="categories"
-        item-title="categoryName"
-        item-value="categoryCode"
-        label="분야"
-        clearable
-        hide-details
-      />
-      <v-text-field v-model.trim="query.keyword" label="제목 검색" hide-details />
-      <v-btn type="submit" color="primary">검색</v-btn>
-    </v-form>
+      <v-form class="search" @submit.prevent="search">
+        <v-select
+          v-model="query.categoryCode"
+          :items="categories"
+          item-title="categoryName"
+          item-value="categoryCode"
+          label="분야"
+          clearable
+          hide-details
+        />
+        <v-text-field v-model.trim="query.keyword" label="제목 검색" hide-details />
+        <v-btn type="submit" color="primary">검색</v-btn>
+      </v-form>
 
-    <div class="list-head">
-      <p class="total">전체 {{ totalCount }}건</p>
-      <v-btn v-if="authStore.isCompany" color="primary" :to="Path.job.regist">공고 등록</v-btn>
+      <div class="list-head">
+        <p class="total">전체 {{ totalCount }}건</p>
+      </div>
+
+      <v-list v-if="list.length" lines="two">
+        <v-list-item
+          v-for="job in list"
+          :key="job.jobId"
+          :title="job.title"
+          :subtitle="`${job.categoryName} · 마감 ${job.closeDate} · 조회 ${job.viewCount}`"
+          @click="goDetail(job.jobId)"
+        />
+      </v-list>
+      <p v-else-if="loaded" class="list-empty">등록된 공고가 없어요.</p>
+
+      <v-pagination v-if="pageCount > 1" v-model="query.page" :length="pageCount" @update:model-value="load" />
     </div>
-
-    <v-list v-if="list.length" lines="two">
-      <v-list-item
-        v-for="job in list"
-        :key="job.jobId"
-        :title="job.title"
-        :subtitle="`${job.categoryName} · 마감 ${job.closeDate} · 조회 ${job.viewCount}`"
-        @click="goDetail(job.jobId)"
-      />
-    </v-list>
-    <p v-else-if="loaded" class="empty">등록된 공고가 없어요.</p>
-
-    <v-pagination v-if="pageCount > 1" v-model="query.page" :length="pageCount" @update:model-value="load" />
   </section>
 </template>
 
@@ -40,14 +41,12 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
 import useCommonStore from '@/stores/useCommonStore.js';
 import { actionCategoryList, actionJobList } from '@/composable/actions/useJob.js';
 import { showFail } from '@/composable/utils/alertUtil.js';
 
 const PAGE_SIZE = 10;
 const router = useRouter();
-const authStore = useAuthStore();
 const commonStore = useCommonStore();
 const query = reactive({ page: 1, keyword: '', categoryCode: null });
 const categories = ref([]);

@@ -1,25 +1,27 @@
 <template>
-  <section class="job-detail">
-    <template v-if="job">
-      <p class="category">{{ job.categoryName }}</p>
-      <h1>{{ job.title }}</h1>
-      <p class="meta">등록 {{ job.createdAt }} · 마감 {{ job.closeDate }} · 조회 {{ job.viewCount }}</p>
-      <div class="description">{{ job.description }}</div>
-    </template>
-    <p v-else-if="loaded" class="empty">공고를 불러오지 못했어요.</p>
-
-    <div class="actions">
-      <v-btn variant="tonal" :to="Path.job.list">목록으로</v-btn>
-      <template v-if="job && authStore.isCompany">
-        <v-btn color="primary" :to="{ path: Path.job.regist, query: { jobId: job.jobId } }">수정</v-btn>
-        <v-btn color="error" variant="outlined" @click="onDelete">삭제</v-btn>
+  <section class="ly-contents job-detail-page">
+    <div class="cont-block-inner">
+      <template v-if="job">
+        <p class="job-category">{{ job.categoryName }}</p>
+        <h1>{{ job.title }}</h1>
+        <p class="meta">등록 {{ job.createdAt }} · 마감 {{ job.closeDate }} · 조회 {{ job.viewCount }}</p>
+        <div class="description">{{ job.description }}</div>
       </template>
+      <p v-else-if="loaded" class="list-empty">공고를 불러오지 못했어요.</p>
+
+      <div class="actions">
+        <v-btn variant="tonal" :to="Path.job.list">목록으로</v-btn>
+        <template v-if="isOwner">
+          <v-btn color="primary" :to="{ path: Path.job.regist, query: { jobId: job.jobId } }">수정</v-btn>
+          <v-btn color="error" variant="outlined" @click="onDelete">삭제</v-btn>
+        </template>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
@@ -33,6 +35,8 @@ const authStore = useAuthStore();
 const commonStore = useCommonStore();
 const job = ref(null);
 const loaded = ref(false);
+// 수정·삭제는 작성자 본인만
+const isOwner = computed(() => !!job.value && job.value.ownerId === authStore.user?.userId);
 
 const onDelete = async () => {
   if (!(await showAlert({ type: 'confirm', contents: ['이 공고를 삭제할까요?'], confirmText: '삭제' }))) return;
