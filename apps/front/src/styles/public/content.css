@@ -17,7 +17,7 @@
 }
 
 .job-list-page .v-list-item {
-  border-bottom: 1px solid var(--c-line);
+  border-bottom: 1px solid var(--cool-gray-200);
 }
 
 .job-list-page .v-pagination {
@@ -28,7 +28,7 @@
 .job-detail-page .job-category {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--c-text-sub);
+  color: var(--cool-gray-600);
 }
 
 .job-detail-page h1 {
@@ -37,15 +37,15 @@
 
 .job-detail-page .meta {
   font-size: 0.9rem;
-  color: var(--c-text-muted);
+  color: var(--cool-gray-500);
 }
 
 .job-detail-page .description {
   min-height: 160px;
   margin: 24px 0;
   padding: 24px;
-  background: var(--c-bg-soft);
-  border-radius: var(--radius);
+  background: var(--cool-gray-50);
+  border-radius: var(--radius-12);
   white-space: pre-line;
 }
 

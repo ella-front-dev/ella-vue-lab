@@ -16,10 +16,94 @@
 .list-empty {
   padding: 48px 0;
   text-align: center;
-  color: var(--c-text-muted);
+  color: var(--cool-gray-500);
 }
 
 /* 알림 창 */
 .alert-dialog .v-card-text p {
   margin: 0;
 }
+
+/*
+ * 공통 컴포넌트: 클래스 이름은 비공개 스타일과 같다. Vuetify 컴포넌트에 붙여 쓴다
+ *   <v-btn class="btn _primary _size40" variant="flat">
+ *   <v-btn class="btn-link _size14 _gray-500 no-line _arrow" variant="text">
+ *   <v-chip class="flag _primary" size="small">
+ * 값은 공개용으로 따로 정했다 (크기 단계: 기본 44, 40, 36, 32)
+ */
+
+/* 버튼 */
+.v-btn.btn {
+  --v-btn-height: 44px;
+  min-width: 72px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  border-radius: 6px;
+}
+
+.v-btn.btn._primary { color: #fff; background: var(--primary-blue-900); }
+.v-btn.btn._secondary { color: var(--primary-blue-900); background: #fff; box-shadow: inset 0 0 0 1px var(--primary-blue-700); }
+.v-btn.btn._white { color: var(--primary-blue-900); background: #fff; }
+.v-btn.btn._gray { color: var(--cool-gray-700); background: var(--cool-gray-100); }
+
+.v-btn.btn._size40 { --v-btn-height: 40px; padding: 0 18px; font-size: 14px; }
+.v-btn.btn._size36 { --v-btn-height: 36px; padding: 0 14px; font-size: 14px; }
+.v-btn.btn._size32 { --v-btn-height: 32px; padding: 0 12px; font-size: 13px; }
+.v-btn.btn._round { border-radius: 20px; }
+.v-btn.btn.v-btn--disabled { color: var(--cool-gray-500); background: var(--cool-gray-100); box-shadow: none; }
+
+/* 링크형 버튼: 기본은 밑줄, no-line이면 밑줄 없음 */
+.v-btn.btn-link {
+  height: auto;
+  min-width: 0;
+  padding: 2px 0;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.v-btn.btn-link .v-btn__overlay { opacity: 0 !important; }
+.v-btn.btn-link._size16 { font-size: 16px; }
+.v-btn.btn-link._size14 { font-size: 14px; }
+.v-btn.btn-link._size13 { font-size: 13px; }
+.v-btn.btn-link._size12 { font-size: 12px; }
+.v-btn.btn-link._bold { font-weight: 700; }
+.v-btn.btn-link.no-line { text-decoration: none; }
+.v-btn.btn-link._gray-500 { color: var(--cool-gray-500); }
+.v-btn.btn-link._gray-600 { color: var(--cool-gray-600); }
+.v-btn.btn-link._arrow .v-btn__content::after { content: '›'; margin-left: 3px; font-size: 1.2em; }
+.v-btn.btn-link._ellipsis { max-width: 100%; }
+.v-btn.btn-link._ellipsis .v-btn__content { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* 플래그 */
+.v-chip.flag {
+  height: 22px;
+  padding: 0 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cool-gray-600);
+  border-radius: 4px;
+  background: var(--cool-gray-100);
+}
+
+.v-chip.flag._primary { color: var(--primary-blue-900); background: var(--primary-blue-100); }
+
+/* 글자 */
+.title-20 { font-size: 20px; font-weight: 700; line-height: 1.4; }
+.title-18 { font-size: 18px; font-weight: 700; line-height: 1.4; }
+.title-16 { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.title-14 { font-size: 14px; font-weight: 700; line-height: 1.4; }
+.txt-16 { font-size: 16px; }
+.txt-14 { font-size: 14px; }
+.txt-13 { font-size: 13px; }
+.txt-12 { font-size: 12px; }
+.text-bold { font-weight: 700; }
+.text-primary-900 { color: var(--primary-blue-900); }
+.text-gray-900 { color: var(--cool-gray-900); }
+.text-gray-600 { color: var(--cool-gray-600); }
+.text-gray-500 { color: var(--cool-gray-500); }

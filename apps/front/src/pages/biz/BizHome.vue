@@ -6,11 +6,11 @@
           <biz-status-card class="area-status" :summary="summary" @changed="loadSummary" />
 
           <div class="biz-home-promo area-promo">
-            <p class="sub">기간 한정 혜택</p>
-            <p class="promo-tit">정액권 결제 시<br />게재 기간 2배!</p>
-            <div class="foot">
-              <span>(일부 상품 제외)</span>
-              <v-btn size="small" variant="flat" @click="showPreparing">상품 안내</v-btn>
+            <p class="txt-12">기간 한정 혜택</p>
+            <p class="title-18">정액권 결제 시<br />게재 기간 2배!</p>
+            <div class="promo-foot">
+              <span class="txt-12">(일부 상품 제외)</span>
+              <v-btn class="btn _white _size32" variant="flat" @click="showPreparing">상품 안내</v-btn>
             </div>
           </div>
 
@@ -20,14 +20,14 @@
         </div>
 
         <div class="biz-home-banners">
-          <button type="button" class="is-green" @click="showPreparing">
-            <strong>작은 가게 채용도 빠르게</strong>
-            <span>첫 공고를 등록하면 상품 할인 혜택을 드려요</span>
+          <button type="button" class="banner-green" @click="showPreparing">
+            <strong class="title-20">작은 가게 채용도 빠르게</strong>
+            <span class="txt-14 text-gray-600">첫 공고를 등록하면 상품 할인 혜택을 드려요</span>
             <v-icon icon="mdi-storefront-outline" size="44" />
           </button>
-          <button type="button" class="is-purple" @click="showPreparing">
-            <strong>공고 등록 전에 꼭 확인해 주세요</strong>
-            <span>등록 기준에 맞지 않는 공고는 게재되지 않아요</span>
+          <button type="button" class="banner-purple" @click="showPreparing">
+            <strong class="title-20">공고 등록 전에 꼭 확인해 주세요</strong>
+            <span class="txt-14 text-gray-600">등록 기준에 맞지 않는 공고는 게재되지 않아요</span>
             <v-icon icon="mdi-alert-circle-outline" size="44" />
           </button>
         </div>
@@ -40,12 +40,12 @@
           <biz-board-card title="공지사항" type="notice" :items="notices" />
           <biz-board-card title="자주하는 질문" type="faq" :items="faqs" />
           <div class="biz-home-side">
-            <button type="button" class="is-mint" @click="showPreparing">
-              <span class="biz-home-chip">등록 도우미</span>
-              <span>공고 등록이 어렵다면<br /><strong>등록 도우미</strong>를 찾아 주세요</span>
+            <button type="button" class="side-mint" @click="showPreparing">
+              <v-chip class="flag _primary" size="small">등록 도우미</v-chip>
+              <span class="txt-16 text-gray-600">공고 등록이 어렵다면<br /><strong class="text-gray-900">등록 도우미</strong>를 찾아 주세요</span>
             </button>
-            <button type="button" class="is-pink" @click="showPreparing">
-              <span>채용 <strong>소식지 보기</strong></span>
+            <button type="button" class="side-pink" @click="showPreparing">
+              <span class="txt-16 text-gray-600">채용 <strong class="text-gray-900">소식지 보기</strong></span>
               <v-icon icon="mdi-arrow-right" size="18" />
             </button>
           </div>

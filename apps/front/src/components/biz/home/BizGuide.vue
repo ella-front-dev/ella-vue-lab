@@ -2,28 +2,28 @@
   <div class="biz-guide">
     <div class="biz-guide-tips">
       <div class="cont-block-inner">
-        <h2 class="biz-home-section-title">빠른 채용을 위한 TIP</h2>
+        <p class="biz-home-section-title title-16">빠른 채용을 위한 TIP</p>
         <ul>
           <li v-for="tip in TIPS" :key="tip.link">
-            <p>
+            <p class="txt-16 text-gray-600">
               {{ tip.text }}<br />
-              <strong>{{ tip.strong }}</strong>
+              <strong class="text-gray-900">{{ tip.strong }}</strong>
             </p>
-            <button type="button" @click="showPreparing">
+            <v-btn class="btn-link _size13 _bold no-line text-primary-900" variant="text" @click="showPreparing">
               {{ tip.link }}
-              <v-icon icon="mdi-arrow-right-circle-outline" size="16" />
-            </button>
+              <v-icon icon="mdi-arrow-right-circle-outline" size="16" end />
+            </v-btn>
           </li>
         </ul>
       </div>
     </div>
 
     <div class="cont-block-inner">
-      <h2 class="biz-home-section-title">부가 서비스</h2>
+      <p class="biz-home-section-title title-16">부가 서비스</p>
       <ul class="biz-guide-services">
         <li v-for="service in SERVICES" :key="service.name">
-          <button type="button" @click="showPreparing">
-            <span class="icon"><v-icon :icon="service.icon" size="20" /></span>
+          <button type="button" class="txt-13" @click="showPreparing">
+            <span class="service-icon"><v-icon :icon="service.icon" size="20" /></span>
             {{ service.name }}
           </button>
         </li>

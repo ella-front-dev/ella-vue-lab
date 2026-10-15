@@ -29,3 +29,10 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 `.env.local`에 `VITE_STYLE=private`이고 `src/styles/private/main.css`가 있으면 그것을, 아니면 `src/styles/public/main.css`를 쓴다.
 - 공개 스타일은 비공개 스타일과 파일 나눔(`base`, `layout`, `component`, 페이지별)과 레이아웃 클래스 이름(`wrapper`, `header`, `header-top`, `logo`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등)을 같게 둔다
 - 비공개 스타일이 참조하는 이미지·폰트는 `src/styles/private/assets/`에 대체 파일로 둔다 (git 제외)
+- **CSS 변수 이름은 비공개 스타일과 같다** (`--primary-blue-900`, `--cool-gray-600`, `--text-14`, `--radius-12` …). 공개 `base.css`는 이름만 같고 값은 따로
+- **공통 컴포넌트 클래스도 비공개 스타일과 같은 이름**을 Vuetify 컴포넌트에 붙여 쓴다. 공개용 정의는 `public/component.css`
+  - 버튼 `<v-btn class="btn _primary _size40" variant="flat">` (`_secondary` `_white` `_gray`, `_size40/36/32`, `_round`)
+  - 링크 `<v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text">`
+  - 플래그 `<v-chip class="flag _primary" size="small">`
+  - 글자 `title-20/18/16/14`, `txt-16/14/13/12`, `text-bold`, `text-primary-900`, `text-gray-900/600/500`
+- `src/styles/shared/`: 어느 스타일이든 **항상** 불러오는 화면 배치(비공개 스타일에 없는, 시안으로 새로 만든 화면). 값은 쓰지 않고 변수만 쓴다 → private에서는 원본 값으로 그려진다. 지금은 기업 홈(`biz-home.css`)

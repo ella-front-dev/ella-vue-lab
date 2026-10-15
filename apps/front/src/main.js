@@ -16,6 +16,8 @@ if (import.meta.env.MODE === 'dev' && import.meta.env.VITE_USE_MSW !== 'N') {
 const privateStyle = import.meta.glob('./styles/private/main.css');
 const loadPrivateStyle = import.meta.env.VITE_STYLE === 'private' && privateStyle['./styles/private/main.css'];
 await (loadPrivateStyle ? loadPrivateStyle() : import('@/styles/public/main.css'));
+// 어느 스타일이든 함께 쓰는 화면 배치 (변수만 쓰므로 위에서 고른 스타일의 값으로 그려진다)
+await import('@/styles/shared/main.css');
 
 createApp(App)
   .use(createPinia().use(createPersistedState()))

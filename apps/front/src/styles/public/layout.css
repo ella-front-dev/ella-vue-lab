@@ -6,7 +6,7 @@
 /* 본문 폭: 화면 안의 블록은 .cont-block-inner로 가운데 정렬 */
 .cont-block-inner {
   width: 100%;
-  max-width: var(--page-width);
+  max-width: var(--cont-width);
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -23,8 +23,8 @@
 .header {
   position: relative;
   z-index: 10;
-  background: var(--c-bg);
-  border-bottom: 1px solid var(--c-line);
+  background: var(--cool-gray-0);
+  border-bottom: 1px solid var(--cool-gray-200);
 }
 
 .header-top .cont-block-inner {
@@ -38,7 +38,7 @@
   margin: 0;
   font-size: 1.4rem;
   font-weight: 800;
-  color: var(--c-primary);
+  color: var(--primary-blue-900);
   white-space: nowrap;
 }
 
@@ -58,12 +58,12 @@
   background: none;
   border: 0;
   cursor: pointer;
-  color: var(--c-text);
+  color: var(--cool-gray-900);
 }
 
 .btn-menu-link:hover,
 .btn-menu-link.on {
-  color: var(--c-primary);
+  color: var(--primary-blue-900);
 }
 
 .header-members {
@@ -75,7 +75,7 @@
 
 .header-members-info {
   font-size: 0.9rem;
-  color: var(--c-text-sub);
+  color: var(--cool-gray-600);
 }
 
 /* 로고만 있는 헤더 (로그인 등) */
@@ -83,15 +83,28 @@
   justify-content: center;
 }
 
-/* 기업 회원 헤더: 아래 선을 주 색상으로 */
-.header-biz {
-  border-bottom: 2px solid var(--c-primary);
+/* 기업 회원 헤더: header-bottom 한 줄 (배치는 styles/shared/biz-home.css) */
+.header-bottom {
+  background: var(--cool-gray-0);
+}
+
+.header-menu .btn-menu-link.v-btn {
+  --v-btn-height: 72px;
+  padding: 0 14px;
+  font-size: var(--text-16);
+  letter-spacing: -0.05em;
+}
+
+.header-bottom-utils {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* 푸터 */
 .footer {
-  border-top: 1px solid var(--c-line);
-  background: var(--c-bg-soft);
+  border-top: 1px solid var(--cool-gray-200);
+  background: var(--cool-gray-50);
 }
 
 .footer-inner {
@@ -101,7 +114,7 @@
 .footer .copyright {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--c-text-muted);
+  color: var(--cool-gray-500);
 }
 
 @media (max-width: 600px) {

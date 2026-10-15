@@ -1,5 +1,48 @@
 <template>
-  <div class="header-top">
+  <!-- 기업 회원: 한 줄 헤더 (로고 + 메뉴 + 버튼) -->
+  <div v-if="pageType === 'biz'" class="header-bottom">
+    <div class="header-bottom-inner biz-header-inner">
+      <div class="logo">
+        <router-link :to="Path.biz.home">{{ appTitle }}</router-link>
+      </div>
+
+      <nav class="header-menu header-menu-bar">
+        <ul class="header-menu-list">
+          <li v-for="menu in menus" :key="menu.name">
+            <v-btn
+              v-if="menu.path"
+              variant="text"
+              :to="menu.path"
+              class="btn-menu-link"
+              :class="{ on: isActive(menu) }"
+            >
+              {{ menu.name }}
+            </v-btn>
+            <v-btn v-else variant="text" class="btn-menu-link" @click="showPreparing">{{ menu.name }}</v-btn>
+          </li>
+        </ul>
+      </nav>
+
+      <div v-if="authStore.isLogin" class="header-bottom-utils">
+        <v-btn class="btn _primary _size40 _round" variant="flat" prepend-icon="mdi-pencil-outline" :to="Path.job.regist">
+          공고 등록
+        </v-btn>
+        <v-btn
+          class="btn _secondary _size40 _round"
+          variant="flat"
+          prepend-icon="mdi-clipboard-text-outline"
+          @click="showPreparing"
+        >
+          상품 안내
+        </v-btn>
+        <span class="header-members-info txt-14">{{ authStore.user?.userName }}</span>
+        <v-btn class="btn-link _size14 _gray-600 no-line" variant="text" @click="onLogout">로그아웃</v-btn>
+      </div>
+    </div>
+  </div>
+
+  <!-- 그 밖: 로고 + 메뉴 + 로그인 정보 -->
+  <div v-else class="header-top">
     <div class="cont-block-inner">
       <div class="logo">
         <router-link :to="Path.main">{{ appTitle }}</router-link>
@@ -8,27 +51,17 @@
       <nav v-if="pageType !== 'common'" class="header-menu">
         <ul class="header-menu-list">
           <li v-for="menu in menus" :key="menu.name">
-            <router-link v-if="menu.path" :to="menu.path" class="btn-menu-link" :class="{ on: isActive(menu) }">
+            <router-link :to="menu.path" class="btn-menu-link" :class="{ on: isActive(menu) }">
               {{ menu.name }}
             </router-link>
-            <button v-else type="button" class="btn-menu-link" @click="showPreparing">{{ menu.name }}</button>
           </li>
         </ul>
       </nav>
 
       <div v-if="pageType !== 'common'" class="header-members">
         <template v-if="authStore.isLogin">
-          <v-btn v-if="authStore.isCompany" color="primary" prepend-icon="mdi-pencil-outline" :to="Path.job.regist">
+          <v-btn v-if="authStore.isCompany" class="btn _primary _size40" variant="flat" :to="Path.job.regist">
             공고 등록
-          </v-btn>
-          <v-btn
-            v-if="pageType === 'biz'"
-            color="primary"
-            variant="outlined"
-            prepend-icon="mdi-clipboard-text-outline"
-            @click="showPreparing"
-          >
-            상품 안내
           </v-btn>
           <span class="header-members-info">{{ authStore.user?.userName }}</span>
           <v-btn variant="text" @click="onLogout">로그아웃</v-btn>
