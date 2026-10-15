@@ -3,16 +3,10 @@ import API from '@/end-point/end-points.js';
 
 // 기업 회원 홈 API. 모두 기업 회원으로 로그인해야 한다
 
-// 회사 정보 + 보유 상품 → { companyName, managerName, certifiedUntil, consultant, products,
-//   member, area, license, pendingPayments, passes, coupons, promotions, firstJobRegisteredAt }
+// 회사 정보 + 기업 홈 판단용 원본 → { companyName, managerName, member, area, license, pendingPayments,
+//   passes, coupons, promotions, firstJobRegisteredAt }
 export const actionBizCompany = async () => {
   const result = await axios.call({ url: API.biz.company, method: 'GET' });
-  return result?.data;
-};
-
-// 현황 → { stats: { openJobCount, applicantCount, unreadCount }, recentJob }
-export const actionBizSummary = async () => {
-  const result = await axios.call({ url: API.biz.summary, method: 'GET' });
   return result?.data;
 };
 
@@ -43,11 +37,5 @@ export const actionBizDrafts = async () => {
 // 인재 이력서 원본 → { list, appliedIds, viewedIds }
 export const actionBizResumes = async () => {
   const result = await axios.call({ url: API.biz.resumes, method: 'GET' });
-  return result?.data;
-};
-
-// 추천 인재: { size } → { list }
-export const actionRecommendTalents = async params => {
-  const result = await axios.call({ url: API.biz.recommendTalents, method: 'GET', params });
   return result?.data;
 };

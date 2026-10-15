@@ -12,21 +12,16 @@ import { AREAS, CATEGORIES, ownJobs } from '@/mocks/db.js';
  * 기업 회원별 회사 정보
  *  - member: joinType SELF 직접 가입 / PROXY 가입 대행 (proxyManagerName 대행 담당자)
  *  - area: 회사 주소 지역, license: 영업허가증 { status, reason }
- *  - consultant·certifiedUntil: 지금 기업 홈 화면이 쓰는 값
  */
 export const COMPANIES = {
   biz01: {
     companyName: '샘플 기업 A',
-    certifiedUntil: '2027-03-31',
-    consultant: { name: '담당 매니저', phone: '02-0000-0000' },
     member: { joinType: 'SELF' },
     area: AREAS[0],
     license: { status: 'NOT_TARGET' },
   },
   biz02: {
     companyName: '샘플 기업 B',
-    certifiedUntil: '',
-    consultant: null,
     member: { joinType: 'PROXY', proxyManagerName: '가입 대행 매니저' },
     area: AREAS[2],
     license: { status: 'REQUESTED' },
@@ -65,27 +60,16 @@ const pendingPaymentsOf = jobs =>
 // 공고는 최신 등록순이라 마지막이 첫 공고
 const firstRegisteredAt = jobs => jobs[jobs.length - 1]?.createdAt ?? null;
 
-const sumRemain = (passes, kind) =>
-  passes.filter(p => p.kind === kind && p.status === 'IN_USE').reduce((total, p) => total + p.remain, 0);
-
-// 회사 정보 + 기업 홈 판단에 쓰는 원본. products는 지금 화면이 쓰는 보유 상품 개수
+// 회사 정보 + 기업 홈 판단에 쓰는 원본
 export const bizCompany = (userId, userName) => {
   const jobs = ownJobs(userId);
-  const company = applyCaseToCompany({
+  return applyCaseToCompany({
     ...COMPANIES[userId],
     ...holdings(userId),
     pendingPayments: pendingPaymentsOf(jobs),
     firstJobRegisteredAt: firstRegisteredAt(jobs),
-  });
-  return {
-    ...company,
     managerName: userName,
-    products: {
-      fixedTicket: sumRemain(company.passes, 'JOB_PASS'),
-      resumeTicket: sumRemain(company.passes, 'RESUME_PASS'),
-      coupon: company.coupons.filter(c => c.usable).length,
-    },
-  };
+  });
 };
 
 // 임시저장 공고 (저장 일시 최신순). biz01만 있음

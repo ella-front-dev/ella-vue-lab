@@ -3,6 +3,7 @@
  * 아직 만들지 않은 화면은 주소를 null로 둔다 → 화면에서 "준비 중" 알림 (⚠️ 라우트 미정)
  */
 import Path from '@/paths/routingPath.js';
+import { showPreparing } from '@/composable/utils/alertUtil.js';
 
 export const TARGET = {
   JOB_REGIST: 'jobRegist',
@@ -44,3 +45,12 @@ export const TARGET_PATH = {
 
 // 페이지 이름 → 주소. 아직 없는 화면이면 null
 export const pathOf = target => TARGET_PATH[target] ?? null;
+
+// 버튼 이동: 없는 화면이면 "준비 중" 알림, newWindow면 새 창
+export const goTarget = (router, target, newWindow = false) => {
+  const path = pathOf(target);
+  if (!path) return showPreparing();
+  if (newWindow) window.open(router.resolve(path).href, '_blank', 'noopener');
+  else router.push(path);
+  return undefined;
+};

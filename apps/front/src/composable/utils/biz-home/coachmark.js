@@ -27,3 +27,38 @@ export const coachmarkCookieExpires = (firstJobRegisteredAt, now) =>
   firstJobRegisteredAt
     ? addDays(firstJobRegisteredAt, COACHMARK.showDaysAfterFirstJob + 1)
     : addDays(now, COACHMARK.cookieDaysWithoutJob);
+
+// 저장소: "다시 보지 않기"는 쿠키, 그냥 닫기는 이번 로그인 동안만 (sessionStorage)
+const COOKIE = 'biz_coachmark_off';
+const CLOSED = 'biz_coachmark_closed';
+
+export const hasDontShowCookie = () => document.cookie.split('; ').some(c => c.startsWith(`${COOKIE}=`));
+
+export const saveDontShowCookie = expires => {
+  document.cookie = `${COOKIE}=1; expires=${expires.toUTCString()}; path=/; SameSite=Lax`;
+};
+
+export const isCoachmarkClosed = () => {
+  try {
+    return sessionStorage.getItem(CLOSED) === '1';
+  } catch {
+    return false;
+  }
+};
+
+export const markCoachmarkClosed = () => {
+  try {
+    sessionStorage.setItem(CLOSED, '1');
+  } catch {
+    // 저장할 수 없으면 이번 방문에서만 닫힌다
+  }
+};
+
+// 로그인할 때 부른다: 다음 홈 접속에서 정책대로 다시 보여 준다
+export const resetCoachmarkClosed = () => {
+  try {
+    sessionStorage.removeItem(CLOSED);
+  } catch {
+    // 무시
+  }
+};

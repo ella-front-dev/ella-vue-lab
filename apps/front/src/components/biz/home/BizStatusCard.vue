@@ -3,153 +3,150 @@
     <p class="biz-home-card-title title-18">공고·지원자 현황</p>
 
     <ul class="biz-status-stats">
-      <li v-for="stat in stats" :key="stat.label">
+      <li v-for="stat in stats" :key="stat.key" tabindex="0" @click="go(stat.target)" @keydown.enter="go(stat.target)">
         <span class="title-14">{{ stat.label }}</span>
         <strong class="title-20 text-primary-900">{{ stat.value.toLocaleString() }}</strong>
       </li>
     </ul>
 
-    <div v-if="summary?.recentJob" class="biz-status-recent">
-      <span class="biz-home-chip txt-12 text-bold">최근 등록한 공고</span>
-      <router-link :to="detailOf(summary.recentJob.jobId)" class="biz-status-tit title-18">
-        {{ summary.recentJob.title }}
-      </router-link>
-      <div class="biz-status-recent-foot">
-        <ul class="biz-home-meta txt-12 text-gray-600">
-          <li>공고 번호 : {{ summary.recentJob.jobId }}</li>
-          <li>게재 기간 : {{ summary.recentJob.startDate }} ~ {{ summary.recentJob.closeDate }}</li>
-        </ul>
-        <v-btn class="btn _primary _size40" variant="flat" :loading="reposting" @click="onRepost">재등록하기</v-btn>
+    <div class="biz-status-recent">
+      <template v-if="recent.case === 'RECENT'">
+        <span class="biz-home-chip txt-12 text-bold">최근 진행한 공고</span>
+        <p v-if="recent.job.isDraft" class="biz-status-tit title-18">{{ recent.job.title }}</p>
+        <router-link v-else :to="detailOf(recent.job.id)" class="biz-status-tit title-18">{{ recent.job.title }}</router-link>
+        <div class="biz-status-recent-foot">
+          <ul class="biz-home-meta txt-12 text-gray-600">
+            <li>{{ recent.job.isDraft ? '임시저장 번호' : '공고 번호' }} : {{ recent.job.no }}</li>
+            <li v-if="recent.job.period">게재 기간 : {{ recent.job.period }}</li>
+          </ul>
+          <v-btn class="btn _primary _size40" variant="flat" :loading="busy" @click="onRecentButton">{{ recent.button.label }}</v-btn>
+        </div>
+      </template>
+      <div v-else class="biz-status-recent-foot">
+        <p class="txt-14 text-gray-600">{{ recent.message }}</p>
+        <v-btn class="btn _primary _size40" variant="flat" @click="go(recent.button.target)">{{ recent.button.label }}</v-btn>
       </div>
     </div>
 
     <div class="biz-status-tabs" role="tablist">
       <button
         v-for="tab in TABS"
-        :key="tab.status"
+        :key="tab"
         type="button"
         role="tab"
         class="title-14"
-        :aria-selected="status === tab.status"
-        :class="{ on: status === tab.status }"
-        @click="changeTab(tab.status)"
+        :aria-selected="active === tab"
+        :class="{ on: active === tab }"
+        @click="active = tab"
       >
-        {{ tab.name }} <span class="text-primary-900">({{ counts[tab.status] ?? 0 }})</span>
+        {{ tabs[tab].label }}
       </button>
     </div>
 
-    <ul v-if="jobs.length" class="biz-status-jobs">
-      <li v-for="job in jobs" :key="job.jobId">
+    <ul class="biz-status-jobs">
+      <li v-for="item in current.items" :key="item.jobId">
         <div class="biz-status-job-info">
-          <router-link :to="detailOf(job.jobId)" class="biz-status-tit title-14">{{ job.title }}</router-link>
+          <router-link :to="detailOf(item.jobId)" class="biz-status-tit title-14">{{ item.title }}</router-link>
           <ul class="biz-home-meta txt-12 text-gray-600">
-            <li>{{ job.categoryName }}</li>
-            <li>공고 번호 : {{ job.jobId }}</li>
-            <li>게재 기간 : {{ job.startDate }} ~ {{ job.closeDate }}</li>
+            <li>{{ item.productLine }}</li>
+            <li>공고 번호 : {{ item.no }}</li>
+            <li>게재 기간 : {{ item.period }}</li>
+            <li v-for="line in item.deposit" :key="line">{{ line }}</li>
           </ul>
         </div>
-        <div class="biz-status-job-count">
+        <div v-if="active === 'ing'" class="biz-status-job-count">
           <p class="txt-12 text-gray-600">
-            조회/지원<strong class="title-14 text-primary-900">{{ job.viewCount }} / {{ job.applicantCount }}</strong>
+            조회/지원<strong class="title-14 text-primary-900">{{ item.viewCount }} / {{ item.applicantCount }}</strong>
           </p>
           <p class="txt-12 text-gray-600">
-            미열람<strong class="title-14 text-primary-900">{{ job.unreadCount }}</strong>
+            미열람<strong class="title-14 text-primary-900">{{ item.unreadCount }}</strong>
           </p>
         </div>
+        <v-btn v-else-if="item.button" class="btn _secondary _size32" variant="flat" @click="onWaitButton(item)">
+          {{ item.button.label }}
+        </v-btn>
+      </li>
+      <li v-if="current.registGuide" class="biz-status-guide">
+        <button type="button" class="txt-14 text-gray-600" @click="go(current.registGuide.target)">{{ current.registGuide.text }}</button>
       </li>
     </ul>
-    <p v-else-if="loaded" class="list-empty txt-14">{{ status === 'OPEN' ? '진행 중인' : '대기 중인' }} 공고가 없어요.</p>
 
     <div class="biz-home-more-wrap">
-      <v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text" @click="showPreparing">공고 더 보기</v-btn>
+      <v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text" @click="go(current.moreTarget)">공고 더 보기</v-btn>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, ref } from 'vue';
+import { useRouter } from 'vue-router';
 import Path from '@/paths/routingPath.js';
-import { actionBizJobs, actionRepostJob } from '@/composable/actions/useBiz.js';
-import { showAlert, showFail, showPreparing } from '@/composable/utils/alertUtil.js';
+import { actionPublishJob, actionRepostJob } from '@/composable/actions/useBiz.js';
+import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
+import { HOME_MSG, MSG } from '@/composable/utils/biz-home/messages.js';
+import { goTarget, TARGET } from '@/composable/utils/biz-home/targets.js';
 
 const props = defineProps({
-  // { stats: { openJobCount, applicantCount, unreadCount }, recentJob }
-  summary: { type: Object, default: null },
+  // buildSummary().stats: [{ key, label, value, target }]
+  stats: { type: Array, required: true },
+  // selectRecentJob 결과
+  recent: { type: Object, required: true },
+  // buildJobTabs 결과: { ing, wait }
+  tabs: { type: Object, required: true },
 });
-// 재등록처럼 현황 숫자가 바뀌었을 때 화면에 다시 불러 달라고 알린다
+// 재등록·즉시 게재처럼 숫자가 바뀌었을 때 화면에 다시 불러 달라고 알린다
 const emit = defineEmits(['changed']);
 
-const TABS = [
-  { status: 'OPEN', name: '진행 중' },
-  { status: 'WAIT', name: '대기 중' },
-];
-const LIST_SIZE = 3;
+const TABS = ['ing', 'wait'];
+const router = useRouter();
+const active = ref('ing');
+const busy = ref(false);
+const current = computed(() => props.tabs[active.value]);
 
-const status = ref('OPEN');
-const jobs = ref([]);
-const counts = reactive({});
-const loaded = ref(false);
-const reposting = ref(false);
-
-const stats = computed(() => [
-  { label: '진행 중 공고', value: props.summary?.stats.openJobCount ?? 0 },
-  { label: '총 지원자', value: props.summary?.stats.applicantCount ?? 0 },
-  { label: '미열람 지원자', value: props.summary?.stats.unreadCount ?? 0 },
-]);
-
+const go = (target, newWindow) => goTarget(router, target, newWindow);
 const detailOf = jobId => ({ path: Path.job.detail, query: { jobId } });
 
-// 탭을 빠르게 바꾸면 늦게 온 이전 응답은 버린다
-let requestId = 0;
-
-const loadJobs = async () => {
-  const myId = ++requestId;
+// 확인 → API → 알림 → 다시 불러오기. 취소하거나 실패하면 거기서 멈춘다
+const runAction = async ({ confirm, call, done }) => {
+  if (!(await showAlert(confirm))) return;
+  busy.value = true;
   try {
-    const result = await actionBizJobs({ status: status.value, size: LIST_SIZE });
-    if (myId !== requestId) return;
+    const result = await call();
     if (result?.code !== '0000') {
       showFail(result);
       return;
     }
-    jobs.value = result.data.list;
-    Object.assign(counts, result.data.counts);
-  } catch (e) {
-    showFail(e.response?.data);
-  } finally {
-    loaded.value = true;
-  }
-};
-
-const changeTab = value => {
-  if (status.value === value) return;
-  status.value = value;
-  loadJobs();
-};
-
-const onRepost = async () => {
-  const { jobId } = props.summary.recentJob;
-  const confirmed = await showAlert({
-    type: 'confirm',
-    contents: ['같은 내용으로 오늘부터 30일 동안 게재할까요?'],
-    confirmText: '재등록',
-  });
-  if (!confirmed) return;
-  reposting.value = true;
-  try {
-    const result = await actionRepostJob(jobId);
-    if (result?.code !== '0000') {
-      showFail(result);
-      return;
-    }
-    await showAlert({ contents: [`재등록했어요. (공고 번호 ${result.data.jobId})`] });
+    await showAlert({ contents: [done(result.data)] });
     emit('changed');
-    loadJobs();
   } catch (e) {
     showFail(e.response?.data);
   } finally {
-    reposting.value = false;
+    busy.value = false;
   }
 };
 
-onMounted(loadJobs);
+const onRecentButton = () => {
+  const { target } = props.recent.button;
+  if (target !== TARGET.JOB_REPOST) {
+    go(target);
+    return;
+  }
+  runAction({
+    confirm: { type: 'confirm', contents: [HOME_MSG.repostConfirm], confirmText: HOME_MSG.repostConfirmText },
+    call: () => actionRepostJob(props.recent.job.id),
+    done: data => HOME_MSG.repostDone(data.jobId),
+  });
+};
+
+const onWaitButton = item => {
+  const { action, confirm, target, message } = item.button;
+  if (action === 'PUBLISH_NOW') {
+    runAction({
+      confirm: { type: 'confirm', contents: [confirm], confirmText: HOME_MSG.publishConfirmText },
+      call: () => actionPublishJob(item.jobId),
+      done: () => MSG.publishDone,
+    });
+  } else if (action === 'NAVIGATE') go(target);
+  else showAlert({ contents: [message] });
+};
 </script>

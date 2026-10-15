@@ -9,31 +9,28 @@
     </div>
 
     <div class="biz-company-consultant">
-      <template v-if="company?.consultant">
+      <template v-if="consultant">
         <v-chip class="flag _primary" size="small">담당 컨설턴트</v-chip>
-        <p class="txt-14">{{ company.consultant.name }}</p>
-        <p class="txt-14">{{ company.consultant.phone }}</p>
+        <p class="txt-14">{{ consultant.name }}</p>
+        <p v-if="consultant.phone" class="txt-14">{{ consultant.phone }}</p>
       </template>
-      <p v-else class="txt-14 text-gray-500">배정된 담당 컨설턴트가 없어요.</p>
+      <p v-else class="txt-14 text-gray-500">{{ HOME_MSG.noConsultant }}</p>
     </div>
 
-    <p v-if="company?.certifiedUntil" class="biz-company-cert txt-12 text-bold">
-      <v-icon icon="mdi-check-decagram" size="16" class="text-primary-900" />
-      기업 정보 인증 (~{{ company.certifiedUntil }})
-    </p>
-    <v-btn v-else class="btn _secondary _size36" variant="flat" block @click="showPreparing">
-      기업 정보 인증하기
-    </v-btn>
+    <v-btn class="btn _secondary _size36" variant="flat" block @click="showPreparing">{{ HOME_MSG.certify }}</v-btn>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
+import { HOME_MSG } from '@/composable/utils/biz-home/messages.js';
 
 const props = defineProps({
-  // { companyName, managerName, certifiedUntil, consultant: { name, phone } | null }
+  // { companyName, managerName }
   company: { type: Object, default: null },
+  // resolveConsultant 결과: { name, phone? }
+  consultant: { type: Object, default: null },
 });
 
 // 로고가 없으므로 회사 이름 첫 글자로 대신한다

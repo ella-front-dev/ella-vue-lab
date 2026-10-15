@@ -122,6 +122,30 @@
 .area-company { grid-area: company; }
 .area-talent { grid-area: talent; }
 
+/* 혜택 배너가 없으면 보유 상품이 위로 올라온다 */
+@media (min-width: 1025px) {
+  .biz-home-top.no-promo {
+    grid-template-areas:
+      'status product company'
+      'status talent talent';
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.biz-status-stats li,
+.biz-product-items li {
+  cursor: pointer;
+}
+
+.biz-status-guide {
+  justify-content: center;
+}
+
+.biz-status-guide button {
+  width: 100%;
+  text-align: center;
+}
+
 /* 현황 */
 .biz-status-stats {
   display: grid;

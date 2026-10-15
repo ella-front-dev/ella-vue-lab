@@ -1,0 +1,30 @@
+<template>
+  <div class="biz-home-promo">
+    <p class="txt-12">{{ banner.tag }}</p>
+    <p class="title-18">{{ banner.title }}</p>
+    <div class="promo-foot">
+      <span class="txt-12">{{ banner.desc }}</span>
+      <v-btn
+        v-if="banner.button"
+        class="btn _white _size32"
+        variant="flat"
+        :disabled="banner.button.disabled"
+        @click="goTarget(router, banner.button.target, banner.button.newWindow)"
+      >
+        {{ banner.button.label }}
+      </v-btn>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { useRouter } from 'vue-router';
+import { goTarget } from '@/composable/utils/biz-home/targets.js';
+
+defineProps({
+  // selectBanner 결과: { tag, title, desc?, button? }
+  banner: { type: Object, required: true },
+});
+
+const router = useRouter();
+</script>

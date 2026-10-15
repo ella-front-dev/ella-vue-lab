@@ -11,9 +11,14 @@
 
 ## 다음 세션에서 이어갈 것
 - **순서 (2026-10-15 사용자 결정)**: front 공통 기준 정리 → **웹(front) 기능 구현 계획 작성·승인** → 구현 → mobile → admin
-- **▶ 다음: 기업 홈 3단계 화면 연결** (배너, 최근 일자리, 탭·대기 중 버튼, 컨설턴트, 인재, 집계, 코치마크). 지금 화면(`components/biz/home/*`)이 쓰는 옛 응답 필드(`consultant`, `certifiedUntil`, `products`, `talents/recommend`의 `maskedName` 등)는 3단계에서 화면을 바꾼 뒤 정리
-  - 3단계에서 함께: **로그인 화면에 테스트 ID/PW 미리 입력** (사용자 요청). 개발 모드(MSW)에서만, 빌드 결과물에는 들어가지 않게
-  - 화면 쪽 조립: `BannerContext`는 `company`(license·pendingPayments·promotions·coupons·passes) + `jobs?status=ALL&size=0` + 진행 중 공고의 `unreadCount` 합. 인재는 `resumes`의 `appliedIds`+`viewedIds`를 `excludeIds`로
+- **기업 홈 3단계 화면 연결 완료** (`feat/biz-home-screen`, 2026-10-16, main 병합): `BizHome.vue`가 `company`·`jobs?status=ALL&size=0`·`drafts`·`resumes`·공지·FAQ를 받아 `biz-home` 순수 함수로 배너(`BizBanner`)·현황·최근 일자리·진행/대기 탭·컨설턴트·인재·코치마크(`BizCoachmark`)를 그림. 즉시 게재·재등록 뒤에는 전체를 다시 불러옴. 이동은 `targets.js`의 `goTarget`(없는 화면은 "준비 중")
+  - 코치마크: "다시 보지 않기"는 쿠키(만료는 `coachmarkCookieExpires`), 그냥 닫기는 sessionStorage(로그인 때 지움). 시안에 없어 배치는 대화 창 하나에 안내 3개
+  - 기업 정보 인증 줄은 날짜 없이 버튼만("준비 중"). 시안 아래 초록·보라 배너는 범위 밖이라 그대로
+  - 로그인 화면에 `biz01`/`test1234` 미리 입력: `MODE==='dev' && VITE_USE_MSW!=='N'`일 때만. prd 빌드 결과물에 `test1234`·`biz01` 없음 확인
+  - 정리: `/v1/biz/summary`·`talents/recommend` API·핸들러·`TALENTS`·`bizSummary`, 회사 응답의 `consultant`·`certifiedUntil`·`products` 삭제
+  - 확인: lint 0, 테스트 76 통과, build 성공, reviewer 차단 이슈 없음(코치마크 재표시·키보드 반영)
+  - **TODO 브라우저 확인 (사용자가 나중에)**: `__mock.reset()` 후 biz01·biz02로 `__mock.bizCase(...)` 상황별 배너·최근 일자리·탭 버튼(즉시 게재·입금 안내)·재등록·인재·코치마크, 로그인 미리 입력, `VITE_STYLE=private` 배치. 남긴 것: 임시저장 조회 실패 시 최근 공고가 임시저장을 빼고 보임, 다시 불러오면 배너·인재가 바뀜(무작위)
+- **▶ 다음: 4단계 메뉴 가드** (기업 메뉴만 연결, 메인 헤더 "회원 서비스"는 함수만)
 - **기업 홈 2단계 MSW 데이터 확장 완료** (`feat/biz-home-mock`, 2026-10-15, main 병합): 기존 응답은 그대로 두고 필드·API만 더함
   - 공고(`mocks/db.js`): 상품·결제·검수·예약·`postedAt`·등록 경로·담당자·근무 지역·입금 정보. 대기 공고는 biz01에 예약·입금 대기·무료 검수 전·후 4건, biz02에 경우 없음(UNKNOWN) 1건. 공개 목록·상세에서는 결제·담당자 항목을 뺌. 등록은 회사 지역, 재등록은 원래 공고 지역
   - 회사·임시저장·이력서(`mocks/bizDb.js`, `COMPANIES`를 db.js에서 옮김): biz01 직접 가입·영업허가증 대상 아님·이용권·쿠폰·프로모션, biz02 가입 대행·영업허가증 신청. `products`는 이용권·쿠폰에서 계산
