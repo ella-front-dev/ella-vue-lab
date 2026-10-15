@@ -18,7 +18,7 @@
   - 정리: `/v1/biz/summary`·`talents/recommend` API·핸들러·`TALENTS`·`bizSummary`, 회사 응답의 `consultant`·`certifiedUntil`·`products` 삭제
   - 확인: lint 0, 테스트 76 통과, build 성공, reviewer 차단 이슈 없음(코치마크 재표시·키보드 반영)
   - **TODO 브라우저 확인 (사용자가 나중에)**: `__mock.reset()` 후 biz01·biz02로 `__mock.bizCase(...)` 상황별 배너·최근 일자리·탭 버튼(즉시 게재·입금 안내)·재등록·인재·코치마크, 로그인 미리 입력, `VITE_STYLE=private` 배치. 남긴 것: 임시저장 조회 실패 시 최근 공고가 임시저장을 빼고 보임, 다시 불러오면 배너·인재가 바뀜(무작위)
-- **기업 홈 4단계 메뉴 가드 완료** (`feat/biz-home-guard`, 2026-10-16): `navGuard.js`에 `goMenu(router, menu, isLoggedIn)` 추가, 기업 헤더(`HeaderLayout.vue`) 메뉴 5개를 연결. 미로그인이면 `/auth/login?redirect=원래주소`(LoginPage의 `safeRedirect`와 같은 키). 아직 없는 화면(공고 관리·인재 검색·상품 관리·결제 내역)은 로그인 여부와 상관없이 `showPreparing()` (돌아갈 화면이 없어서, 사용자 승인). 메인 헤더 "회원 서비스"(`CONFIRM_LOGIN`, `MSG.loginConfirm`)는 화면에 연결하지 않고 함수·테스트만. 로고 링크·"공고 등록" 버튼은 범위 밖. lint 0, 테스트 81 통과, build 성공
+- **기업 홈 4단계 메뉴 가드 완료** (`feat/biz-home-guard`, 2026-10-16, main 병합): `navGuard.js`에 `goMenu(router, menu, isLoggedIn)` 추가, 기업 헤더(`HeaderLayout.vue`) 메뉴 5개를 연결. 미로그인이면 `/auth/login?redirect=원래주소`(LoginPage의 `safeRedirect`와 같은 키). 아직 없는 화면(공고 관리·인재 검색·상품 관리·결제 내역)은 로그인 여부와 상관없이 `showPreparing()` (돌아갈 화면이 없어서, 사용자 승인). 메인 헤더 "회원 서비스"(`CONFIRM_LOGIN`, `MSG.loginConfirm`)는 화면에 연결하지 않고 함수·테스트만. 로고 링크·"공고 등록" 버튼은 범위 밖. lint 0, 테스트 81 통과, build 성공
   - **TODO 브라우저 확인 (사용자가 나중에)**: 로그아웃 상태(또는 `__mock.expire()` 후)에서 기업 헤더 메뉴 클릭 → 로그인 화면 → 로그인 뒤 원래 화면으로 복귀, 준비 중 알림(로그인·미로그인 모두), 헤더 "홈" 선택 표시, `VITE_STYLE=private`에서 메뉴 버튼 모양(`:to` 링크에서 클릭 버튼으로 바뀜)
 - **▶ 다음**: 기업 홈 1~4단계 끝. 남은 것은 W2~W5(보류), admin, mobile — 사용자가 요청할 때
 - **기업 홈 2단계 MSW 데이터 확장 완료** (`feat/biz-home-mock`, 2026-10-15, main 병합): 기존 응답은 그대로 두고 필드·API만 더함
