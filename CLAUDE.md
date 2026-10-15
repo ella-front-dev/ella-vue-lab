@@ -36,13 +36,13 @@ Node 24.21.0. 앱 폴더는 아직 없다 (`progress.md` 참고).
 
 ## 구조
 - `apps/front`, `apps/admin`, `apps/mobile`: 앱 (각자 `CLAUDE.md`를 둔다)
-- `.claude/hooks/`: 세션 정보, 위험 명령 차단, 편집 후 lint (고친 파일이 속한 앱의 eslint로 그 파일만 검사)
+- `.claude/hooks/`: 세션 정보, 위험 명령 확인(대량 삭제·강제 푸시 등은 승인 창, `.env` 출력은 차단), 편집 후 lint (고친 파일이 속한 앱의 eslint로 그 파일만 검사)
 - `progress.md`: 저장소 전체의 유일한 진행 기록
 
 앱별 `CLAUDE.md`에 적을 것: 스택·버전, 패키지 매니저와 설치 명령, dev·lint·build 명령, 인증 방식, CSS 전환 방법
 
 ## 하지 말 것
-- 요청받지 않은 파일·의존성 추가 금지
+- 요청받지 않은 파일 추가 금지. 의존성 추가·lockfile 변경이 필요하면 패키지·버전·이유를 먼저 보여주고 승인받은 뒤 한다
 - 테스트를 지우거나 skip 처리해서 통과시키지 말 것
 - `.env`, 키, 토큰을 읽거나 출력하지 말 것. 앱의 `.env`, `.env.dev/stg/prd`에는 더미 값(`xxx`, `localhost`)만 넣어 커밋한다. 실제 값은 `.env.local`에만. 예외: `reviewer`는 더미 값인지 확인하려고 앱 env의 diff를 볼 수 있다
 - **`_doc/`의 코드·CSS·lockfile을 커밋 대상 파일에 복사하지 말 것.** 참고 자료의 CSS는 `src/styles/private/`에만. 한 번 커밋하면 지워도 기록에 남는다
