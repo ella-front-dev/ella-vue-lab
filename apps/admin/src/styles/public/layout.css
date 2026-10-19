@@ -1,0 +1,95 @@
+/* 전체 */
+.wrapper {
+  min-width: 960px;
+}
+
+/* 본문 폭: 화면 안의 블록은 .cont-block-inner로 정렬 */
+.cont-block-inner {
+  width: 100%;
+  max-width: var(--cont-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ly-container {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ly-contents {
+  padding: 24px 0 64px;
+}
+
+/* 머리 */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cool-gray-0);
+  border-bottom: 1px solid var(--cool-gray-200);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: var(--header-height);
+  padding: 0 24px;
+}
+
+.logo {
+  margin: 0;
+  width: calc(var(--aside-width) - 24px);
+  font-size: var(--text-18);
+  font-weight: 800;
+  color: var(--primary-blue-900);
+  white-space: nowrap;
+}
+
+.header-title {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 700;
+}
+
+.header-members {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header-members-info {
+  font-size: var(--text-14);
+  color: var(--cool-gray-600);
+}
+
+.btn-menu-link {
+  font-weight: 600;
+  color: var(--cool-gray-900);
+}
+
+/* 왼쪽 메뉴 + 본문 */
+.ly-body {
+  display: flex;
+  flex: 1 1 auto;
+}
+
+.aside {
+  flex: 0 0 var(--aside-width);
+  padding: 16px 8px;
+  background: var(--cool-gray-0);
+  border-right: 1px solid var(--cool-gray-200);
+}
+
+.aside-menu-btn.v-btn {
+  justify-content: flex-start;
+  height: 44px;
+  font-size: var(--text-14);
+  color: var(--cool-gray-700);
+}
+
+.aside-menu-btn.on {
+  color: var(--primary-blue-900);
+  background: var(--primary-blue-50);
+}
