@@ -13,7 +13,17 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 `.env`, `.env.dev/stg/prd`는 더미 값만 커밋한다. 실제 값은 `.env.local`에만.
 
 ## CSS 전환
-front와 같다. `.env.local`에 `VITE_STYLE=private`이고 `src/styles/private/main.css`가 있으면 그것을, 아니면 `src/styles/public/main.css`를 쓴다 (스타일은 뼈대 단계에서 추가).
+front와 같다. `.env.local`에 `VITE_STYLE=private`이고 `src/styles/private/main.css`가 있으면 그것을, 아니면 `src/styles/public/main.css`를 쓴다.
 
-## 상태
-환경 세팅만 끝난 상태. 뼈대(라우터, 인증, MSW, 레이아웃, 로그인·홈·404)는 다음 단계.
+## 구조
+- `src/api/useAxios.js` → `src/composable/actions/*` → 화면. 응답 `{ code, msg, data }`, 성공 `0000`
+- `src/end-point/`: API 주소, `src/paths/routingPath.js`: 화면 주소, `src/routes/`: 라우터·가드(`meta.requiresAuth`)
+- `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.expire()`, `__mock.reset()`
+- 화면: 홈(`/`), 로그인(`/auth/login`), 404. 공고 화면은 아직 없다
+- 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 결정 (`main` 로고 헤더+아래 탭 기본, `common` 뒤로 가기+화면 이름, `none` 없음). 아래 탭의 없는 화면은 `showPreparing()`
+- 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`
+- 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
+
+## 인증
+로그인 시 액세스·리프레시 토큰을 Pinia(persist)에 저장. API가 401+AUTH002면 재발급 1회 후 재시도, 실패하면 로그아웃 후 로그인 화면.
+테스트 계정(MSW): `user01` / 비밀번호 `test1234` (`lock01`은 잠긴 계정). 개발 모드(MSW)에서는 로그인 화면에 미리 채워진다(운영 빌드에는 없음).

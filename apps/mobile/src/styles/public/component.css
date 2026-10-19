@@ -1,0 +1,11 @@
+/* 알림 창 */
+.alert-dialog p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: var(--text-14);
+}
+
+/* 로딩 */
+.loading-overlay {
+  z-index: 2000;
+}
