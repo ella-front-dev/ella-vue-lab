@@ -58,6 +58,8 @@ instance.interceptors.response.use(
   async error => {
     const { config, response } = error;
     if (axios.isCancel(error) || response?.status !== 401) return Promise.reject(error);
+    // 로그인 확인·재발급 요청의 실패는 부른 쪽(라우터 가드)이 처리한다
+    if ([API.auth.verifyToken, API.auth.refreshToken].includes(config.url)) return Promise.reject(error);
 
     // 로그인 상태가 아니면(직접 로그아웃한 뒤, 로그인 전) 만료 처리를 하지 않는다
     const authStore = useAuthStore();
