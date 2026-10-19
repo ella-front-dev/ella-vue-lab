@@ -1,0 +1,65 @@
+/* 변수 이름은 front 공개 스타일과 같게 둔다 */
+:root {
+  /* 주 색상 */
+  --primary-blue-900: #1f6feb;
+  --primary-blue-700: #4a8cf0;
+  --primary-blue-300: #9dc0f7;
+  --primary-blue-100: #dbe8fd;
+  --primary-blue-50: #f1f6fe;
+
+  /* 회색 */
+  --cool-gray-900: #1f2329;
+  --cool-gray-700: #3f4652;
+  --cool-gray-600: #4b5260;
+  --cool-gray-500: #7d8595;
+  --cool-gray-300: #c3c9d4;
+  --cool-gray-200: #dfe3ea;
+  --cool-gray-100: #ebeef3;
+  --cool-gray-50: #f6f7f9;
+  --cool-gray-0: #fff;
+
+  /* 상태 */
+  --status-normal: #23845f;
+  --status-error: #d93654;
+
+  /* 글자 크기 */
+  --text-24: 24px;
+  --text-20: 20px;
+  --text-18: 18px;
+  --text-16: 16px;
+  --text-14: 14px;
+  --text-13: 13px;
+  --text-12: 12px;
+
+  /* 모서리 */
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-round: 999px;
+
+  /* 본문 폭, 머리 높이, 왼쪽 메뉴 폭 */
+  --cont-width: 1280px;
+  --header-height: 56px;
+  --aside-width: 220px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--cool-gray-900);
+  background: var(--cool-gray-50);
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
