@@ -1,0 +1,101 @@
+/* 전체 */
+.wrapper {
+  min-width: 320px;
+}
+
+/* 본문 폭: 화면 안의 블록은 .cont-block-inner로 가운데 정렬 */
+.cont-block-inner {
+  width: 100%;
+  max-width: var(--cont-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.ly-container {
+  flex: 1 0 auto;
+}
+
+.ly-contents {
+  padding: 24px 0;
+}
+
+/* 헤더: 위에 붙여 둔다 */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--cool-gray-0);
+  border-bottom: 1px solid var(--cool-gray-200);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  min-height: var(--header-height);
+  padding: 0 8px 0 16px;
+}
+
+.logo {
+  margin: 0;
+  font-size: var(--text-18);
+  font-weight: 800;
+  color: var(--primary-blue-900);
+  white-space: nowrap;
+}
+
+.header-members {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.header-members-info {
+  font-size: var(--text-13);
+  color: var(--cool-gray-600);
+}
+
+.btn-menu-link {
+  font-weight: 600;
+  color: var(--cool-gray-900);
+}
+
+/* 뒤로 가기 + 화면 이름 (header-common) */
+.header-sub {
+  padding: 0 8px;
+}
+
+.header-title {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 700;
+}
+
+/* 아래 탭: 아래에 붙여 둔다 */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--cool-gray-0);
+  border-top: 1px solid var(--cool-gray-200);
+}
+
+.tab-bar-list {
+  display: flex;
+}
+
+.tab-bar-list > li {
+  flex: 1;
+}
+
+.tab-bar-btn.v-btn {
+  width: 100%;
+  height: var(--tab-height);
+  font-size: var(--text-12);
+  color: var(--cool-gray-500);
+}
+
+.tab-bar-btn.on {
+  color: var(--primary-blue-900);
+}
