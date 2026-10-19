@@ -10,6 +10,11 @@
 1부: 비공개 참고 자료 보완(`_doc/` 안, 10~13단계) → 2부: `apps/` 직접 작성 → 3부: 기능 구현
 
 ## 다음 세션에서 이어갈 것
+- **mobile·admin 환경 세팅과 뼈대 완료** (2026-10-19, main 병합: `feat/mobile-setup`·`feat/mobile-skeleton`·`feat/admin-setup`·`feat/admin-skeleton`). 둘 다 front와 같은 구성(Vue 3.3, Vite 4, Vuetify 3.3.6 고정, Pinia, axios, MSW)에 테스트 도구만 뺌. mobile 8100(npm), admin 8090(pnpm 11, `pnpm-workspace.yaml`은 빌드 스크립트 허용 목록 `allowBuilds`만)
+  - 뼈대 범위(최소): 로그인·홈(대시보드)·404, 라우터·토큰 가드, 401 AUTH002 재발급, 레이아웃(`meta.layout.pageType`), MSW 인증(`mobile`: `user01`, `admin`: `admin01`, 비밀번호 `test1234`, 개발 모드에서 로그인 미리 입력), 공개 CSS. 공고 화면·세션 타이머·권한별 메뉴·네이티브 브리지는 범위 밖
+  - lint 0, build 성공, 결과물에 MSW·테스트 계정 없음, dev 서버 응답 200 확인. reviewer 차단 이슈 없음. 반영: 직접 로그아웃 때 만료 알림 안 뜸(로그아웃 정보를 먼저 지움), 로그인 화면에서 redirect 순환 방지, 토큰 확인·재발급 실패는 인터셉터가 아니라 가드가 처리
+  - **TODO 사용자 확인**: ① `apps/admin/.env`, `.env.dev/stg/prd` 4개는 만들어 뒀지만 값이 더미인지 확인 전이라 **커밋 안 함** (확인되면 커밋). ② 브라우저 확인(mobile 8100·admin 8090: 로그인, 홈, 로그아웃, 아래 탭/왼쪽 메뉴 "준비 중", `__mock.expire()` 뒤 재발급, 점검 시나리오)
+  - **남은 것**: front의 `useAxios.js`·`HeaderLayout.vue`에도 같은 문제(직접 로그아웃 때 만료 알림, 로그인 화면 redirect 순환, 가드의 재발급 실패 알림 겹침)가 있음 — 수정은 사용자 확인 후. 다음 계획: mobile 공고 조회 화면, admin 공고 관리(목록·등록·수정·삭제), 앱별 README 보강, 두 앱 `VITE_STYLE=private` 준비
 - **순서 (2026-10-15 사용자 결정)**: front 공통 기준 정리 → **웹(front) 기능 구현 계획 작성·승인** → 구현 → mobile → admin
 - **기업 홈 3단계 화면 연결 완료** (`feat/biz-home-screen`, 2026-10-16, main 병합): `BizHome.vue`가 `company`·`jobs?status=ALL&size=0`·`drafts`·`resumes`·공지·FAQ를 받아 `biz-home` 순수 함수로 배너(`BizBanner`)·현황·최근 일자리·진행/대기 탭·컨설턴트·인재·코치마크(`BizCoachmark`)를 그림. 즉시 게재·재등록 뒤에는 전체를 다시 불러옴. 이동은 `targets.js`의 `goTarget`(없는 화면은 "준비 중")
   - 코치마크: "다시 보지 않기"는 쿠키(만료는 `coachmarkCookieExpires`), 그냥 닫기는 sessionStorage(로그인 때 지움). 시안에 없어 배치는 대화 창 하나에 안내 3개
@@ -70,7 +75,8 @@
 - [x] 웹 기능 구현 계획 (기업 회원 홈 시안 기준, W1~W5)
 - [x] W1 기업 홈 (`feat/biz-home`, 2026-10-15)
 - [ ] (보류) W2~W5, 개인 회원 지원하기 — 사용자가 요청할 때
-- [ ] `apps/admin` (pnpm): 관리자 로그인, 공고 관리(목록·등록·수정·삭제)
+- [x] `apps/admin`·`apps/mobile` 환경 세팅과 뼈대 (2026-10-19)
+- [ ] `apps/admin` (pnpm): 공고 관리(목록·등록·수정·삭제)
 - [ ] `apps/mobile` (npm): front 조회 화면을 모바일 레이아웃으로
 - 원칙: 세션당 한 단계, 단계마다 lint·build → reviewer → 커밋·병합
 - [ ] 공개 문서는 README에: 루트 README(개요), 앱별 README(실행법, MSW 사용법, 새 화면 추가하는 법)

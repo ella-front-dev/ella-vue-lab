@@ -12,7 +12,7 @@
 | 관리자 | `apps/admin` | pnpm 11 |
 | 모바일 웹 | `apps/mobile` | npm 11.19.0 |
 
-Node 24.21.0. 앱 폴더는 아직 없다 (`progress.md` 참고).
+Node 24.21.0. 개발 포트: front 8080, admin 8090, mobile 8100. 진행 상황은 `progress.md` 참고.
 
 ## 비공개 참고 자료와 공개 범위
 `_doc/`에 비공개 참고 자료가 있다 (git 제외). **참고만 하고 코드는 직접 작성한다.**
