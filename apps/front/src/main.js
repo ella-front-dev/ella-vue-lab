@@ -4,6 +4,7 @@ import { createPersistedState } from 'pinia-plugin-persistedstate';
 import vuetify from '@/plugins/vuetify.js';
 import router from '@/routes/index.js';
 import App from '@/App.vue';
+import '@ds/style.css';
 
 // 개발 모드에서는 MSW가 API를 대신 응답한다. 첫 API 호출보다 먼저 시작해야 한다
 // 운영 빌드에서는 조건이 false가 되어 이 블록과 src/mocks/가 번들에서 빠진다

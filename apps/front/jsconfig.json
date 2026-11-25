@@ -2,7 +2,9 @@
   "compilerOptions": {
     "baseUrl": "./",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["src/*"],
+      "@ds": ["src/ds/index.js"],
+      "@ds/*": ["src/ds/*"]
     }
   },
   "include": ["src/**/*"]

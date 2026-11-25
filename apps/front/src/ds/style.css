@@ -1,0 +1,92 @@
+/*
+ * 공통 디자인 토큰과 유틸리티
+ * 색·글자·반경·간격 값은 이 파일에서만 정한다. 컴포넌트와 화면은 var(--ds-*)로만 쓴다
+ */
+:root {
+  /* 색: 브랜드 */
+  --ds-color-primary: #3d6ef2;
+  --ds-color-primary-strong: #2f58c9;
+  --ds-color-primary-soft: #f2f6ff;
+  --ds-color-primary-line: #cfdcfb;
+
+  /* 색: 글자 (진한 순) */
+  --ds-text-strong: #14171c;
+  --ds-text-default: #2a2f37;
+  --ds-text-sub: #565d6a;
+  --ds-text-mute: #6b7380;
+  --ds-text-inverse: #fff;
+
+  /* 색: 면과 선 */
+  --ds-surface: #fff;
+  --ds-surface-subtle: #f6f7f9;
+  --ds-line: #dfe3ea;
+  --ds-line-subtle: #eceff4;
+  --ds-line-strong: #b9c0cd;
+
+  /* 색: 상태 */
+  --ds-color-danger: #e0385a;
+  --ds-color-danger-soft: #fdeff2;
+
+  /* 색: 이미지 위에 얹는 컨트롤 배경 */
+  --ds-overlay: rgb(20 23 28 / 70%);
+
+  /* 글자 */
+  --ds-font-family: 'Pretendard Variable', 'Malgun Gothic', '맑은 고딕', dotum, sans-serif;
+  --ds-font-size-11: 11px;
+  --ds-font-size-12: 12px;
+  --ds-font-size-13: 13px;
+  --ds-font-size-14: 14px;
+  --ds-font-size-16: 16px;
+  --ds-font-size-18: 18px;
+  --ds-font-size-20: 20px;
+  --ds-font-size-24: 24px;
+  --ds-font-weight-regular: 400;
+  --ds-font-weight-medium: 500;
+  --ds-font-weight-semibold: 600;
+  --ds-font-weight-bold: 700;
+
+  /* 모서리 */
+  --ds-radius-4: 4px;
+  --ds-radius-6: 6px;
+  --ds-radius-8: 8px;
+  --ds-radius-12: 12px;
+  --ds-radius-pill: 999px;
+
+  /* 그림자 */
+  --ds-shadow-sm: 0 1px 4px rgb(20 23 28 / 8%);
+  --ds-shadow-md: 0 4px 16px rgb(20 23 28 / 12%);
+
+  /* 간격 (4px 단위) */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+
+  /* 컨트롤(버튼·입력칸) 높이 */
+  --ds-control-height-sm: 32px;
+  --ds-control-height-md: 40px;
+  --ds-control-height-lg: 48px;
+
+  /* 키보드 포커스 */
+  --ds-focus-ring: 0 0 0 2px var(--ds-surface), 0 0 0 4px var(--ds-color-primary);
+}
+
+/* 한 줄 말줄임 / 두 줄 말줄임 */
+.ds-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-ellipsis-2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  word-break: break-all;
+}
+
