@@ -7,6 +7,12 @@ export const actionLogin = async params => {
   return result?.data;
 };
 
+// 간편 로그인: { provider } → { accessToken, refreshToken, user }
+export const actionSocialLogin = async params => {
+  const result = await axios.call({ url: API.auth.socialLogin, method: 'POST', params });
+  return result?.data;
+};
+
 export const actionLogout = async params => {
   const result = await axios.call({ url: API.auth.logout, method: 'POST', params });
   return result?.data;

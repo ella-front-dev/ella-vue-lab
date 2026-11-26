@@ -5,7 +5,7 @@ import { actionRefreshToken, actionVerifyToken } from '@/composable/actions/useA
 import { showAlert } from '@/composable/utils/alertUtil.js';
 import { routeAuth } from '@/routes/route-auth.js';
 import { routeJob } from '@/routes/route-job.js';
-import { routeBiz } from '@/routes/route-biz.js';
+import { guestRedirect, routeBiz } from '@/routes/route-biz.js';
 
 const router = createRouter({
   history: createWebHistory(),
@@ -54,6 +54,8 @@ const ensureValidToken = async () => {
 };
 
 router.beforeEach(async to => {
+  // 로그인 전 화면: 유효하게 로그인한 회원은 돌려보내고, 만료된 로그인은 정리한 뒤 그대로 보여준다
+  if (to.meta.guestOnly) return (await ensureValidToken()) ? guestRedirect() : true;
   if (!to.meta.requiresAuth) return true;
   if (!(await ensureValidToken())) return { path: Path.auth.login, query: { redirect: to.fullPath } };
   if (to.meta.companyOnly && !useAuthStore().isCompany) {

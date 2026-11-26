@@ -2,6 +2,7 @@ const PREFIX = import.meta.env.VITE_AUTH_PREFIX;
 
 const auth = {
   login: '/v1/login',
+  socialLogin: '/v1/login/social',
   logout: '/v1/logout',
   verifyToken: '/v1/token/verify',
   refreshToken: '/v1/token/refresh',
