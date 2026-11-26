@@ -23,6 +23,11 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `biz` 기업 회원 메뉴, `common` 로고만, `none` 헤더·푸터 없음)
 - 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`. 화면 전용 클래스는 비공개 스타일에 같은 이름이 없는지 확인하고 쓴다 (겹치면 `VITE_STYLE=private`에서 엉뚱한 스타일이 입혀짐)
 - 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
+- **기반 기능** (새로 만들기 전에 먼저 확인, 상세와 레시피는 `../../docs/foundation.md`)
+  - 공통 컴포넌트 `src/ds/`: 밖(`@/`·Vuetify·pinia·router·axios)을 import하지 않고, 화면은 `@ds`로만 쓴다(import 경계만 lint가 막음). 값은 `--ds-*` 토큰, 클래스는 `ds-` 접두사(이 둘은 지침)
+  - API 재시도 `src/api/retry.js`: `useAxios.call()`을 거치면 GET만 자동 재시도(최대 2회). POST 등은 하지 않음
+  - 전역 에러 보고 `composable/utils/errorReporter.js`: 처리 안 된 에러만 받는다. 이미 처리한 에러의 메시지는 호출 지점이 정함(`showFail(result, fallback)`)
+  - 청크 로드 복구 `composable/utils/chunkRecovery.js`: 이동 중 화면 파일 로드 실패 시 한 번 새로고침
 
 ## 인증
 로그인 시 액세스·리프레시 토큰을 Pinia(persist)에 저장. API가 401+AUTH002면 재발급 1회 후 재시도, 실패하면 로그아웃 후 로그인 화면. `meta.requiresAuth` 화면은 가드가 토큰을 확인한다.
