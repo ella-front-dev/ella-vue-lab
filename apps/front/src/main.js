@@ -5,6 +5,7 @@ import vuetify from '@/plugins/vuetify.js';
 import router from '@/routes/index.js';
 import App from '@/App.vue';
 import errorHandler from '@/plugins/errorHandler.js';
+import chunkRecovery from '@/plugins/chunkRecovery.js';
 import '@ds/style.css';
 
 // 개발 모드에서는 MSW가 API를 대신 응답한다. 첫 API 호출보다 먼저 시작해야 한다
@@ -26,4 +27,5 @@ createApp(App)
   .use(vuetify)
   .use(router)
   .use(errorHandler)
+  .use(chunkRecovery, { router })
   .mount('#app');

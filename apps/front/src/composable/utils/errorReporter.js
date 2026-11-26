@@ -6,6 +6,8 @@
  *   → 사용자 안내는 세션당 한 번
  * - 보고 대상은 기본이 console.error. 서버가 생기면 setSink()로 바꾼다
  */
+import { isChunkLoadError } from './chunkRecovery.js';
+
 export const LIMITS = {
   dedupeMs: 10000, // 같은 에러는 이 시간 안에 한 번만
   windowMs: 60000, // 이 시간 동안
@@ -92,7 +94,8 @@ export const reportError = (error, source, { now = Date.now() } = {}) => {
   safely(() => Promise.resolve(sink(report)).catch(() => {})); // sink가 Promise를 거절해도 다시 에러가 되지 않게
 
   // 안내가 건너뛰어지면(false) 세션당 한 번의 기회를 쓰지 않은 것으로 본다
-  if (!notified && notifier) {
+  // 화면 파일 로드 실패는 기록만 하고, 사용자 안내는 복구(plugins/chunkRecovery)가 맡는다
+  if (!notified && notifier && !isChunkLoadError(error)) {
     const result = safely(() => notifier());
     if (result !== false) {
       notified = true;
