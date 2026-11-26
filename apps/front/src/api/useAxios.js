@@ -3,6 +3,7 @@ import useAuthStore from '@/stores/useAuthStore.js';
 import { showAlert } from '@/composable/utils/alertUtil.js';
 import API from '@/end-point/end-points.js';
 import Path from '@/paths/routingPath.js';
+import { retryRequest } from '@/api/retry.js';
 
 /*
  * API 호출은 모두 이 파일을 거친다
@@ -54,7 +55,9 @@ instance.interceptors.response.use(
   response => response,
   async error => {
     const { config, response } = error;
-    if (axios.isCancel(error) || response?.status !== 401) return Promise.reject(error);
+    if (axios.isCancel(error)) return Promise.reject(error);
+    // 401이 아니면 일시적인 문제(네트워크·429·502~504)만 GET에 한해 다시 시도한다
+    if (response?.status !== 401) return retryRequest(instance, error);
 
     const authStore = useAuthStore();
     if (response.data?.code === 'AUTH002' && authStore.refreshToken && !config.retried) {
