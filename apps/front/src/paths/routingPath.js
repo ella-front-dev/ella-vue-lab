@@ -10,6 +10,7 @@ const Path = {
     regist: '/job/regist',
   },
   biz: {
+    guest: '/biz',
     home: '/biz/home',
   },
 };

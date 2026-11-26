@@ -5,6 +5,7 @@ import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
 
 // 인증 서버 흉내
 const P = import.meta.env.VITE_AUTH_PREFIX;
+const SOCIAL_PROVIDERS = ['social-a', 'social-b', 'social-c', 'social-d'];
 
 export const authHandlers = [
   // 시스템 상태: 앱 시작 시 호출
@@ -29,6 +30,20 @@ export const authHandlers = [
     if (!user || user.password !== password) return fail('LOGIN001', '아이디 또는 비밀번호가 일치하지 않아요.');
     if (user.locked) return fail('LOGIN002', '비밀번호를 5회 이상 틀려 계정이 잠겼어요.');
 
+    return ok({
+      ...issueTokens(user.userId),
+      user: { userId: user.userId, userName: user.userName, memberType: user.memberType },
+    });
+  }),
+
+  // 간편 로그인: { provider } → 제공자가 정해진 값이면 테스트 기업 계정으로 로그인
+  http.post(`${P}/v1/login/social`, async ({ request }) => {
+    const blocked = await common();
+    if (blocked) return blocked;
+    const { provider } = await request.json();
+    if (!SOCIAL_PROVIDERS.includes(provider)) return fail('E400', '지원하지 않는 로그인 방식이에요.');
+
+    const user = USERS.find(u => u.memberType === 'COMPANY');
     return ok({
       ...issueTokens(user.userId),
       user: { userId: user.userId, userName: user.userName, memberType: user.memberType },
