@@ -28,6 +28,8 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
+        // 공통 디자인 컴포넌트. 별도 패키지가 나오면 이 줄이 패키지를 가리키게 바꾼다
+        '@ds': fileURLToPath(new URL('./src/ds', import.meta.url)),
       },
     },
     server: {
