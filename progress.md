@@ -15,7 +15,7 @@
 front 기업 홈 개편 이식 → 이후 admin 공고 관리, mobile 조회 화면
 
 ## 단계 체크리스트 (단계가 끝날 때마다 체크)
-기업 홈 개편 이식 (각 단계: 계획 승인 → 구현 → lint·test·build → reviewer → 병합·푸시)
+기업 홈 개편 이식 (1~4단계까지: 계획 승인 → 구현 → lint·test·build → reviewer → 병합·푸시 → 브라우저 확인. 이후 작업부터: 구현 → lint·test·build → **브라우저 확인(병합 전, 작업 브랜치에서)** → reviewer → 병합·푸시)
 - [x] 기반 A1~A5 (ds 경계 린트, API 재시도, 에러 보고, 청크 복구, 문서)
 - [x] 1-a 공통 컴포넌트 `src/ds/` (Button·Link·TextField·Card·Tabs·Carousel·Accordion·Empty)
 - [x] 1-b 로그인 전 화면 `/biz`
