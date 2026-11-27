@@ -8,3 +8,5 @@ export { default as DsTabs } from './components/DsTabs.vue';
 export { default as DsCarousel } from './components/DsCarousel.vue';
 export { default as DsAccordion } from './components/DsAccordion.vue';
 export { default as DsEmpty } from './components/DsEmpty.vue';
+export { default as DsChip } from './components/DsChip.vue';
+export { default as DsDialog } from './components/DsDialog.vue';

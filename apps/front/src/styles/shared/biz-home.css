@@ -315,7 +315,7 @@
   background: var(--cool-gray-50);
 }
 
-.biz-company-consultant .flag + p {
+.biz-company-consultant .ds-chip + p {
   margin-top: 10px;
 }
 

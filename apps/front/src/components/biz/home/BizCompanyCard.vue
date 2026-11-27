@@ -10,7 +10,7 @@
 
     <div class="biz-company-consultant">
       <template v-if="consultant">
-        <v-chip class="flag _primary" size="small">담당 컨설턴트</v-chip>
+        <ds-chip>담당 컨설턴트</ds-chip>
         <p class="txt-14">{{ consultant.name }}</p>
         <p v-if="consultant.phone" class="txt-14">{{ consultant.phone }}</p>
       </template>
@@ -23,6 +23,7 @@
 
 <script setup>
 import { computed } from 'vue';
+import { DsChip } from '@ds';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
 import { HOME_MSG } from '@/composable/utils/biz-home/messages.js';
 
