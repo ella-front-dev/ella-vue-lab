@@ -25,7 +25,7 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`. 화면 전용 클래스는 비공개 스타일에 같은 이름이 없는지 확인하고 쓴다 (겹치면 `VITE_STYLE=private`에서 엉뚱한 스타일이 입혀짐)
 - 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
 - **기반 기능** (새로 만들기 전에 먼저 확인, 상세와 레시피는 `../../docs/foundation.md`)
-  - 공통 컴포넌트 `src/ds/`: 밖(`@/`·Vuetify·pinia·router·axios)을 import하지 않고, 화면은 `@ds`로만 쓴다(import 경계만 lint가 막음). 값은 `--ds-*` 토큰, 클래스는 `ds-` 접두사(이 둘은 지침)
+  - 공통 컴포넌트 `src/ds/`(칩·대화상자 포함, 기업 홈에서 먼저 씀. 다른 화면의 `v-chip`·`v-dialog`는 아직 그대로): 밖(`@/`·Vuetify·pinia·router·axios)을 import하지 않고, 화면은 `@ds`로만 쓴다(import 경계만 lint가 막음). 값은 `--ds-*` 토큰, 클래스는 `ds-` 접두사(이 둘은 지침)
   - API 재시도 `src/api/retry.js`: `useAxios.call()`을 거치면 GET만 자동 재시도(최대 2회). POST 등은 하지 않음
   - 전역 에러 보고 `composable/utils/errorReporter.js`: 처리 안 된 에러만 받는다. 이미 처리한 에러의 메시지는 호출 지점이 정함(`showFail(result, fallback)`)
   - 청크 로드 복구 `composable/utils/chunkRecovery.js`: 이동 중 화면 파일 로드 실패 시 한 번 새로고침
