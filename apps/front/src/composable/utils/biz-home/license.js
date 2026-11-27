@@ -15,7 +15,7 @@ const WITH_REASON = ['REJECTED', 'CANCELED'];
 
 /**
  * @param {LicenseInfo|null} license
- * @returns {{ key: 'license', status: string, tag: string, title: string, desc?: string,
+ * @returns {{ key: 'license', status: string, tag: string, title: string, desc?: string, descFull?: string,
  *   button?: { label: string, disabled: boolean, target: string, newWindow: boolean } } | null}
  *   등록 대상이 아니거나 이력이 없으면 null
  */
@@ -24,7 +24,10 @@ export const getLicenseBanner = license => {
   if (!text) return null;
 
   const { status } = license;
-  const desc = WITH_REASON.includes(status) ? truncate(license.reason ?? '', TEXT_LIMIT.reason) : text.desc;
+  const reason = WITH_REASON.includes(status) ? (license.reason ?? '') : null;
+  const desc = reason === null ? text.desc : truncate(reason, TEXT_LIMIT.reason);
+  // 잘렸을 때만 전체 사유를 따로 준다 (화면이 말풍선으로 보여 준다)
+  const descFull = reason !== null && Array.from(reason).length > TEXT_LIMIT.reason ? reason : undefined;
   const hasButton = status !== 'APPROVED' || LICENSE.showButtonWhenApproved;
 
   return {
@@ -33,6 +36,7 @@ export const getLicenseBanner = license => {
     tag: BANNER_MSG.license.tag,
     title: text.title,
     desc,
+    descFull,
     button: hasButton
       ? { label: BANNER_MSG.license.button, disabled: status === 'PENDING', target: TARGET.LICENSE_POPUP, newWindow: false }
       : undefined,

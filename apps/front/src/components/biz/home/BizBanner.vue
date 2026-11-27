@@ -3,7 +3,8 @@
     <p class="txt-12">{{ banner.tag }}</p>
     <p class="title-18">{{ banner.title }}</p>
     <div class="promo-foot">
-      <span class="txt-12">{{ banner.desc }}</span>
+      <ds-tooltip v-if="banner.descFull" :text="banner.descFull"><span class="txt-12">{{ banner.desc }}</span></ds-tooltip>
+      <span v-else class="txt-12">{{ banner.desc }}</span>
       <v-btn
         v-if="banner.button"
         class="btn _white _size32"
@@ -19,6 +20,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { DsTooltip } from '@ds';
 import { goTarget } from '@/composable/utils/biz-home/targets.js';
 
 defineProps({

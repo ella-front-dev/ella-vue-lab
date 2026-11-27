@@ -12,6 +12,12 @@ describe('영업허가증 상태 판단', () => {
     expect(banner.button.disabled).toBe(false);
   });
 
+  it('사유가 잘렸을 때만 전체 사유를 따로 준다', () => {
+    expect(getLicenseBanner({ status: 'REJECTED', reason: '가'.repeat(60) }).descFull).toBe('가'.repeat(60));
+    expect(getLicenseBanner({ status: 'REJECTED', reason: '가'.repeat(50) }).descFull).toBeUndefined();
+    expect(getLicenseBanner({ status: 'PENDING' }).descFull).toBeUndefined();
+  });
+
   it('L3 인증 완료 → 배너 노출, 완료 상태, 버튼 없음(가정)', () => {
     const banner = getLicenseBanner({ status: 'APPROVED' });
     expect(banner.status).toBe('APPROVED');
