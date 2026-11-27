@@ -26,6 +26,12 @@
   min-width: 0;
 }
 
+/* 하위 메뉴가 있는 대메뉴(DsMenu)도 다른 메뉴와 같은 높이 안에서 가운데로 */
+.biz-header-inner .header-menu-list > li {
+  display: flex;
+  align-items: center;
+}
+
 .biz-header-inner .header-bottom-utils {
   flex-shrink: 0;
   margin-left: auto;
