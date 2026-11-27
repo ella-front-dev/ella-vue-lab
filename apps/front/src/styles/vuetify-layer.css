@@ -1,0 +1,8 @@
+/*
+ * Vuetify 전체 스타일(리셋 포함)을 DS의 eds.reset 레이어에 넣는다.
+ * 레이어 밖 스타일은 레이어 안 스타일을 항상 이기므로, 그대로 두면 Vuetify의 `* { padding: 0 }`,
+ * `button { background: transparent }`가 @ella-ds 컴포넌트 스타일을 덮는다.
+ * 레이어 순서는 @ella-ds/css의 index.css와 같게 맞춘다.
+ */
+@layer eds.reset, eds.tokens, eds.components;
+@import 'vuetify/styles' layer(eds.reset);

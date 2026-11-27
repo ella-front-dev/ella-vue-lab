@@ -1,5 +1,5 @@
 import '@mdi/font/css/materialdesignicons.css';
-import 'vuetify/styles';
+import '@/styles/vuetify-layer.css';
 import { createVuetify } from 'vuetify';
 
 export default createVuetify({
