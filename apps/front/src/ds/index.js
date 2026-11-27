@@ -11,3 +11,4 @@ export { default as DsEmpty } from './components/DsEmpty.vue';
 export { default as DsChip } from './components/DsChip.vue';
 export { default as DsDialog } from './components/DsDialog.vue';
 export { default as DsTooltip } from './components/DsTooltip.vue';
+export { default as DsMenu } from './components/DsMenu.vue';

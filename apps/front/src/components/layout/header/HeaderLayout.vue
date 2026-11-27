@@ -8,8 +8,9 @@
 
       <nav class="header-menu header-menu-bar">
         <ul class="header-menu-list">
-          <li v-for="menu in menus" :key="menu.name">
-            <v-btn variant="text" class="btn-menu-link" :class="{ on: isActive(menu) }" @click="onBizMenu(menu)">
+          <li v-for="menu in BIZ_MENUS" :key="menu.key">
+            <ds-menu v-if="menu.children" :label="menu.name" :items="menu.children" @select="onBizMenu" />
+            <v-btn v-else variant="text" class="btn-menu-link" :class="{ on: isActive(menu) }" @click="onBizMenu(menu)">
               {{ menu.name }}
             </v-btn>
           </li>
@@ -28,8 +29,7 @@
         >
           상품 안내
         </v-btn>
-        <span class="header-members-info txt-14">{{ authStore.user?.userName }}</span>
-        <v-btn class="btn-link _size14 _gray-600 no-line" variant="text" @click="onLogout">로그아웃</v-btn>
+        <ds-menu :label="authStore.user?.userName ?? ''" :items="BIZ_USER_MENU" align="end" @select="onUserMenu" />
       </div>
     </div>
   </div>
@@ -52,6 +52,13 @@
       </nav>
 
       <div v-if="pageType !== 'common'" class="header-members">
+        <ds-menu
+          v-if="!authStore.isLogin"
+          label="회원 서비스"
+          :items="MEMBER_SERVICE_MENU"
+          align="end"
+          @select="onMemberService"
+        />
         <template v-if="authStore.isLogin">
           <v-btn v-if="authStore.isCompany" class="btn _primary _size40" variant="flat" :to="Path.job.regist">
             공고 등록
@@ -72,8 +79,9 @@ import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionLogout } from '@/composable/actions/useAuth.js';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
+import { DsMenu } from '@ds';
 import { goMenu } from '@/composable/utils/biz-home/navGuard.js';
-import { TARGET } from '@/composable/utils/biz-home/targets.js';
+import { BIZ_MENUS, BIZ_USER_MENU, MEMBER_SERVICE_MENU } from '@/composable/utils/biz-gnb.js';
 
 const props = defineProps({
   pageType: { type: String, required: true },
@@ -90,17 +98,9 @@ const authStore = useAuthStore();
  */
 const MENUS = {
   main: [{ name: '채용 공고', path: Path.job.list, match: '/job/' }],
-  biz: [
-    { name: '홈', target: TARGET.BIZ_HOME, match: Path.biz.home },
-    { name: '공고 관리', target: TARGET.JOB_MANAGE_ING },
-    { name: '인재 검색', target: TARGET.TALENT_MANAGE },
-    { name: '상품 관리', target: TARGET.PRODUCT_GUIDE },
-    { name: '결제 내역', target: TARGET.JOB_EDIT_PAYMENT },
-  ],
 };
 // 기업 회원은 일반 헤더에서도 기업 홈으로 갈 수 있게
 const menus = computed(() => {
-  if (props.pageType === 'biz') return MENUS.biz;
   const main = MENUS[props.pageType] ?? MENUS.main;
   return authStore.isCompany ? [...main, { name: '기업 홈', path: Path.biz.home, match: Path.biz.home }] : main;
 });
@@ -108,6 +108,9 @@ const isActive = menu => !!menu.match && route.path.startsWith(menu.match);
 
 // 기업 서비스 메뉴: 미로그인이면 로그인 후 원래 화면으로, 없는 화면이면 "준비 중"
 const onBizMenu = menu => goMenu(router, { from: 'BIZ_GNB', service: 'BIZ', target: menu.target }, authStore.isLogin);
+const onUserMenu = item => (item.action === 'logout' ? onLogout() : onBizMenu(item));
+const onMemberService = item =>
+  goMenu(router, { from: 'MAIN_HEADER', service: item.service, isHome: item.isHome, target: item.target }, authStore.isLogin);
 
 const onLogout = async () => {
   try {
