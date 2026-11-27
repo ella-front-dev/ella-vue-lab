@@ -595,3 +595,22 @@
     flex-direction: column;
   }
 }
+
+/* 푸터 링크 (components/layout/footer) */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-link {
+  padding: 0;
+  font: inherit;
+  color: var(--cool-gray-600);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
