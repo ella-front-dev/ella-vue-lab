@@ -7,7 +7,7 @@ import App from '@/App.vue';
 import errorHandler from '@/plugins/errorHandler.js';
 import chunkRecovery from '@/plugins/chunkRecovery.js';
 import '@ds/style.css';
-import '@ella-ds/tokens/themes/ella-vue-lab.css';
+import '@ella-ds/tokens/themes/teal.css';
 import '@ella-ds/css/index.css';
 
 // 개발 모드에서는 MSW가 API를 대신 응답한다. 첫 API 호출보다 먼저 시작해야 한다
