@@ -22,17 +22,26 @@
       <p class="biz-home-section-title title-16">부가 서비스</p>
       <ul class="biz-guide-services">
         <li v-for="service in SERVICES" :key="service.name">
-          <button type="button" class="txt-13" @click="showPreparing">
+          <button type="button" class="txt-13" @click="onService(service)">
             <span class="service-icon"><v-icon :icon="service.icon" size="20" /></span>
             {{ service.name }}
           </button>
         </li>
       </ul>
     </div>
+
+    <ds-dialog v-model="popupOpen" :title="popup?.title ?? ''">
+      <p v-for="(line, i) in popup?.lines" :key="i" class="txt-14">{{ line }}</p>
+      <template #actions>
+        <ds-button variant="primary" block @click="popupOpen = false">확인</ds-button>
+      </template>
+    </ds-dialog>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue';
+import { DsButton, DsDialog } from '@ds';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
 
 // 고정 안내. 연결할 화면이 생기면 버튼에 이동을 붙인다
@@ -42,11 +51,34 @@ const TIPS = [
   { text: '공고 제목과 조건을', strong: '구체적으로 쓰면 지원이 늘어요', link: '작성 요령 보기' },
 ];
 
+// popup이 있는 서비스는 안내 대화상자를 연다
 const SERVICES = [
-  { name: '등록 기준 안내', icon: 'mdi-format-list-checks' },
-  { name: '증빙 서류 발급', icon: 'mdi-receipt-text-outline' },
+  {
+    name: '등록 기준 안내',
+    icon: 'mdi-format-list-checks',
+    popup: {
+      title: '공고 등록 기준 안내',
+      lines: ['허위 내용이나 조건이 맞지 않는 공고는 등록이 제한될 수 있어요.', '제한된 공고는 내용을 고친 뒤 다시 등록할 수 있어요.'],
+    },
+  },
+  {
+    name: '증빙 서류 발급',
+    icon: 'mdi-receipt-text-outline',
+    popup: {
+      title: '증빙 서류 발급 안내',
+      lines: ['결제 내역이 있는 경우 세금계산서를 발급받을 수 있어요.', '발급 요청은 결제일로부터 일정 기간 안에 해 주세요.'],
+    },
+  },
   { name: '거래 내역 조회', icon: 'mdi-file-search-outline' },
   { name: '계약서 양식', icon: 'mdi-file-sign' },
   { name: '시급 계산하기', icon: 'mdi-calculator-variant-outline' },
 ];
+
+const popupOpen = ref(false);
+const popup = ref(null);
+const onService = service => {
+  if (!service.popup) return showPreparing();
+  popup.value = service.popup;
+  popupOpen.value = true;
+};
 </script>

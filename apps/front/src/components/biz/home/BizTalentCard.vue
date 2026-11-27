@@ -8,7 +8,7 @@
     <ul v-if="talents.length" class="biz-talent-list">
       <li v-for="talent in talents" :key="talent.id">
         <button type="button" class="biz-talent-item" @click="goTarget(router, TARGET.RESUME_DETAIL)">
-          <v-chip class="flag _primary biz-talent-flag" size="small">추천</v-chip>
+          <ds-chip class="biz-talent-flag">추천</ds-chip>
           <span class="txt-13">{{ talent.name }} {{ talent.sexAge }}</span>
           <strong class="talent-tit title-14">{{ talent.title }}</strong>
           <span class="talent-row txt-12 text-gray-600">
@@ -29,6 +29,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { DsChip } from '@ds';
 import { goTarget, TARGET } from '@/composable/utils/biz-home/targets.js';
 
 defineProps({
