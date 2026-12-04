@@ -10,25 +10,22 @@
         <ul class="header-menu-list">
           <li v-for="menu in BIZ_MENUS" :key="menu.key">
             <ds-menu v-if="menu.children" :label="menu.name" :items="menu.children" @select="onBizMenu" />
-            <v-btn v-else variant="text" class="btn-menu-link" :class="{ on: isActive(menu) }" @click="onBizMenu(menu)">
+            <eds-button v-else variant="ghost" class="btn-menu-link" :class="{ on: isActive(menu) }" @click="onBizMenu(menu)">
               {{ menu.name }}
-            </v-btn>
+            </eds-button>
           </li>
         </ul>
       </nav>
 
       <div v-if="authStore.isLogin" class="header-bottom-utils">
-        <v-btn class="btn _primary _size40 _round" variant="flat" prepend-icon="mdi-pencil-outline" :to="Path.job.regist">
+        <router-link :to="Path.job.regist" class="btn _primary _size40 _round" :class="buttonClassName()">
+          <span class="eds-button__icon"><app-icon :path="mdiPencilOutline" /></span>
           공고 등록
-        </v-btn>
-        <v-btn
-          class="btn _secondary _size40 _round"
-          variant="flat"
-          prepend-icon="mdi-clipboard-text-outline"
-          @click="showPreparing"
-        >
+        </router-link>
+        <eds-button class="btn _secondary _size40 _round" @click="showPreparing">
+          <template #prefix><app-icon :path="mdiClipboardTextOutline" /></template>
           상품 안내
-        </v-btn>
+        </eds-button>
         <ds-menu :label="authStore.user?.userName ?? ''" :items="BIZ_USER_MENU" align="end" @select="onUserMenu" />
       </div>
     </div>
@@ -60,13 +57,13 @@
           @select="onMemberService"
         />
         <template v-if="authStore.isLogin">
-          <v-btn v-if="authStore.isCompany" class="btn _primary _size40" variant="flat" :to="Path.job.regist">
+          <router-link v-if="authStore.isCompany" :to="Path.job.regist" class="btn _primary _size40" :class="buttonClassName()">
             공고 등록
-          </v-btn>
+          </router-link>
           <span class="header-members-info">{{ authStore.user?.userName }}</span>
-          <v-btn variant="text" @click="onLogout">로그아웃</v-btn>
+          <eds-button variant="ghost" @click="onLogout">로그아웃</eds-button>
         </template>
-        <v-btn v-else variant="text" :to="Path.auth.login">로그인</v-btn>
+        <router-link v-else :to="Path.auth.login" :class="buttonClassName({ variant: 'ghost' })">로그인</router-link>
       </div>
     </div>
   </div>
@@ -79,7 +76,10 @@ import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionLogout } from '@/composable/actions/useAuth.js';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
+import { mdiClipboardTextOutline, mdiPencilOutline } from '@mdi/js';
+import { EdsButton, buttonClassName } from '@ella-ds/vue';
 import { DsMenu } from '@ds';
+import AppIcon from '@/components/common/AppIcon.vue';
 import { goMenu } from '@/composable/utils/biz-home/navGuard.js';
 import { BIZ_MENUS, BIZ_USER_MENU, MEMBER_SERVICE_MENU } from '@/composable/utils/biz-gnb.js';
 

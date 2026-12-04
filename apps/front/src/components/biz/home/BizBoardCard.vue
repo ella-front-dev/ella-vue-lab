@@ -2,7 +2,7 @@
   <div class="biz-home-card biz-board" :class="`biz-board-${type}`">
     <div class="biz-home-card-head">
       <p class="title-18">{{ title }}</p>
-      <v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text" @click="showPreparing">더 보기</v-btn>
+      <eds-button variant="ghost" class="btn-link _size12 _gray-600 no-line _arrow" @click="showPreparing">더 보기</eds-button>
     </div>
 
     <ul v-if="items.length" class="biz-board-list">
@@ -18,6 +18,7 @@
 </template>
 
 <script setup>
+import { EdsButton } from '@ella-ds/vue';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
 
 defineProps({

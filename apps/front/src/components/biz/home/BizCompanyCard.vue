@@ -10,20 +10,20 @@
 
     <div class="biz-company-consultant">
       <template v-if="consultant">
-        <ds-chip>담당 컨설턴트</ds-chip>
+        <eds-badge variant="info">담당 컨설턴트</eds-badge>
         <p class="txt-14">{{ consultant.name }}</p>
         <p v-if="consultant.phone" class="txt-14">{{ consultant.phone }}</p>
       </template>
       <p v-else class="txt-14 text-gray-500">{{ HOME_MSG.noConsultant }}</p>
     </div>
 
-    <v-btn class="btn _secondary _size36" variant="flat" block @click="showPreparing">{{ HOME_MSG.certify }}</v-btn>
+    <eds-button class="btn _secondary _size36" full-width @click="showPreparing">{{ HOME_MSG.certify }}</eds-button>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import { DsChip } from '@ds';
+import { EdsBadge, EdsButton } from '@ella-ds/vue';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
 import { HOME_MSG } from '@/composable/utils/biz-home/messages.js';
 

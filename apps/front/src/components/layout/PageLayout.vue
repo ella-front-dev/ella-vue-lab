@@ -1,5 +1,5 @@
 <template>
-  <v-app class="wrapper">
+  <eds-app class="wrapper">
     <header v-if="pageType !== 'none'" class="header" :class="`header-${pageType}`">
       <header-layout :page-type="pageType" />
     </header>
@@ -9,12 +9,13 @@
     <footer v-if="pageType !== 'none'" class="footer">
       <footer-layout />
     </footer>
-  </v-app>
+  </eds-app>
 </template>
 
 <script setup>
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
+import { EdsApp } from '@ella-ds/vue';
 import HeaderLayout from '@/components/layout/header/HeaderLayout.vue';
 import FooterLayout from '@/components/layout/footer/FooterLayout.vue';
 

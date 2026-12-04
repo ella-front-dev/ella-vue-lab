@@ -9,10 +9,10 @@
               {{ tip.text }}<br />
               <strong class="text-gray-900">{{ tip.strong }}</strong>
             </p>
-            <v-btn class="btn-link _size13 _bold no-line text-primary-900" variant="text" @click="showPreparing">
+            <eds-button variant="ghost" class="btn-link _size13 _bold no-line text-primary-900" @click="showPreparing">
               {{ tip.link }}
-              <v-icon icon="mdi-arrow-right-circle-outline" size="16" end />
-            </v-btn>
+              <template #suffix><app-icon :path="mdiArrowRightCircleOutline" :size="16" /></template>
+            </eds-button>
           </li>
         </ul>
       </div>
@@ -23,25 +23,27 @@
       <ul class="biz-guide-services">
         <li v-for="service in SERVICES" :key="service.name">
           <button type="button" class="txt-13" @click="onService(service)">
-            <span class="service-icon"><v-icon :icon="service.icon" size="20" /></span>
+            <span class="service-icon"><app-icon :path="service.icon" :size="20" /></span>
             {{ service.name }}
           </button>
         </li>
       </ul>
     </div>
 
-    <ds-dialog v-model="popupOpen" :title="popup?.title ?? ''">
+    <eds-dialog :open="popupOpen" :title="popup?.title ?? ''" @close="popupOpen = false">
       <p v-for="(line, i) in popup?.lines" :key="i" class="txt-14">{{ line }}</p>
-      <template #actions>
-        <ds-button variant="primary" block @click="popupOpen = false">확인</ds-button>
+      <template #footer>
+        <eds-button full-width @click="popupOpen = false">확인</eds-button>
       </template>
-    </ds-dialog>
+    </eds-dialog>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
-import { DsButton, DsDialog } from '@ds';
+import { mdiArrowRightCircleOutline, mdiCalculatorVariantOutline, mdiFileSearchOutline, mdiFileSign, mdiFormatListChecks, mdiReceiptTextOutline } from '@mdi/js';
+import { EdsButton, EdsDialog } from '@ella-ds/vue';
+import AppIcon from '@/components/common/AppIcon.vue';
 import { showPreparing } from '@/composable/utils/alertUtil.js';
 
 // 고정 안내. 연결할 화면이 생기면 버튼에 이동을 붙인다
@@ -55,7 +57,7 @@ const TIPS = [
 const SERVICES = [
   {
     name: '등록 기준 안내',
-    icon: 'mdi-format-list-checks',
+    icon: mdiFormatListChecks,
     popup: {
       title: '공고 등록 기준 안내',
       lines: ['허위 내용이나 조건이 맞지 않는 공고는 등록이 제한될 수 있어요.', '제한된 공고는 내용을 고친 뒤 다시 등록할 수 있어요.'],
@@ -63,15 +65,15 @@ const SERVICES = [
   },
   {
     name: '증빙 서류 발급',
-    icon: 'mdi-receipt-text-outline',
+    icon: mdiReceiptTextOutline,
     popup: {
       title: '증빙 서류 발급 안내',
       lines: ['결제 내역이 있는 경우 세금계산서를 발급받을 수 있어요.', '발급 요청은 결제일로부터 일정 기간 안에 해 주세요.'],
     },
   },
-  { name: '거래 내역 조회', icon: 'mdi-file-search-outline' },
-  { name: '계약서 양식', icon: 'mdi-file-sign' },
-  { name: '시급 계산하기', icon: 'mdi-calculator-variant-outline' },
+  { name: '거래 내역 조회', icon: mdiFileSearchOutline },
+  { name: '계약서 양식', icon: mdiFileSign },
+  { name: '시급 계산하기', icon: mdiCalculatorVariantOutline },
 ];
 
 const popupOpen = ref(false);

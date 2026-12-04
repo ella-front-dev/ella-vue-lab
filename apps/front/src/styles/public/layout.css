@@ -1,5 +1,7 @@
 /* 전체 */
 .wrapper {
+  display: flex;
+  flex-direction: column;
   min-width: 320px;
 }
 
@@ -88,8 +90,8 @@
   background: var(--cool-gray-0);
 }
 
-.header-menu .btn-menu-link.v-btn {
-  --v-btn-height: 72px;
+.header-menu .btn-menu-link {
+  height: 72px;
   padding: 0 14px;
   font-size: var(--text-16);
   letter-spacing: -0.05em;

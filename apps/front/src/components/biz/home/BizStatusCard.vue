@@ -19,12 +19,12 @@
             <li>{{ recent.job.isDraft ? '임시저장 번호' : '공고 번호' }} : {{ recent.job.no }}</li>
             <li v-if="recent.job.period">게재 기간 : {{ recent.job.period }}</li>
           </ul>
-          <v-btn class="btn _primary _size40" variant="flat" :loading="busy" @click="onRecentButton">{{ recent.button.label }}</v-btn>
+          <eds-button class="btn _primary _size40" :loading="busy" @click="onRecentButton">{{ recent.button.label }}</eds-button>
         </div>
       </template>
       <div v-else class="biz-status-recent-foot">
         <p class="txt-14 text-gray-600">{{ recent.message }}</p>
-        <v-btn class="btn _primary _size40" variant="flat" @click="go(recent.button.target)">{{ recent.button.label }}</v-btn>
+        <eds-button class="btn _primary _size40" @click="go(recent.button.target)">{{ recent.button.label }}</eds-button>
       </div>
     </div>
 
@@ -62,9 +62,9 @@
             미열람<strong class="title-14 text-primary-900">{{ item.unreadCount }}</strong>
           </p>
         </div>
-        <v-btn v-else-if="item.button" class="btn _secondary _size32" variant="flat" @click="onWaitButton(item)">
+        <eds-button v-else-if="item.button" class="btn _secondary _size32" @click="onWaitButton(item)">
           {{ item.button.label }}
-        </v-btn>
+        </eds-button>
       </li>
       <li v-if="current.registGuide" class="biz-status-guide">
         <button type="button" class="txt-14 text-gray-600" @click="go(current.registGuide.target)">{{ current.registGuide.text }}</button>
@@ -72,7 +72,7 @@
     </ul>
 
     <div class="biz-home-more-wrap">
-      <v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text" @click="go(current.moreTarget)">공고 더 보기</v-btn>
+      <eds-button variant="ghost" class="btn-link _size12 _gray-600 no-line _arrow" @click="go(current.moreTarget)">공고 더 보기</eds-button>
     </div>
   </div>
 </template>
@@ -80,6 +80,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { EdsButton } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
 import { actionPublishJob, actionRepostJob } from '@/composable/actions/useBiz.js';
 import { showAlert, showFail } from '@/composable/utils/alertUtil.js';

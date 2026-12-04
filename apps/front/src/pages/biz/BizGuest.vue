@@ -6,10 +6,11 @@
           <biz-guest-banner :items="BANNERS" />
           <ul class="biz-guest-promos">
             <li v-for="promo in PROMOTIONS" :key="promo.key">
-              <ds-card :title="promo.title" as="div" heading-tag="h3">
+              <eds-card>
+                <template #header><h3 class="title-16">{{ promo.title }}</h3></template>
                 <p class="txt-14 text-gray-600">{{ promo.text }}</p>
                 <ds-link class="biz-guest-more" arrow @click="showPreparing">자세히 보기</ds-link>
-              </ds-card>
+              </eds-card>
             </li>
           </ul>
         </div>
@@ -40,7 +41,8 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import { DsCard, DsLink, DsTabs } from '@ds';
+import { DsLink, DsTabs } from '@ds';
+import { EdsCard } from '@ella-ds/vue';
 import BizBoardCard from '@/components/biz/home/BizBoardCard.vue';
 import BizGuestBanner from '@/components/biz/guest/BizGuestBanner.vue';
 import BizGuestLogin from '@/components/biz/guest/BizGuestLogin.vue';

@@ -5,6 +5,7 @@
  */
 
 /* 공통 */
+@import 'reset.css'; /* 최소 리셋 */
 @import 'base.css'; /* 변수, 리셋 */
 @import 'layout.css'; /* 헤더, 본문, 아래 탭 */
 @import 'component.css'; /* 알림, 로딩, 공통 조각 */

@@ -1,7 +1,6 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import { createPersistedState } from 'pinia-plugin-persistedstate';
-import vuetify from '@/plugins/vuetify.js';
 import router from '@/routes/index.js';
 import App from '@/App.vue';
 import errorHandler from '@/plugins/errorHandler.js';
@@ -26,7 +25,6 @@ await import('@/styles/shared/main.css');
 
 createApp(App)
   .use(createPinia().use(createPersistedState()))
-  .use(vuetify)
   .use(router)
   .use(errorHandler)
   .use(chunkRecovery, { router })

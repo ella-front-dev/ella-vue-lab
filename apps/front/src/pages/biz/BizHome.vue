@@ -14,12 +14,12 @@
           <button type="button" class="banner-green" @click="showPreparing">
             <strong class="title-20">작은 가게 채용도 빠르게</strong>
             <span class="txt-14 text-gray-600">첫 공고를 등록하면 상품 할인 혜택을 드려요</span>
-            <v-icon icon="mdi-storefront-outline" size="44" />
+            <app-icon :path="mdiStorefrontOutline" :size="44" />
           </button>
           <button type="button" class="banner-purple" @click="showPreparing">
             <strong class="title-20">공고 등록 전에 꼭 확인해 주세요</strong>
             <span class="txt-14 text-gray-600">등록 기준에 맞지 않는 공고는 게재되지 않아요</span>
-            <v-icon icon="mdi-alert-circle-outline" size="44" />
+            <app-icon :path="mdiAlertCircleOutline" :size="44" />
           </button>
         </div>
       </div>
@@ -32,12 +32,12 @@
           <biz-board-card title="자주하는 질문" type="faq" :items="faqs" />
           <div class="biz-home-side">
             <button type="button" class="side-mint" @click="showPreparing">
-              <v-chip class="flag _primary" size="small">등록 도우미</v-chip>
+              <eds-badge variant="info" class="flag _primary">등록 도우미</eds-badge>
               <span class="txt-16 text-gray-600">공고 등록이 어렵다면<br /><strong class="text-gray-900">등록 도우미</strong>를 찾아 주세요</span>
             </button>
             <button type="button" class="side-pink" @click="showPreparing">
               <span class="txt-16 text-gray-600">채용 <strong class="text-gray-900">소식지 보기</strong></span>
-              <v-icon icon="mdi-arrow-right" size="18" />
+              <app-icon :path="mdiArrowRight" :size="18" />
             </button>
           </div>
         </div>
@@ -49,6 +49,9 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
+import { mdiAlertCircleOutline, mdiArrowRight, mdiStorefrontOutline } from '@mdi/js';
+import { EdsBadge } from '@ella-ds/vue';
+import AppIcon from '@/components/common/AppIcon.vue';
 import useCommonStore from '@/stores/useCommonStore.js';
 import BizStatusCard from '@/components/biz/home/BizStatusCard.vue';
 import BizBanner from '@/components/biz/home/BizBanner.vue';

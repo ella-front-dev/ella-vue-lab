@@ -3,7 +3,7 @@
     <p class="biz-home-card-title title-18">보유 상품 및 쿠폰</p>
     <ul class="biz-product-items">
       <li v-for="item in products" :key="item.key" class="txt-13" tabindex="0" @click="goTarget(router, item.target)" @keydown.enter="goTarget(router, item.target)">
-        <v-icon :icon="ICONS[item.key]" size="16" class="text-primary-900" />
+        <app-icon :path="ICONS[item.key]" :size="16" class="text-primary-900" />
         <span>{{ item.label }}</span>
         <strong class="text-primary-900">{{ item.value }}<span class="text-gray-900">개</span></strong>
       </li>
@@ -13,6 +13,8 @@
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { mdiFileAccountOutline, mdiTicketConfirmationOutline, mdiTicketPercentOutline } from '@mdi/js';
+import AppIcon from '@/components/common/AppIcon.vue';
 import { goTarget } from '@/composable/utils/biz-home/targets.js';
 
 defineProps({
@@ -22,8 +24,8 @@ defineProps({
 
 const router = useRouter();
 const ICONS = {
-  jobPass: 'mdi-ticket-confirmation-outline',
-  resumePass: 'mdi-file-account-outline',
-  coupon: 'mdi-ticket-percent-outline',
+  jobPass: mdiTicketConfirmationOutline,
+  resumePass: mdiFileAccountOutline,
+  coupon: mdiTicketPercentOutline,
 };
 </script>

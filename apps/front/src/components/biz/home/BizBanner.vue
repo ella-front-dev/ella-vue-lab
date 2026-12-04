@@ -5,21 +5,21 @@
     <div class="promo-foot">
       <ds-tooltip v-if="banner.descFull" :text="banner.descFull"><span class="txt-12">{{ banner.desc }}</span></ds-tooltip>
       <span v-else class="txt-12">{{ banner.desc }}</span>
-      <v-btn
+      <eds-button
         v-if="banner.button"
         class="btn _white _size32"
-        variant="flat"
         :disabled="banner.button.disabled"
         @click="goTarget(router, banner.button.target, banner.button.newWindow)"
       >
         {{ banner.button.label }}
-      </v-btn>
+      </eds-button>
     </div>
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { EdsButton } from '@ella-ds/vue';
 import { DsTooltip } from '@ds';
 import { goTarget } from '@/composable/utils/biz-home/targets.js';
 
