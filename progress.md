@@ -29,11 +29,12 @@ front 기업 홈 개편 이식 → 이후 admin 공고 관리, mobile 조회 화
 Vuetify → ella-ds 교체 (`ds-trial` 브랜치, 병합 전. 순서와 이유는 ella-ds 저장소 `progress.md` 참고)
 - [x] 준비: 최신 DS를 pack해 `--no-save`로 설치(admin은 pnpm이라 tarball을 `node_modules/@ella-ds`에 직접 풂)
 - [x] A. 남은 화면 적용: front 8·mobile 4·admin 4파일 (lint·test·build·브라우저 확인·reviewer)
-- [ ] B. DS에 라우터 링크·`trim`·`counter` 추가 후 아래 임시 처리 제거
+- [ ] B. 버튼 이동을 `buttonClassName`+`<router-link>`로 교체(DS 변경 없음), DS에 `trim`·`counter` 추가 후 해당 임시 처리 제거. 목록 항목(`JobList`)의 href+클릭 가로채기는 유지(ella-ds ADR-0009, 쓰는 곳이 1곳)
 - [ ] C. Checkbox 추가, 아이콘 공급 방식 결정, `v-icon`·`v-checkbox` 교체
 - [ ] D. `v-app`→App, Vuetify 의존성 제거
 - [ ] E. `src/ds/` 중 겹치는 5개 교체, 기업 홈·헤더·TabBar·AsideLayout 처리, Link·Menu 등 DS 편입 여부 결정
-- [ ] F. DS 배포 방식 결정과 `package.json` 의존성 선언 (**병합 전 필수**)
+- [ ] (ella-ds) T41 화면 미리보기·시각 검토: 배포 전에 DS 값을 고치려고 F보다 앞에 둔다
+- [ ] F. DS 배포 방식 결정과 `package.json` 의존성 선언 (**병합 전 필수**, T41 뒤)
 
 ## 다음 세션에서 이어갈 것
 - **기반 작업 A1~A5**: A1 린트로 `ds/` 경계 강제(완료) → A2 API 재시도·백오프(완료) → A3 전역 에러 보고(완료) → A4 청크 로드 실패 복구(완료) → A5 문서·레시피(완료)
@@ -45,7 +46,7 @@ Vuetify → ella-ds 교체 (`ds-trial` 브랜치, 병합 전. 순서와 이유�
 - **하네스**: `attribution` 빈 값이 AI 표기를 실제로 없애는지 다음 커밋에서 확인. `.claude/forbidden-terms.local.txt`가 아직 없어 금지어 검사는 꺼져 있다
 
 ## 최근 완료
-- **2026-12-04 ella-ds A 단계(`ds-trial`, 커밋 3개)**: 로그인·공고 등록/목록/상세·메인·404와 공용 알림·로딩을 DS 컴포넌트로 교체(front·mobile·admin). 알림 제목이 없으면 "알림"(EdsDialog는 제목 필수). lint 0, front 테스트 227, build 성공, 개발 서버 브라우저 확인. **임시 처리(B에서 제거)**: 버튼 이동은 `router.push` 클릭 핸들러, 목록 항목은 `href`+클릭 가로채기, `v-model.trim`은 update 핸들러, `counter`는 도움말 문구. **확인 못 함**: 공고 수정 경로·검색 필터·모바일 폭·다크 모드, 로딩 Overlay와 알림 Dialog가 동시에 열릴 때 쌓임 순서, `categoryCode`가 null·숫자일 때 Select. **환경**: admin은 pnpm이 실행마다 의존성 자동 설치를 돌려 `vue-demi` postinstall이 `os error 5`로 실패하고 직접 푼 `@ella-ds`를 지움 → vite를 직접 실행해 확인
+- **2026-12-04 ella-ds A 단계(`ds-trial`, 커밋 3개)**: 로그인·공고 등록/목록/상세·메인·404와 공용 알림·로딩을 DS 컴포넌트로 교체(front·mobile·admin). 알림 제목이 없으면 "알림"(EdsDialog는 제목 필수). lint 0, front 테스트 227, build 성공, 개발 서버 브라우저 확인. **임시 처리**: 버튼 이동은 `router.push` 클릭 핸들러(B에서 `buttonClassName`+`<router-link>`로 교체), `v-model.trim`은 update 핸들러·`counter`는 도움말 문구(B에서 DS 기능으로 교체), 목록 항목은 `href`+클릭 가로채기(유지, ella-ds ADR-0009). **확인 못 함**: 공고 수정 경로·검색 필터·모바일 폭·다크 모드, 로딩 Overlay와 알림 Dialog가 동시에 열릴 때 쌓임 순서, `categoryCode`가 null·숫자일 때 Select. **환경**: admin은 pnpm이 실행마다 의존성 자동 설치를 돌려 `vue-demi` postinstall이 `os error 5`로 실패하고 직접 푼 `@ella-ds`를 지움 → vite를 직접 실행해 확인
 - **2026-11-27 브라우저 확인(Chrome, 개발 서버)**: `/biz`(배너·로그인·간편 로그인 버튼) 표시, 로그인 후 `/biz/home` 이동, 기업 헤더 대메뉴 하위 메뉴·사용자 드롭다운 열림(본문에 가려지지 않음), 푸터 링크, 부가 서비스 팝업(초점 이동·Esc 닫힘·초점 복귀·스크롤 잠금 해제), 코치마크(바깥 클릭·Esc로 안 닫히고 닫기 버튼으로 닫힘), 콘솔 앱 오류 없음. 대메뉴가 다른 메뉴보다 위로 뜨던 정렬을 고침. **확인 못 함**: 사유 말풍선(MSW 사유가 짧아 잘리지 않음), 터치 기기, `VITE_STYLE=private`, 배너 롤링 동작, 모바일 폭
 - **2026-11-27 4단계 GNB·푸터**: `ds/`에 `DsMenu`(호버·클릭·방향키·Esc·초점 이탈). 기업 헤더에 대메뉴 4개와 하위 메뉴, 사용자 드롭다운(로그아웃 포함), 비로그인 일반 헤더의 "회원 서비스", 푸터 링크 자리. 메뉴 구성은 `composable/utils/biz-gnb.js`, 이동은 기존 `goMenu` 가드. 없는 화면은 "준비 중". 테스트 13개 추가(전체 227). **확인 못 함**: 브라우저에서 드롭다운 모양·본문과의 겹침(z-index), 대메뉴 현재 위치 강조(하위 메뉴 화면이 아직 없음)
 - **2026-11-27 3단계 `DsTooltip`**: 마우스 올림·초점·Esc·터치 탭·바깥 탭으로 여닫는 말풍선을 `ds/`에 추가. 영업허가증 거절·취소 사유가 잘릴 때만 `license.js`가 `descFull`을 주고 `BizBanner`가 말풍선으로 보여 줌. 테스트 9개 추가(전체 214). 배너 컴포넌트 테스트는 Vuetify CSS 자동 import 때문에 못 만듦. **확인 못 함**: 실제 터치 기기 동작, 말풍선이 부모 overflow에 잘리는지(브라우저)
