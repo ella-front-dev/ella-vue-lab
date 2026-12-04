@@ -629,6 +629,7 @@
 
 /* 안내 대화상자의 번호 목록 (리셋이 목록 표시를 지워서 다시 켠다) */
 .coachmark-list {
+  margin-bottom: 12px;
   padding-left: 20px;
   list-style: decimal;
 }
