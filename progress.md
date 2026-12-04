@@ -98,3 +98,15 @@ Vuetify → ella-ds 교체 (`ds-trial` 브랜치, 병합 전. 순서와 이유�
 - `.env*`는 읽지 않는다. 비공개 스타일은 `VITE_STYLE=private npx vite serve --port 8081 --mode dev`처럼 환경 변수로 넘긴다
 - 위험 명령 훅은 명령 문자열 전체를 보므로 커밋 메시지는 파일로 만들어 `git commit -F`로 넘긴다
 - 비공개 참고 자료 작업은 `_doc/` 안에서 하고 커밋하지 않는다. 그쪽 기록은 `_doc/` 안 문서에 있다
+
+## Vuetify 교체 진행 추적 (앱 코드 변경 없이 수치만 기록)
+세는 법(저장소 루트에서): Vuetify 수 = `git grep -hoE "<v-[a-z-]+" -- apps/<앱>/src`의 줄 수 + `vuetify|@mdi/font` 참조 줄 수(앱 src와 vite.config.js), ella-ds 수 = `<eds-` 태그 수 + `@ella-ds/` import 줄 수. 크기는 `apps/<앱>/dist/assets`의 JS·CSS 전체 합(raw, gzip).
+
+기준값 (교체 시작 직전 = 675ef27 부모): `<v-` 태그 103개(front 63·mobile 21·admin 19), Vuetify 참조 22줄, ella-ds `<eds-` 0·import 4줄. **이 시점의 빌드 크기는 측정하지 못했다**(그때의 의존성이 지금 node_modules에 없어 빌드를 다시 돌릴 수 없음). 크기 기준은 아래 줄(Vuetify 제거 직후)부터 시작한다.
+
+크기 기준 (6bd1e04, Vuetify 제거 직후): front JS 256,369 B(gzip 95,613)·CSS 41,708 B(gzip 8,016) / mobile JS 176,525(67,547)·CSS 19,616(3,966) / admin JS 175,731(67,490)·CSS 19,907(3,980)
+
+| 날짜 | Vuetify 수 | ella-ds 수 | 교체한 것 |
+|---|---|---|---|
+| 2026-12-04 (시작 전) | 103 태그 + 22 참조 | 0 태그 + 4 import | 기준값 |
+| 2026-12-04 | 0 태그 + 0 참조 | 84 태그 + 46 import | A~E: 로그인·알림·폼·목록(A), trim·counter·버튼 링크(B), Checkbox·아이콘(C), v-app·Vuetify 제거(D), src/ds 겹치는 5개(E). 시작 전과 지금 사이의 중간 수치는 한 단계씩 따로 세지 않았다 |
