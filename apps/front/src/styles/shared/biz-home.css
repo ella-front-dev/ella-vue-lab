@@ -214,7 +214,7 @@
   background: var(--cool-gray-0);
 }
 
-.biz-status-jobs li {
+.biz-status-jobs > li {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -370,6 +370,12 @@
   position: absolute;
   top: 12px;
   right: 12px;
+}
+
+/* 오른쪽 위 추천 배지(absolute)와 겹치지 않게 첫 두 줄에 배지 폭만큼 비운다 */
+.biz-talent-item .biz-talent-flag + span,
+.biz-talent-item .talent-tit {
+  padding-right: 52px;
 }
 
 .talent-tit {
