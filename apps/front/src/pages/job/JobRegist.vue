@@ -5,12 +5,12 @@
 
       <eds-form class="job-regist-form" @submit.prevent="onSubmit">
         <eds-input
-          :model-value="form.title"
+          v-model="form.title"
           label="제목"
           :rules="[required]"
-          maxlength="100"
-          :helper-text="`${form.title?.length ?? 0}/100`"
-          @update:model-value="form.title = $event.trim()"
+          trim
+          counter
+          :max-length="100"
         />
         <eds-select
           v-model="form.categoryCode"
@@ -24,8 +24,8 @@
           v-model="form.description"
           label="내용"
           rows="8"
-          maxlength="2000"
-          :helper-text="`${form.description?.length ?? 0}/2000`"
+          counter
+          :max-length="2000"
         />
 
         <div class="actions">
