@@ -35,6 +35,10 @@ Vuetify → ella-ds 교체 (`ds-trial` 브랜치, 병합 전. 순서와 이유�
 - [x] E. (남은 DsLink·DsMenu·DsTabs·DsCarousel·DsTooltip·DsAccordion·DsEmpty는 DS에 없어 유지) `src/ds/` 중 겹치는 5개 교체, 기업 홈·헤더·TabBar·AsideLayout 처리, Link·Menu 등 DS 편입 여부 결정
   - 메모: Vuetify 리셋은 `styles/public/reset.css`(eds.reset 레이어)로 대신함. 남은 확인(T41): 기업 홈 상태 카드의 목록 점(•) 위치, 인재 카드 `추천` 배지 겹침, 기업 홈 안내 대화상자(코치마크) 표시, 공고 수정 경로, 모바일 폭, 다크 모드. `@ella-ds` 의존성은 아직 `--no-save` 설치(F에서 선언, 락파일 갱신 필요)
 - [ ] (ella-ds) T41 화면 미리보기·시각 검토: 배포 전에 DS 값을 고치려고 F보다 앞에 둔다
+  - 2026-12-04 진행(front 기업 홈, 모바일 390px): 고침 2건 — 공고 목록 안쪽 메타 목록에 바깥 목록 규칙(.biz-status-jobs li)이 걸려 점이 떠 보이던 것을 > 로 한정, 인재 카드 추천 배지가 제목과 겹치던 것을 padding-right로 해결, 코치마크 목록·체크박스 간격 추가. 확인됨: 코치마크 대화상자 열림·체크박스 동작, 공고 등록 counter(0/100·0/2000)와 trim(입력란을 떠나면 공백 정리, 카운터는 정리된 길이), 모바일 폭 기본 화면
+  - 다크 모드: 앱은 data-mode를 설정하지 않고 DS 다크는 data-mode="dark"일 때만 켜져 현재 사용자가 볼 일은 없다. 강제로 켜면 앱이 색을 직접 지정해 카드는 흰색, 글자만 밝아져 읽을 수 없다 → ColorModeToggle을 쓰기 전에 앱 색을 토큰으로 옮겨야 함
+  - 결정 필요: 대화상자의 DS 기본 버튼은 청록(teal 테마)인데 앱 버튼(.btn)은 파란색이라 색이 다름
+  - 남음: 공고 수정 경로, 모바일 뒤로 가기 버튼 화면, 로딩 오버레이와 알림창 겹침 순서, admin 화면
 - [ ] F. DS 배포 방식 결정과 `package.json` 의존성 선언 (**병합 전 필수**, T41 뒤)
 
 ## 다음 세션에서 이어갈 것
