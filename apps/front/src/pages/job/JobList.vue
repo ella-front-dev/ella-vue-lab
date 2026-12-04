@@ -3,36 +3,40 @@
     <div class="cont-block-inner">
       <h1>채용 공고</h1>
 
-      <v-form class="search" @submit.prevent="search">
-        <v-select
-          v-model="query.categoryCode"
-          :items="categories"
-          item-title="categoryName"
-          item-value="categoryCode"
-          label="분야"
-          clearable
-          hide-details
-        />
-        <v-text-field v-model.trim="query.keyword" label="제목 검색" hide-details />
-        <v-btn type="submit" color="primary">검색</v-btn>
-      </v-form>
+      <eds-form class="search" @submit.prevent="search">
+        <div class="search-category">
+          <eds-select v-model="query.categoryCode" :options="categoryOptions" label="분야" hide-label />
+        </div>
+        <div class="search-keyword">
+          <eds-input
+            :model-value="query.keyword"
+            label="제목 검색"
+            placeholder="제목 검색"
+            hide-label
+            @update:model-value="query.keyword = $event.trim()"
+          />
+        </div>
+        <eds-button type="submit" variant="primary">검색</eds-button>
+      </eds-form>
 
       <div class="list-head">
         <p class="total">전체 {{ totalCount }}건</p>
       </div>
 
-      <v-list v-if="list.length" lines="two">
-        <v-list-item
+      <eds-list v-if="list.length" divided>
+        <eds-list-item
           v-for="job in list"
           :key="job.jobId"
-          :title="job.title"
+          :href="detailHref(job.jobId)"
           :subtitle="`${job.categoryName} · 마감 ${job.closeDate} · 조회 ${job.viewCount}`"
-          @click="goDetail(job.jobId)"
-        />
-      </v-list>
+          @click="onItemClick($event, job.jobId)"
+        >
+          {{ job.title }}
+        </eds-list-item>
+      </eds-list>
       <p v-else-if="loaded" class="list-empty">등록된 공고가 없어요.</p>
 
-      <v-pagination v-if="pageCount > 1" v-model="query.page" :length="pageCount" @update:model-value="load" />
+      <eds-pagination v-if="pageCount > 1" v-model:page="query.page" :page-count="pageCount" @update:page="load" />
     </div>
   </section>
 </template>
@@ -40,6 +44,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import { EdsButton, EdsForm, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
 import useCommonStore from '@/stores/useCommonStore.js';
 import { actionCategoryList, actionJobList } from '@/composable/actions/useJob.js';
@@ -48,8 +53,13 @@ import { showFail } from '@/composable/utils/alertUtil.js';
 const PAGE_SIZE = 10;
 const router = useRouter();
 const commonStore = useCommonStore();
-const query = reactive({ page: 1, keyword: '', categoryCode: null });
+const query = reactive({ page: 1, keyword: '', categoryCode: '' });
 const categories = ref([]);
+// 값이 빈 문자열인 "전체" 항목이 선택 해제 역할을 한다 (EdsSelect의 placeholder는 비활성이라 다시 고를 수 없다)
+const categoryOptions = computed(() => [
+  { value: '', label: '전체' },
+  ...categories.value.map(c => ({ value: c.categoryCode, label: c.categoryName })),
+]);
 const list = ref([]);
 const totalCount = ref(0);
 const loaded = ref(false);
@@ -62,7 +72,7 @@ const load = async () => {
       page: query.page,
       size: PAGE_SIZE,
       keyword: query.keyword,
-      categoryCode: query.categoryCode ?? '',
+      categoryCode: query.categoryCode,
     });
     if (result?.code !== '0000') {
       showFail(result);
@@ -83,7 +93,16 @@ const search = () => {
   load();
 };
 
-const goDetail = jobId => router.push({ path: Path.job.detail, query: { jobId } });
+const detailLocation = jobId => ({ path: Path.job.detail, query: { jobId } });
+const detailHref = jobId => router.resolve(detailLocation(jobId)).href;
+
+// 항목은 링크(<a>)라 새 탭 열기 등 수정 키가 눌린 클릭은 브라우저에 맡기고, 일반 클릭만 앱 안에서 이동한다
+// EdsListItem이 라우터 이동을 지원하면 이 처리는 필요 없다
+const onItemClick = (event, jobId) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  router.push(detailLocation(jobId));
+};
 
 onMounted(async () => {
   try {

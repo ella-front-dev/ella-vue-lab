@@ -5,8 +5,14 @@
   align-items: center;
 }
 
-.job-list-page .search .v-select {
-  max-width: 180px;
+.job-list-page .search .search-category {
+  flex: none;
+  width: 180px;
+}
+
+.job-list-page .search .search-keyword {
+  flex: 1;
+  min-width: 0;
 }
 
 .job-list-page .list-head {
@@ -16,11 +22,7 @@
   margin: 16px 0 8px;
 }
 
-.job-list-page .v-list-item {
-  border-bottom: 1px solid var(--cool-gray-200);
-}
-
-.job-list-page .v-pagination {
+.job-list-page .eds-pagination {
   margin-top: 16px;
 }
 
@@ -58,13 +60,23 @@
   max-width: 672px;
 }
 
+.job-regist-page .job-regist-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.job-regist-page .job-regist-form .actions {
+  margin-top: 12px;
+}
+
 @media (max-width: 600px) {
   .job-list-page .search {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .job-list-page .search .v-select {
-    max-width: none;
+  .job-list-page .search .search-category {
+    width: auto;
   }
 }

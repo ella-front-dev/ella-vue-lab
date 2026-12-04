@@ -3,31 +3,44 @@
     <div class="cont-block-inner">
       <h1>{{ jobId ? '채용 공고 수정' : '채용 공고 등록' }}</h1>
 
-      <v-form ref="formRef" @submit.prevent="onSubmit">
-        <v-text-field v-model.trim="form.title" label="제목" :rules="[required]" maxlength="100" counter />
-        <v-select
+      <eds-form class="job-regist-form" @submit.prevent="onSubmit">
+        <eds-input
+          :model-value="form.title"
+          label="제목"
+          :rules="[required]"
+          maxlength="100"
+          :helper-text="`${form.title?.length ?? 0}/100`"
+          @update:model-value="form.title = $event.trim()"
+        />
+        <eds-select
           v-model="form.categoryCode"
-          :items="categories"
-          item-title="categoryName"
-          item-value="categoryCode"
+          :options="categoryOptions"
           label="분야"
+          placeholder="선택하세요"
           :rules="[required]"
         />
-        <v-text-field v-model="form.closeDate" label="마감일" type="date" :min="today" :rules="[required]" />
-        <v-textarea v-model="form.description" label="내용" rows="8" maxlength="2000" counter />
+        <eds-input v-model="form.closeDate" label="마감일" type="date" :min="today" :rules="[required]" />
+        <eds-textarea
+          v-model="form.description"
+          label="내용"
+          rows="8"
+          maxlength="2000"
+          :helper-text="`${form.description?.length ?? 0}/2000`"
+        />
 
         <div class="actions">
-          <v-btn variant="tonal" @click="router.back()">취소</v-btn>
-          <v-btn type="submit" color="primary" :loading="submitting">{{ jobId ? '수정' : '등록' }}</v-btn>
+          <eds-button variant="secondary" @click="router.back()">취소</eds-button>
+          <eds-button type="submit" variant="primary" :loading="submitting">{{ jobId ? '수정' : '등록' }}</eds-button>
         </div>
-      </v-form>
+      </eds-form>
     </div>
   </section>
 </template>
 
 <script setup>
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { EdsButton, EdsForm, EdsInput, EdsSelect, EdsTextarea, rules } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import useCommonStore from '@/stores/useCommonStore.js';
@@ -44,15 +57,15 @@ const router = useRouter();
 const authStore = useAuthStore();
 const commonStore = useCommonStore();
 const jobId = route.query.jobId ?? '';
-const formRef = ref(null);
-const form = reactive({ title: '', categoryCode: null, closeDate: '', description: '' });
+const form = reactive({ title: '', categoryCode: '', closeDate: '', description: '' });
 const categories = ref([]);
+const categoryOptions = computed(() => categories.value.map(c => ({ value: c.categoryCode, label: c.categoryName })));
 const submitting = ref(false);
 
 const pad = n => String(n).padStart(2, '0');
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-const required = v => !!v || '필수 항목이에요.';
+const required = rules.required('필수 항목이에요.');
 
 const loadJob = async () => {
   const result = await actionJobDetail(jobId, { edit: 'Y' });
@@ -70,9 +83,8 @@ const loadJob = async () => {
   Object.assign(form, { title, categoryCode, closeDate, description });
 };
 
+// EdsForm은 rules 검사를 통과해야만 submit을 보낸다
 const onSubmit = async () => {
-  const { valid } = await formRef.value.validate();
-  if (!valid) return;
   submitting.value = true;
   try {
     const result = jobId ? await actionUpdateJob(jobId, { ...form }) : await actionInsertJob({ ...form });

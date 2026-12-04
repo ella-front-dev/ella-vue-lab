@@ -3,6 +3,8 @@
   max-width: 392px;
 }
 
-.login-page .v-btn {
-  margin-top: 8px;
+.login-page .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }

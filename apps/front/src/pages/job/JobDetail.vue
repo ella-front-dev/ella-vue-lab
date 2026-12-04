@@ -10,10 +10,12 @@
       <p v-else-if="loaded" class="list-empty">공고를 불러오지 못했어요.</p>
 
       <div class="actions">
-        <v-btn variant="tonal" :to="Path.job.list">목록으로</v-btn>
+        <eds-button variant="secondary" @click="router.push(Path.job.list)">목록으로</eds-button>
         <template v-if="isOwner">
-          <v-btn color="primary" :to="{ path: Path.job.regist, query: { jobId: job.jobId } }">수정</v-btn>
-          <v-btn color="error" variant="outlined" @click="onDelete">삭제</v-btn>
+          <eds-button variant="primary" @click="router.push({ path: Path.job.regist, query: { jobId: job.jobId } })">
+            수정
+          </eds-button>
+          <eds-button variant="danger" @click="onDelete">삭제</eds-button>
         </template>
       </div>
     </div>
@@ -23,6 +25,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import { EdsButton } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import useCommonStore from '@/stores/useCommonStore.js';
