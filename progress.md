@@ -29,10 +29,11 @@ front 기업 홈 개편 이식 → 이후 admin 공고 관리, mobile 조회 화
 Vuetify → ella-ds 교체 (`ds-trial` 브랜치, 병합 전. 순서와 이유는 ella-ds 저장소 `progress.md` 참고)
 - [x] 준비: 최신 DS를 pack해 `--no-save`로 설치(admin은 pnpm이라 tarball을 `node_modules/@ella-ds`에 직접 풂)
 - [x] A. 남은 화면 적용: front 8·mobile 4·admin 4파일 (lint·test·build·브라우저 확인·reviewer)
-- [ ] B. 버튼 이동을 `buttonClassName`+`<router-link>`로 교체(DS 변경 없음), DS에 `trim`·`counter` 추가 후 해당 임시 처리 제거. 목록 항목(`JobList`)의 href+클릭 가로채기는 유지(ella-ds ADR-0009, 쓰는 곳이 1곳)
-- [ ] C. Checkbox 추가, 아이콘 공급 방식 결정, `v-icon`·`v-checkbox` 교체
-- [ ] D. `v-app`→App, Vuetify 의존성 제거
-- [ ] E. `src/ds/` 중 겹치는 5개 교체, 기업 홈·헤더·TabBar·AsideLayout 처리, Link·Menu 등 DS 편입 여부 결정
+- [x] B. 버튼 이동을 `buttonClassName`+`<router-link>`로 교체(DS 변경 없음), DS에 `trim`·`counter` 추가 후 해당 임시 처리 제거. 목록 항목(`JobList`)의 href+클릭 가로채기는 유지(ella-ds ADR-0009, 쓰는 곳이 1곳) (2026-12-04 완료, 브라우저 확인 전 미실시: counter 표시·trim 입력)
+- [x] C. Checkbox 추가, 아이콘 공급 방식 결정, `v-icon`·`v-checkbox` 교체
+- [x] D. `v-app`→App, Vuetify 의존성 제거
+- [x] E. (남은 DsLink·DsMenu·DsTabs·DsCarousel·DsTooltip·DsAccordion·DsEmpty는 DS에 없어 유지) `src/ds/` 중 겹치는 5개 교체, 기업 홈·헤더·TabBar·AsideLayout 처리, Link·Menu 등 DS 편입 여부 결정
+  - 메모: Vuetify 리셋은 `styles/public/reset.css`(eds.reset 레이어)로 대신함. 남은 확인(T41): 기업 홈 상태 카드의 목록 점(•) 위치, 인재 카드 `추천` 배지 겹침, 기업 홈 안내 대화상자(코치마크) 표시, 공고 수정 경로, 모바일 폭, 다크 모드. `@ella-ds` 의존성은 아직 `--no-save` 설치(F에서 선언, 락파일 갱신 필요)
 - [ ] (ella-ds) T41 화면 미리보기·시각 검토: 배포 전에 DS 값을 고치려고 F보다 앞에 둔다
 - [ ] F. DS 배포 방식 결정과 `package.json` 의존성 선언 (**병합 전 필수**, T41 뒤)
 
