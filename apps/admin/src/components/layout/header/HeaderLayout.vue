@@ -6,13 +6,14 @@
     <h1 class="header-title">{{ title }}</h1>
     <div class="header-members">
       <span class="header-members-info">{{ authStore.user?.userName }}</span>
-      <v-btn class="btn-menu-link" variant="text" size="small" @click="onLogout">로그아웃</v-btn>
+      <eds-button class="btn-menu-link" variant="ghost" size="sm" @click="onLogout">로그아웃</eds-button>
     </div>
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { EdsButton } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionLogout } from '@/composable/actions/useAuth.js';

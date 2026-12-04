@@ -1,7 +1,9 @@
 <template>
   <!-- 뒤로 가기 + 화면 이름 -->
   <div v-if="pageType === 'common'" class="header-top header-sub">
-    <v-btn class="btn-back" variant="text" icon="mdi-chevron-left" aria-label="뒤로 가기" @click="goBack" />
+    <eds-button class="btn-back" variant="ghost" icon-only aria-label="뒤로 가기" @click="goBack">
+      <app-icon :path="mdiChevronLeft" size="lg" />
+    </eds-button>
     <h1 class="header-title">{{ title }}</h1>
   </div>
 
@@ -13,15 +15,18 @@
     <div class="header-members">
       <template v-if="authStore.isLogin">
         <span class="header-members-info">{{ authStore.user?.userName }}</span>
-        <v-btn class="btn-menu-link" variant="text" size="small" @click="onLogout">로그아웃</v-btn>
+        <eds-button class="btn-menu-link" variant="ghost" size="sm" @click="onLogout">로그아웃</eds-button>
       </template>
-      <v-btn v-else class="btn-menu-link" variant="text" size="small" :to="Path.auth.login">로그인</v-btn>
+      <router-link v-else :to="Path.auth.login" class="btn-menu-link" :class="buttonClassName({ variant: 'ghost', size: 'sm' })">로그인</router-link>
     </div>
   </div>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router';
+import { mdiChevronLeft } from '@mdi/js';
+import { EdsButton, buttonClassName } from '@ella-ds/vue';
+import AppIcon from '@/components/common/AppIcon.vue';
 import Path from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionLogout } from '@/composable/actions/useAuth.js';

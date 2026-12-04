@@ -1,13 +1,15 @@
 <template>
-  <v-app>
+  <eds-app>
     <section class="maintenance">
       <h1>서비스 점검 중</h1>
       <p>{{ message }}</p>
     </section>
-  </v-app>
+  </eds-app>
 </template>
 
 <script setup>
+import { EdsApp } from '@ella-ds/vue';
+
 defineProps({
   message: { type: String, default: '' },
 });

@@ -1,7 +1,6 @@
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import { createPersistedState } from 'pinia-plugin-persistedstate';
-import vuetify from '@/plugins/vuetify.js';
 import router from '@/routes/index.js';
 import App from '@/App.vue';
 import '@ella-ds/tokens/themes/teal.css';
@@ -21,6 +20,5 @@ await (loadPrivateStyle ? loadPrivateStyle() : import('@/styles/public/main.css'
 
 createApp(App)
   .use(createPinia().use(createPersistedState()))
-  .use(vuetify)
   .use(router)
   .mount('#app');

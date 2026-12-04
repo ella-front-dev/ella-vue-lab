@@ -1,5 +1,7 @@
 /* 전체 */
 .wrapper {
+  display: flex;
+  flex-direction: column;
   min-width: 320px;
 }
 
@@ -89,7 +91,9 @@
   flex: 1;
 }
 
-.tab-bar-btn.v-btn {
+.tab-bar-btn {
+  flex-direction: column;
+  gap: 2px;
   width: 100%;
   height: var(--tab-height);
   font-size: var(--text-12);

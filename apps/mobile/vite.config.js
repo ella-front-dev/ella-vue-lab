@@ -3,7 +3,6 @@ import { createRequire } from 'node:module';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
-import vuetify from 'vite-plugin-vuetify';
 
 const require = createRequire(import.meta.url);
 
@@ -24,7 +23,7 @@ export default defineConfig(({ mode }) => {
   const useMsw = mode === 'dev' && env.VITE_USE_MSW !== 'N';
 
   return {
-    plugins: [vue(), vuetify({ autoImport: true }), useMsw && mswWorkerPlugin()],
+    plugins: [vue(), useMsw && mswWorkerPlugin()],
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),
