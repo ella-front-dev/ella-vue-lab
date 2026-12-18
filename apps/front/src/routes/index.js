@@ -7,6 +7,15 @@ import { routeAuth } from '@/routes/route-auth.js';
 import { routeJob } from '@/routes/route-job.js';
 import { guestRedirect, routeBiz } from '@/routes/route-biz.js';
 
+export const LEGACY_PATHS = [
+  ['/auth/login', Path.auth.login],
+  ['/job/list', Path.job.list],
+  ['/job/detail', Path.job.detail],
+  ['/job/regist', Path.job.regist],
+  ['/biz', Path.biz.guest],
+  ['/biz/home', Path.biz.home],
+];
+
 const router = createRouter({
   history: createWebHistory(),
   routes: [
@@ -39,6 +48,15 @@ const router = createRouter({
     ...routeAuth,
     ...routeJob,
     ...routeBiz,
+    // 예전 주소(샘플로 옮기기 전) → 새 주소. 쿼리·해시는 그대로
+    ...LEGACY_PATHS.map(([from, to]) => ({ path: from, redirect: r => ({ path: to, query: r.query, hash: r.hash }) })),
+    // ATS 샘플 안의 없는 주소는 샘플 레이아웃으로, 나머지는 연습장 틀로
+    {
+      path: `${Path.main}/:pathMatch(.*)*`,
+      name: 'SampleNotFound',
+      component: () => import('@/pages/NotFound.vue'),
+      meta: { title: '페이지 없음', layout: { pageType: 'common' } },
+    },
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',

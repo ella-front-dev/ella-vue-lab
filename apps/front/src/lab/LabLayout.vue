@@ -3,11 +3,12 @@
     <header class="lab-top">
       <button
         v-if="withSidebar"
+        ref="menuBtn"
         type="button"
         class="lab-menu-btn"
         :aria-expanded="drawerOpen ? 'true' : 'false'"
         aria-controls="lab-sidebar"
-        @click="drawerOpen = !drawerOpen"
+        @click="drawerOpen ? closeDrawer(true) : openDrawer()"
       >
         메뉴
       </button>
@@ -30,7 +31,7 @@
     </header>
 
     <div class="lab-body" :class="{ 'has-sidebar': withSidebar }">
-      <aside v-if="withSidebar" id="lab-sidebar" class="lab-sidebar" :class="{ 'is-open': drawerOpen }" aria-label="실험 목록">
+      <aside v-if="withSidebar" id="lab-sidebar" ref="sidebar" class="lab-sidebar" :class="{ 'is-open': drawerOpen }" aria-label="실험 목록">
         <section v-for="category in categories" :key="category" class="lab-side-group">
           <h2 class="lab-side-title">{{ category }}</h2>
           <ul>
@@ -56,7 +57,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { EdsApp } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
@@ -68,7 +69,36 @@ import { categories, experiments } from '@/lab/experiments.js';
  */
 const route = useRoute();
 const drawerOpen = ref(false);
-watch(() => route.fullPath, () => (drawerOpen.value = false));
+const menuBtn = ref(null);
+const sidebar = ref(null);
+
+// 드로어: 열면 목록 첫 링크로 초점, 버튼·Esc로 닫으면 메뉴 버튼으로 초점을 돌려준다
+const openDrawer = async () => {
+  drawerOpen.value = true;
+  await nextTick();
+  sidebar.value?.querySelector('a')?.focus();
+};
+const closeDrawer = (returnFocus = false) => {
+  if (!drawerOpen.value) return;
+  drawerOpen.value = false;
+  if (returnFocus) menuBtn.value?.focus();
+};
+const onKeydown = e => {
+  if (e.key === 'Escape') closeDrawer(true);
+};
+// 화면이 768px 이상으로 넓어지면 드로어 상태를 닫아 둔다 (PC 사이드바는 항상 보임)
+let wide = null;
+const onWide = e => e.matches && closeDrawer();
+onMounted(() => {
+  document.addEventListener('keydown', onKeydown);
+  wide = window.matchMedia?.('(min-width: 768px)') ?? null;
+  wide?.addEventListener?.('change', onWide);
+});
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onKeydown);
+  wide?.removeEventListener?.('change', onWide);
+});
+watch(() => route.fullPath, () => closeDrawer());
 
 const isSamples = computed(() => route.path.startsWith(Path.samples));
 const withSidebar = computed(() => !isSamples.value && route.meta.lab === 'experiment');
