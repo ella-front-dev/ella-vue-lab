@@ -1,0 +1,81 @@
+<template>
+  <eds-app class="lab">
+    <header class="lab-top">
+      <button
+        v-if="withSidebar"
+        type="button"
+        class="lab-menu-btn"
+        :aria-expanded="drawerOpen ? 'true' : 'false'"
+        aria-controls="lab-sidebar"
+        @click="drawerOpen = !drawerOpen"
+      >
+        메뉴
+      </button>
+      <router-link :to="Path.lab.home" class="lab-logo">
+        <span class="lab-logo-mark" aria-hidden="true" />
+        Vue Lab
+      </router-link>
+      <nav class="lab-tabs" aria-label="연습장">
+        <router-link
+          v-for="tab in tabs"
+          :key="tab.to"
+          :to="tab.to"
+          class="lab-tab"
+          :class="{ 'is-current': tab.current }"
+          :aria-current="tab.current ? 'page' : undefined"
+        >
+          {{ tab.name }}
+        </router-link>
+      </nav>
+    </header>
+
+    <div class="lab-body" :class="{ 'has-sidebar': withSidebar }">
+      <aside v-if="withSidebar" id="lab-sidebar" class="lab-sidebar" :class="{ 'is-open': drawerOpen }" aria-label="실험 목록">
+        <section v-for="category in categories" :key="category" class="lab-side-group">
+          <h2 class="lab-side-title">{{ category }}</h2>
+          <ul>
+            <li v-for="item in byCategory(category)" :key="item.slug">
+              <router-link
+                :to="Path.lab.detail(item.slug)"
+                class="lab-side-link"
+                :class="{ 'is-current': currentSlug === item.slug }"
+                :aria-current="currentSlug === item.slug ? 'page' : undefined"
+              >
+                {{ item.title }}
+              </router-link>
+            </li>
+          </ul>
+        </section>
+        <p v-if="!experiments.length" class="lab-muted">아직 기록이 없습니다</p>
+      </aside>
+      <main class="lab-main">
+        <slot />
+      </main>
+    </div>
+  </eds-app>
+</template>
+
+<script setup>
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { EdsApp } from '@ella-ds/vue';
+import Path from '@/paths/routingPath.js';
+import { categories, experiments } from '@/lab/experiments.js';
+
+/*
+ * 연습장 공통 틀: 상단 바(로고, 실험·샘플 탭) + 실험 화면에서는 왼쪽 실험 목록
+ * 768px 미만에서는 사이드바를 숨기고 메뉴 버튼이 드로어로 연다
+ */
+const route = useRoute();
+const drawerOpen = ref(false);
+watch(() => route.fullPath, () => (drawerOpen.value = false));
+
+const isSamples = computed(() => route.path.startsWith(Path.samples));
+const withSidebar = computed(() => !isSamples.value && route.meta.lab === 'experiment');
+const tabs = computed(() => [
+  { name: '실험', to: Path.lab.home, current: !isSamples.value && route.meta.lab === 'experiment' },
+  { name: '샘플', to: Path.samples, current: isSamples.value },
+]);
+const currentSlug = computed(() => route.params.slug ?? null);
+const byCategory = category => experiments.filter(e => e.category === category);
+</script>

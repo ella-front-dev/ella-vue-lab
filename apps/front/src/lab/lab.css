@@ -1,0 +1,241 @@
+/* 연습장(Vue Lab) 공통 틀. 색은 @ella-ds 시맨틱 변수(--eds-*)만 쓴다. 기준 폭 768px */
+.lab {
+  min-height: 100vh;
+  background: var(--eds-color-bg-canvas);
+  color: var(--eds-color-text-primary);
+  font-family: var(--eds-font-family-base);
+}
+.lab-top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  height: 56px;
+  background: var(--eds-color-bg-surface);
+  border-bottom: 1px solid var(--eds-color-border-default);
+}
+.lab-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--eds-color-text-primary);
+  text-decoration: none;
+}
+.lab-logo-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--eds-color-accent-decorative);
+}
+.lab-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+  align-self: stretch;
+}
+.lab-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.25rem;
+  border-bottom: 3px solid transparent;
+  color: var(--eds-color-text-secondary);
+  text-decoration: none;
+}
+.lab-tab.is-current {
+  font-weight: 700;
+  color: var(--eds-color-text-primary);
+  border-bottom-color: var(--eds-color-accent-decorative);
+}
+.lab-tab:focus-visible,
+.lab-logo:focus-visible,
+.lab-side-link:focus-visible,
+.lab-card:focus-visible,
+.lab-filter:focus-visible,
+.lab-menu-btn:focus-visible,
+.lab-back a:focus-visible {
+  outline: 2px solid var(--eds-color-border-focus);
+  outline-offset: 2px;
+}
+.lab-menu-btn {
+  display: none;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--eds-color-border-default);
+  border-radius: var(--eds-radius-control);
+  background: var(--eds-color-bg-surface);
+  color: var(--eds-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.lab-body.has-sidebar {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+.lab-sidebar {
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--eds-color-border-default);
+  background: var(--eds-color-bg-surface);
+}
+.lab-side-group + .lab-side-group {
+  margin-top: 1.25rem;
+}
+.lab-side-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--eds-color-text-secondary);
+}
+.lab-sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-side-link {
+  display: block;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--eds-radius-control);
+  color: var(--eds-color-text-primary);
+  text-decoration: none;
+}
+.lab-side-link:hover,
+.lab-side-link.is-current {
+  background: var(--eds-color-bg-subtle);
+}
+.lab-side-link.is-current {
+  font-weight: 700;
+}
+.lab-main {
+  padding: 2rem 1.5rem;
+  min-width: 0;
+}
+.lab-page {
+  max-width: 960px;
+}
+.lab-title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+.lab-muted {
+  color: var(--eds-color-text-secondary);
+}
+.lab-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.lab-filter {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--eds-color-border-default);
+  border-radius: 999px;
+  background: var(--eds-color-bg-surface);
+  color: var(--eds-color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+.lab-filter[aria-pressed="true"] {
+  border-color: var(--eds-color-border-strong);
+  color: var(--eds-color-text-primary);
+  font-weight: 700;
+}
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.lab-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: var(--eds-size-card-padding);
+  border: 1px solid var(--eds-color-border-default);
+  border-radius: var(--eds-radius-card);
+  background: var(--eds-color-bg-surface);
+  box-shadow: var(--eds-shadow-card-sm);
+  color: var(--eds-color-text-primary);
+  text-decoration: none;
+}
+.lab-card:hover {
+  box-shadow: var(--eds-shadow-card-md);
+}
+.lab-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--eds-color-text-secondary);
+}
+.lab-card-title {
+  font-size: 1.0625rem;
+}
+.lab-card-summary {
+  color: var(--eds-color-text-secondary);
+}
+.lab-record,
+.lab-demo {
+  margin-top: 1.5rem;
+  padding: var(--eds-size-card-padding);
+  border: 1px solid var(--eds-color-border-default);
+  border-radius: var(--eds-radius-card);
+  background: var(--eds-color-bg-surface);
+}
+.lab-record h2,
+.lab-demo h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+}
+.lab-record h2:first-child,
+.lab-demo h2:first-child {
+  margin-top: 0;
+}
+.lab-record p,
+.lab-demo p {
+  margin: 0 0 0.75rem;
+  line-height: 1.6;
+}
+.lab-empty {
+  padding: 2rem;
+  border: 1px dashed var(--eds-color-border-default);
+  border-radius: var(--eds-radius-card);
+  text-align: center;
+}
+.lab-empty-title {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+/* 샘플 화면 위 한 줄 */
+.lab-back {
+  padding: 0.5rem 1rem;
+  background: var(--eds-color-bg-subtle);
+  border-bottom: 1px solid var(--eds-color-border-default);
+  font-size: 0.875rem;
+}
+.lab-back a {
+  color: var(--eds-color-text-link);
+}
+
+@media (max-width: 767px) {
+  .lab-menu-btn {
+    display: inline-block;
+  }
+  .lab-body.has-sidebar {
+    display: block;
+  }
+  .lab-sidebar {
+    display: none;
+  }
+  .lab-sidebar.is-open {
+    display: block;
+    border-right: 0;
+    border-bottom: 1px solid var(--eds-color-border-default);
+  }
+  .lab-main {
+    padding: 1.25rem 1rem;
+  }
+  .lab-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

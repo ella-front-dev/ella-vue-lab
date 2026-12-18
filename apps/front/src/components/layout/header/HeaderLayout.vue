@@ -97,7 +97,7 @@ const authStore = useAuthStore();
  * path가 없는 메뉴는 아직 화면이 없어 "준비 중" 알림을 띄운다
  */
 const MENUS = {
-  main: [{ name: '채용 공고', path: Path.job.list, match: '/job/' }],
+  main: [{ name: '채용 공고', path: Path.job.list, match: `${Path.main}/job/` }],
 };
 // 기업 회원은 일반 헤더에서도 기업 홈으로 갈 수 있게
 const menus = computed(() => {

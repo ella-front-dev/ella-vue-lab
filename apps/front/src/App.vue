@@ -1,8 +1,17 @@
 <template>
   <maintenance-view v-if="maintenance" :message="maintenance" />
-  <page-layout v-else>
+  <lab-layout v-else-if="route.meta.lab">
     <router-view />
-  </page-layout>
+  </lab-layout>
+  <template v-else>
+    <!-- 샘플 화면: 원래 레이아웃 그대로, 위에 샘플 목록으로 가는 한 줄 -->
+    <nav class="lab-back" aria-label="샘플">
+      <router-link :to="Path.samples">← 샘플 목록</router-link>
+    </nav>
+    <page-layout>
+      <router-view />
+    </page-layout>
+  </template>
 
   <alert-comp />
   <spinner-comp />
@@ -10,12 +19,17 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
+import { useRoute } from 'vue-router';
 import PageLayout from '@/components/layout/PageLayout.vue';
+import LabLayout from '@/lab/LabLayout.vue';
 import MaintenanceView from '@/components/common/MaintenanceView.vue';
 import AlertComp from '@/components/common/AlertComp.vue';
 import SpinnerComp from '@/components/common/SpinnerComp.vue';
 import { actionSystemStatus } from '@/composable/actions/useAuth.js';
+import Path from '@/paths/routingPath.js';
 
+// 라우트 meta.lab이 있으면 연습장 틀, 없으면 ATS 샘플 화면(기존 레이아웃)
+const route = useRoute();
 const maintenance = ref('');
 
 onMounted(async () => {

@@ -10,6 +10,26 @@ import { guestRedirect, routeBiz } from '@/routes/route-biz.js';
 const router = createRouter({
   history: createWebHistory(),
   routes: [
+    // 연습장(meta.lab): 실험 목록·상세, 샘플 목록. meta.lab이 있으면 App.vue가 연습장 틀로 그린다
+    {
+      path: Path.lab.home,
+      name: 'LabHome',
+      component: () => import('@/pages/lab/LabHome.vue'),
+      meta: { title: '실험', lab: 'experiment' },
+    },
+    {
+      path: Path.lab.detail(':slug'),
+      name: 'LabDetail',
+      component: () => import('@/pages/lab/LabDetail.vue'),
+      meta: { title: '실험', lab: 'experiment' },
+    },
+    {
+      path: Path.samples,
+      name: 'Samples',
+      component: () => import('@/pages/lab/SamplesPage.vue'),
+      meta: { title: '샘플', lab: 'samples' },
+    },
+    // ATS 샘플: Path.main(/samples/ats)과 그 아래 화면들
     {
       path: Path.main,
       name: 'Main',
@@ -23,7 +43,7 @@ const router = createRouter({
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
       component: () => import('@/pages/NotFound.vue'),
-      meta: { title: '페이지 없음', layout: { pageType: 'common' } },
+      meta: { title: '페이지 없음', lab: 'page', layout: { pageType: 'common' } },
     },
   ],
   scrollBehavior: (_to, _from, savedPosition) => savedPosition ?? { top: 0 },
