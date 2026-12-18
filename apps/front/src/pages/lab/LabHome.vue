@@ -21,6 +21,7 @@
               <eds-badge :variant="item.status === 'done' ? 'success' : 'neutral'">
                 {{ item.status === 'done' ? '완료' : '진행 중' }}
               </eds-badge>
+              <eds-badge v-if="item.example" variant="neutral">예시</eds-badge>
               <span>{{ item.category }} · {{ item.date }}</span>
             </span>
             <strong class="lab-card-title">{{ item.title }}</strong>

@@ -2,6 +2,7 @@
  * 연습장 실험 기록. 화면(목록·사이드바·상세)은 이 배열 하나만 읽는다
  * { slug, title, category, status: 'done'|'wip', summary, problem, attempt, result, date, demo }
  * demo: 상세 아래에 보여 줄 확인 방법. to가 있으면 ATS 샘플의 그 화면으로 연결한다
+ * example: true는 코드에서 뽑은 예시(내가 겪은 시행착오가 아님). 실제 기록은 직접 겪은 것만 example 없이 넣는다
  * 내용은 이 저장소에 실제로 있는 코드에서만 뽑는다 (없는 실험을 지어내지 않는다)
  */
 import Path from '@/paths/routingPath.js';
@@ -12,6 +13,7 @@ export const experiments = [
     title: '라우터 가드의 토큰 확인과 재발급',
     category: '인증',
     status: 'done',
+    example: true,
     summary: '로그인이 필요한 화면으로 이동하기 전에 토큰을 확인하고, 만료면 한 번 재발급한다.',
     problem: '저장된 토큰이 만료됐는데도 화면이 열리면 첫 API 호출에서야 실패해 화면이 반쯤 그려진 채 로그인으로 튕긴다.',
     attempt:
@@ -29,6 +31,7 @@ export const experiments = [
     title: '백엔드 없이 MSW로 API 흉내',
     category: '목업',
     status: 'done',
+    example: true,
     summary: '개발 모드에서만 MSW가 API를 대신 응답하고, 운영 빌드에서는 번들에서 빠진다.',
     problem: '서버가 없어 화면을 만들 수 없고, 상황별 화면(입금 대기, 검수 반려 등)을 만들어 보기도 어렵다.',
     attempt:
@@ -46,6 +49,7 @@ export const experiments = [
     title: 'GET 요청 자동 재시도와 백오프',
     category: '네트워크',
     status: 'done',
+    example: true,
     summary: '일시적인 네트워크 오류·429·502·503·504에서 GET만 최대 2회 다시 시도한다.',
     problem: '잠깐의 네트워크 끊김이나 서버 과부하에도 바로 실패 알림이 떠서, 다시 누르면 되는 일을 사용자가 해야 한다.',
     attempt:

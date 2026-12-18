@@ -5,6 +5,7 @@
         <eds-badge :variant="item.status === 'done' ? 'success' : 'neutral'">
           {{ item.status === 'done' ? '완료' : '진행 중' }}
         </eds-badge>
+        <eds-badge v-if="item.example" variant="neutral">예시</eds-badge>
         <span>{{ item.category }} · {{ item.date }}</span>
       </p>
       <h1 class="lab-title">{{ item.title }}</h1>
