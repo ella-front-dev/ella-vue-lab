@@ -13,7 +13,10 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import Path from '@/paths/routingPath.js';
 
-// 연습장 404는 실험 목록으로, ATS 샘플 안 404는 샘플 첫 화면으로
+// 연습장 404는 실험 목록으로, 샘플 안 404는 그 샘플의 첫 화면으로
 const route = useRoute();
-const home = computed(() => (route.meta.lab ? Path.lab.home : Path.main));
+const home = computed(() => {
+  if (route.meta.lab) return Path.lab.home;
+  return route.path.startsWith(`${Path.biz.guest}/`) ? Path.biz.guest : Path.main;
+});
 </script>

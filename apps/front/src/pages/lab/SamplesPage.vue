@@ -19,9 +19,14 @@ import Path from '@/paths/routingPath.js';
 // 실제로 있는 화면만 둔다
 const samples = [
   {
-    title: 'ATS 샘플',
-    summary: '채용 서비스 화면: 메인, 로그인, 채용 공고 목록·상세·등록, 기업 회원 소개·기업 홈 (개발 모드는 MSW 응답)',
+    title: '채용 공고 샘플',
+    summary: '메인, 로그인, 채용 공고 목록·상세·등록·수정·삭제 (개발 모드는 MSW 응답)',
     to: Path.main,
+  },
+  {
+    title: '기업 홈 샘플',
+    summary: '로그인 전 기업 화면(배너·로그인·공지/FAQ)과 기업 홈(현황·인재·상품·회사 카드, 안내 대화상자) (개발 모드는 MSW 응답)',
+    to: Path.biz.guest,
   },
 ];
 </script>

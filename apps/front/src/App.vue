@@ -28,7 +28,7 @@ import SpinnerComp from '@/components/common/SpinnerComp.vue';
 import { actionSystemStatus } from '@/composable/actions/useAuth.js';
 import Path from '@/paths/routingPath.js';
 
-// 라우트 meta.lab이 있으면 연습장 틀, 없으면 ATS 샘플 화면(기존 레이아웃)
+// 라우트 meta.lab이 있으면 연습장 틀, 없으면 샘플 화면(기존 레이아웃)
 const route = useRoute();
 const maintenance = ref('');
 

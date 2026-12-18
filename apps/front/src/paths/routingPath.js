@@ -1,7 +1,8 @@
 // 화면 주소는 이 객체로만 쓴다: router.push({ path: Path.job.detail, query: { jobId } })
 // 연습장(Vue Lab): 실험은 / 와 /lab/:slug, 샘플 목록은 /samples
-// ATS 샘플 화면은 전부 /samples/ats 아래에 둔다 (main은 ATS 샘플의 첫 화면)
-const ATS = '/samples/ats';
+// 샘플은 두 개다. 채용 공고 샘플은 /samples/jobs (main이 첫 화면), 기업 홈 샘플은 /samples/biz
+const JOBS = '/samples/jobs';
+const BIZ = '/samples/biz';
 
 const Path = {
   lab: {
@@ -9,18 +10,18 @@ const Path = {
     detail: slug => `/lab/${slug}`,
   },
   samples: '/samples',
-  main: ATS,
+  main: JOBS,
   auth: {
-    login: `${ATS}/auth/login`,
+    login: `${JOBS}/login`,
   },
   job: {
-    list: `${ATS}/job/list`,
-    detail: `${ATS}/job/detail`,
-    regist: `${ATS}/job/regist`,
+    list: `${JOBS}/list`,
+    detail: `${JOBS}/detail`,
+    regist: `${JOBS}/regist`,
   },
   biz: {
-    guest: `${ATS}/biz`,
-    home: `${ATS}/biz/home`,
+    guest: BIZ,
+    home: `${BIZ}/home`,
   },
 };
 

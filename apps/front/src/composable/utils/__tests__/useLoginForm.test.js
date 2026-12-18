@@ -22,7 +22,7 @@ const person = { accessToken: 'a', refreshToken: 'r', user: { userId: 'p', membe
 const setup = async (url = '/login') => {
   const router = createRouter({
     history: createMemoryHistory(),
-    routes: ['/login', Path.main, Path.biz.home, '/job/list'].map(path => ({ path, component: { render: () => null } })),
+    routes: ['/login', Path.main, Path.biz.guest, Path.biz.home, '/job/list'].map(path => ({ path, component: { render: () => null } })),
   });
   await router.push(url);
   let api;
@@ -52,9 +52,9 @@ describe('useLoginForm', () => {
     expect(actions.actionLogin).not.toHaveBeenCalled();
   });
 
-  it('기업 회원이 로그인하면 토큰을 저장하고 기업 홈으로 간다', async () => {
+  it('기업 홈 샘플에서 기업 회원이 로그인하면 토큰을 저장하고 기업 홈으로 간다', async () => {
     actions.actionLogin.mockResolvedValue({ code: '0000', data: company });
-    const { api, router } = await setup();
+    const { api, router } = await setup(Path.biz.guest);
     api.form.userId = 'c';
     api.form.password = 'pw';
     await api.onLogin();
@@ -62,6 +62,16 @@ describe('useLoginForm', () => {
     expect(useAuthStore().isCompany).toBe(true);
     expect(router.currentRoute.value.path).toBe(Path.biz.home);
     expect(api.submitting.value).toBe(false);
+  });
+
+  it('채용 공고 샘플의 로그인 화면에서는 기업 회원도 메인으로 간다', async () => {
+    actions.actionLogin.mockResolvedValue({ code: '0000', data: company });
+    const { api, router } = await setup();
+    api.form.userId = 'c';
+    api.form.password = 'pw';
+    await api.onLogin();
+    await flushPromises();
+    expect(router.currentRoute.value.path).toBe(Path.main);
   });
 
   it('개인 회원은 메인으로 가고 redirect가 있으면 그곳으로 간다', async () => {

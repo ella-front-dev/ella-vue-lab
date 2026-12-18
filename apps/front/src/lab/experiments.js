@@ -1,7 +1,7 @@
 /*
  * 연습장 실험 기록. 화면(목록·사이드바·상세)은 이 배열 하나만 읽는다
  * { slug, title, category, status: 'done'|'wip', summary, problem, attempt, result, date, demo }
- * demo: 상세 아래에 보여 줄 확인 방법. to가 있으면 ATS 샘플의 그 화면으로 연결한다
+ * demo: 상세 아래에 보여 줄 확인 방법. to가 있으면 샘플의 그 화면으로 연결한다
  * example: true는 코드에서 뽑은 예시(내가 겪은 시행착오가 아님). 실제 기록은 직접 겪은 것만 example 없이 넣는다
  * 내용은 이 저장소에 실제로 있는 코드에서만 뽑는다 (없는 실험을 지어내지 않는다)
  */

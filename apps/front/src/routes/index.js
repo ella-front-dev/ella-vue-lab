@@ -7,7 +7,8 @@ import { routeAuth } from '@/routes/route-auth.js';
 import { routeJob } from '@/routes/route-job.js';
 import { guestRedirect, routeBiz } from '@/routes/route-biz.js';
 
-export const LEGACY_PATHS = [
+// 예전 주소 → 새 주소. 샘플로 옮기기 전(/job/list 등)과 하나였던 ATS 샘플(/samples/ats/...) 둘 다
+const OLD_PAGES = [
   ['/auth/login', Path.auth.login],
   ['/job/list', Path.job.list],
   ['/job/detail', Path.job.detail],
@@ -15,6 +16,15 @@ export const LEGACY_PATHS = [
   ['/biz', Path.biz.guest],
   ['/biz/home', Path.biz.home],
 ];
+export const LEGACY_PATHS = [
+  ...OLD_PAGES,
+  ['/samples/ats', Path.main],
+  ...OLD_PAGES.map(([from, to]) => [`/samples/ats${from}`, to]),
+];
+
+// 샘플 첫 화면. 샘플 안의 없는 주소(404)와 로그인 화면 선택에 쓴다
+const SAMPLE_ROOTS = [Path.main, Path.biz.guest];
+export const inBizSample = path => path === Path.biz.guest || path.startsWith(`${Path.biz.guest}/`);
 
 const router = createRouter({
   history: createWebHistory(),
@@ -38,7 +48,7 @@ const router = createRouter({
       component: () => import('@/pages/lab/SamplesPage.vue'),
       meta: { title: '샘플', lab: 'samples' },
     },
-    // ATS 샘플: Path.main(/samples/ats)과 그 아래 화면들
+    // 채용 공고 샘플: Path.main(/samples/jobs)과 그 아래, 기업 홈 샘플: /samples/biz 아래
     {
       path: Path.main,
       name: 'Main',
@@ -48,15 +58,15 @@ const router = createRouter({
     ...routeAuth,
     ...routeJob,
     ...routeBiz,
-    // 예전 주소(샘플로 옮기기 전) → 새 주소. 쿼리·해시는 그대로
+    // 예전 주소 → 새 주소. 쿼리·해시는 그대로
     ...LEGACY_PATHS.map(([from, to]) => ({ path: from, redirect: r => ({ path: to, query: r.query, hash: r.hash }) })),
-    // ATS 샘플 안의 없는 주소는 샘플 레이아웃으로, 나머지는 연습장 틀로
-    {
-      path: `${Path.main}/:pathMatch(.*)*`,
-      name: 'SampleNotFound',
+    // 샘플 안의 없는 주소는 샘플 레이아웃으로, 나머지는 연습장 틀로
+    ...SAMPLE_ROOTS.map((root, i) => ({
+      path: `${root}/:pathMatch(.*)*`,
+      name: `SampleNotFound${i}`,
       component: () => import('@/pages/NotFound.vue'),
       meta: { title: '페이지 없음', layout: { pageType: 'common' } },
-    },
+    })),
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
@@ -95,7 +105,9 @@ router.beforeEach(async to => {
   // 로그인 전 화면: 유효하게 로그인한 회원은 돌려보내고, 만료된 로그인은 정리한 뒤 그대로 보여준다
   if (to.meta.guestOnly) return (await ensureValidToken()) ? guestRedirect() : true;
   if (!to.meta.requiresAuth) return true;
-  if (!(await ensureValidToken())) return { path: Path.auth.login, query: { redirect: to.fullPath } };
+  // 로그인 화면은 샘플마다 다르다: 기업 홈 샘플은 로그인 전 기업 화면의 로그인 폼
+  const login = inBizSample(to.path) ? Path.biz.guest : Path.auth.login;
+  if (!(await ensureValidToken())) return { path: login, query: { redirect: to.fullPath } };
   if (to.meta.companyOnly && !useAuthStore().isCompany) {
     showAlert({ contents: ['기업 회원만 이용할 수 있어요.'] });
     return Path.main;

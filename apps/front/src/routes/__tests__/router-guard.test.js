@@ -31,16 +31,33 @@ describe('라우터 가드 (샘플 경로로 옮긴 뒤)', () => {
     expect(router.resolve(Path.auth.login).meta.requiresAuth).toBeFalsy();
   });
 
+  it('로그인 없이 기업 홈으로 가면 기업 홈 샘플의 로그인 전 화면으로', async () => {
+    await router.push(Path.biz.home);
+    const { path, query } = router.currentRoute.value;
+    expect(path).toBe(Path.biz.guest);
+    expect(query.redirect).toBe(Path.biz.home);
+  });
+
   it('예전 주소는 쿼리를 유지한 채 새 주소로 보낸다', async () => {
     await router.push('/job/detail?jobId=7');
     expect(router.currentRoute.value.path).toBe(Path.job.detail);
     expect(router.currentRoute.value.query.jobId).toBe('7');
   });
 
+  it('하나였던 ATS 샘플 주소(/samples/ats/...)도 나뉜 샘플 주소로 보낸다', async () => {
+    await router.push('/samples/ats/job/detail?jobId=8');
+    expect(router.currentRoute.value.path).toBe(Path.job.detail);
+    expect(router.currentRoute.value.query.jobId).toBe('8');
+    await router.push('/samples/ats/biz');
+    expect(router.currentRoute.value.path).toBe(Path.biz.guest);
+  });
+
   it('샘플 안의 없는 주소는 샘플 레이아웃 404, 나머지는 연습장 404', () => {
-    const inSample = router.resolve(`${Path.main}/nope`);
-    expect(inSample.name).toBe('SampleNotFound');
-    expect(inSample.meta.lab).toBeUndefined();
+    [Path.main, Path.biz.guest].forEach(root => {
+      const inSample = router.resolve(`${root}/nope`);
+      expect(inSample.name.startsWith('SampleNotFound')).toBe(true);
+      expect(inSample.meta.lab).toBeUndefined();
+    });
     expect(router.resolve('/nope').meta.lab).toBe('page');
   });
 });
