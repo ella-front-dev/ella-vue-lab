@@ -1,7 +1,7 @@
 # 채용 서비스 개발 실험
 
 ## 프로젝트
-- 한 줄 설명: 채용 서비스 프론트엔드 3종(PC 웹, 관리자, 모바일 웹)을 직접 작성하는 실험 저장소. **퍼블릭으로 바뀔 수 있다**
+- 한 줄 설명: 채용 서비스 프론트엔드(PC 웹)를 직접 작성하는 실험 저장소. **퍼블릭으로 바뀔 수 있다**
 - 스택: Vue 3 + Vite 4 + Vuetify 3 + Pinia + axios (JavaScript). 백엔드 없음 → 개발 모드에서 MSW로 API 흉내
 - 구조: 도구 없는 모노레포. `apps/` 아래 앱마다 독립 프로젝트 (workspaces 안 씀, lockfile·패키지 매니저 앱별)
 - 패키지 매니저: 앱별로 고정 — 다른 매니저로 설치하지 말 것
@@ -9,10 +9,8 @@
 | 앱 | 폴더 | 패키지 매니저 |
 |---|---|---|
 | PC 웹 | `apps/front` | npm 11.19.0 |
-| 관리자 | `apps/admin` | pnpm 11 |
-| 모바일 웹 | `apps/mobile` | npm 11.19.0 |
 
-Node 24.21.0. 개발 포트: front 8080, admin 8090, mobile 8100. 진행 상황은 `progress.md` 참고.
+Node 24.21.0. 개발 포트: front 8080. 진행 상황은 `progress.md` 참고.
 
 ## 비공개 참고 자료와 공개 범위
 `_doc/`에 비공개 참고 자료가 있다 (git 제외). **참고만 하고 코드는 직접 작성한다.**
@@ -30,12 +28,12 @@ Node 24.21.0. 개발 포트: front 8080, admin 8090, mobile 8100. 진행 상황�
 
 ## 명령어
 앱 폴더 안에서 실행한다. 앱별 세부 명령은 `apps/{앱}/CLAUDE.md`
-- 개발 서버: `npm run dev` (admin은 `pnpm dev`)
-- 테스트: front만 `npm run test` (Vitest 0.34, Vite 4에 맞춘 버전이라 올리지 말 것). admin·mobile은 없음
-- 린트: `npm run lint` (admin은 `pnpm lint`). 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
+- 개발 서버: `npm run dev`
+- 테스트: `npm run test` (Vitest 0.34, Vite 4에 맞춘 버전이라 올리지 말 것)
+- 린트: `npm run lint`. 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
 
 ## 구조
-- `apps/front`, `apps/admin`, `apps/mobile`: 앱 (각자 `CLAUDE.md`를 둔다)
+- `apps/front`: 앱 (앱마다 `CLAUDE.md`를 둔다)
 - `.claude/hooks/`: 세션 정보, 위험 명령 확인(대량 삭제·강제 푸시 등은 승인 창, `.env` 출력은 차단), 편집 후 lint (고친 파일이 속한 앱의 eslint로 그 파일만 검사)
 - `progress.md`: 저장소 전체의 유일한 진행 기록
 
