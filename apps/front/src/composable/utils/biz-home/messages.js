@@ -9,7 +9,6 @@ export const MSG = {
   publishDone: '게재를 마쳤어요.',
   waitingPublish: '검수를 마쳤어요. 약 90분 안에 게재돼요.',
   registGuide: '+ 새 일자리를 올리고 함께할 사람을 찾아보세요',
-  loginConfirm: '로그인 후 이용할 수 있어요. 로그인하러 갈까요?',
   deposit: {
     title: '입금 안내',
     amount: amount => `입금할 금액: ${formatWon(amount)}`,
@@ -107,6 +106,5 @@ export const HOME_MSG = {
   repostConfirmText: '재등록',
   repostDone: jobId => `재등록했어요. (공고 번호 ${jobId})`,
   publishConfirmText: '게재',
-  certify: '기업 정보 인증',
   noConsultant: '담당자 정보를 준비하고 있어요.',
 };

@@ -9,7 +9,7 @@ const board = vi.hoisted(() => ({ actionNoticeList: vi.fn(), actionFaqList: vi.f
 const auth = vi.hoisted(() => ({ actionLogin: vi.fn(), actionSocialLogin: vi.fn() }));
 vi.mock('@/composable/actions/useBoard.js', () => board);
 vi.mock('@/composable/actions/useAuth.js', () => auth);
-vi.mock('@/composable/utils/alertUtil.js', () => ({ showAlert: vi.fn(), showFail: vi.fn(), showPreparing: vi.fn() }));
+vi.mock('@/composable/utils/alertUtil.js', () => ({ showAlert: vi.fn(), showFail: vi.fn() }));
 
 // 게시판 카드는 Vuetify 버튼(CSS import)을 쓰므로 Node 테스트에서는 항목만 그리는 대역으로 바꾼다
 vi.mock('@/components/biz/home/BizBoardCard.vue', () => ({

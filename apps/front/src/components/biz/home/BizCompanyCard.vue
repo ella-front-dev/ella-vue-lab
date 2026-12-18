@@ -16,15 +16,12 @@
       </template>
       <p v-else class="txt-14 text-gray-500">{{ HOME_MSG.noConsultant }}</p>
     </div>
-
-    <eds-button class="btn _secondary _size36" full-width @click="showPreparing">{{ HOME_MSG.certify }}</eds-button>
   </div>
 </template>
 
 <script setup>
 import { computed } from 'vue';
-import { EdsBadge, EdsButton } from '@ella-ds/vue';
-import { showPreparing } from '@/composable/utils/alertUtil.js';
+import { EdsBadge } from '@ella-ds/vue';
 import { HOME_MSG } from '@/composable/utils/biz-home/messages.js';
 
 const props = defineProps({

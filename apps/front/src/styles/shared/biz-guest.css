@@ -69,10 +69,6 @@
   list-style: none;
 }
 
-.biz-guest-more {
-  margin-top: 12px;
-}
-
 /* 로그인 */
 .biz-guest-login {
   display: flex;
@@ -88,12 +84,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-}
-
-.biz-guest-login-links {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
 }
 
 .biz-guest-login-or {
@@ -137,7 +127,7 @@
   list-style: none;
 }
 
-.biz-guest-page .biz-board-list button {
+.biz-guest-page .biz-board-list p {
   display: flex;
   justify-content: space-between;
   gap: 12px;

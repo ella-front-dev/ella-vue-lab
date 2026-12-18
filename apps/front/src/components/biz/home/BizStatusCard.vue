@@ -3,7 +3,7 @@
     <p class="biz-home-card-title title-18">공고·지원자 현황</p>
 
     <ul class="biz-status-stats">
-      <li v-for="stat in stats" :key="stat.key" tabindex="0" @click="go(stat.target)" @keydown.enter="go(stat.target)">
+      <li v-for="stat in stats" :key="stat.key" v-bind="targetAttrs(router, stat.target)">
         <span class="title-14">{{ stat.label }}</span>
         <strong class="title-20 text-primary-900">{{ stat.value.toLocaleString() }}</strong>
       </li>
@@ -19,12 +19,12 @@
             <li>{{ recent.job.isDraft ? '임시저장 번호' : '공고 번호' }} : {{ recent.job.no }}</li>
             <li v-if="recent.job.period">게재 기간 : {{ recent.job.period }}</li>
           </ul>
-          <eds-button class="btn _primary _size40" :loading="busy" @click="onRecentButton">{{ recent.button.label }}</eds-button>
+          <eds-button v-if="recent.button.target === TARGET.JOB_REPOST || hasTarget(recent.button.target)" class="btn _primary _size40" :loading="busy" @click="onRecentButton">{{ recent.button.label }}</eds-button>
         </div>
       </template>
       <div v-else class="biz-status-recent-foot">
         <p class="txt-14 text-gray-600">{{ recent.message }}</p>
-        <eds-button class="btn _primary _size40" @click="go(recent.button.target)">{{ recent.button.label }}</eds-button>
+        <eds-button v-if="hasTarget(recent.button.target)" class="btn _primary _size40" @click="go(recent.button.target)">{{ recent.button.label }}</eds-button>
       </div>
     </div>
 
@@ -62,16 +62,16 @@
             미열람<strong class="title-14 text-primary-900">{{ item.unreadCount }}</strong>
           </p>
         </div>
-        <eds-button v-else-if="item.button" class="btn _secondary _size32" @click="onWaitButton(item)">
+        <eds-button v-else-if="item.button && (item.button.action !== 'NAVIGATE' || hasTarget(item.button.target))" class="btn _secondary _size32" @click="onWaitButton(item)">
           {{ item.button.label }}
         </eds-button>
       </li>
-      <li v-if="current.registGuide" class="biz-status-guide">
+      <li v-if="current.registGuide && hasTarget(current.registGuide.target)" class="biz-status-guide">
         <button type="button" class="txt-14 text-gray-600" @click="go(current.registGuide.target)">{{ current.registGuide.text }}</button>
       </li>
     </ul>
 
-    <div class="biz-home-more-wrap">
+    <div v-if="hasTarget(current.moreTarget)" class="biz-home-more-wrap">
       <eds-button variant="ghost" class="btn-link _size12 _gray-600 no-line _arrow" @click="go(current.moreTarget)">공고 더 보기</eds-button>
     </div>
   </div>
@@ -85,7 +85,7 @@ import Path from '@/paths/routingPath.js';
 import { actionPublishJob, actionRepostJob } from '@/composable/actions/useBiz.js';
 import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
 import { HOME_MSG, MSG } from '@/composable/utils/biz-home/messages.js';
-import { goTarget, TARGET } from '@/composable/utils/biz-home/targets.js';
+import { goTarget, hasTarget, TARGET, targetAttrs } from '@/composable/utils/biz-home/targets.js';
 
 const props = defineProps({
   // buildSummary().stats: [{ key, label, value, target }]

@@ -9,7 +9,6 @@
               <eds-card>
                 <template #header><h3 class="title-16">{{ promo.title }}</h3></template>
                 <p class="txt-14 text-gray-600">{{ promo.text }}</p>
-                <ds-link class="biz-guest-more" arrow @click="showPreparing">자세히 보기</ds-link>
               </eds-card>
             </li>
           </ul>
@@ -41,13 +40,12 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import { DsLink, DsTabs } from '@ds';
+import { DsTabs } from '@ds';
 import { EdsCard } from '@ella-ds/vue';
 import BizBoardCard from '@/components/biz/home/BizBoardCard.vue';
 import BizGuestBanner from '@/components/biz/guest/BizGuestBanner.vue';
 import BizGuestLogin from '@/components/biz/guest/BizGuestLogin.vue';
 import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
-import { showPreparing } from '@/composable/utils/alertUtil.js';
 import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/composable/utils/biz-guest.js';
 
 const activeTab = ref(INTRO_TABS[0].key);

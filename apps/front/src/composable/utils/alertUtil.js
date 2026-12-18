@@ -9,9 +9,6 @@ import useAlertStore from '@/stores/useAlertStore.js';
  */
 export const showAlert = params => useAlertStore().open(params);
 
-// 아직 만들지 않은 화면·기능으로 가는 버튼에 쓴다
-export const showPreparing = () => showAlert({ contents: ['준비 중인 기능이에요.'] });
-
 // API 결과가 실패일 때 서버 메시지를 보여준다
 export const showFail = (result, fallback = '요청을 처리하지 못했어요. 잠시 후 다시 시도해 주세요.') =>
   showAlert({ contents: [result?.msg || fallback] });

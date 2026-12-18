@@ -4,7 +4,7 @@
  * → 글자 크기·색·버튼은 공통 클래스(title-18, btn _primary …)와 변수가 정하고, 여기서는 배치만 정한다
  */
 
-/* 기업 헤더: 로고 + 메뉴 + 버튼 한 줄 */
+/* 기업 헤더: 로고 + 로그아웃 한 줄 */
 .header-bottom .biz-header-inner {
   display: flex;
   align-items: center;
@@ -19,17 +19,6 @@
   font-size: var(--text-24);
   font-weight: 800;
   color: var(--primary-blue-900);
-}
-
-.biz-header-inner .header-menu {
-  flex: 1;
-  min-width: 0;
-}
-
-/* 하위 메뉴가 있는 대메뉴(DsMenu)도 다른 메뉴와 같은 높이 안에서 가운데로 */
-.biz-header-inner .header-menu-list > li {
-  display: flex;
-  align-items: center;
 }
 
 .biz-header-inner .header-bottom-utils {
@@ -138,8 +127,9 @@
   }
 }
 
-.biz-status-stats li,
-.biz-product-items li {
+/* 갈 화면이 있는 항목만 누를 수 있다 (targets.js의 targetAttrs) */
+.biz-status-stats li.is-link,
+.biz-product-items li.is-link {
   cursor: pointer;
 }
 
@@ -397,37 +387,6 @@
   font-style: normal;
 }
 
-/* 띠 배너 */
-.biz-home-banners {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  margin-top: 24px;
-}
-
-.biz-home-page .biz-home-banners button {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  column-gap: 16px;
-  row-gap: 4px;
-  padding: 24px 32px;
-  border-radius: var(--radius-12);
-}
-
-.biz-home-banners span {
-  grid-column: 1;
-}
-
-.biz-home-banners .eds-icon {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  opacity: 0.7;
-}
-
-.biz-home-page .biz-home-banners .banner-green { background: var(--cool-gray-50); }
-.biz-home-page .biz-home-banners .banner-purple { background: var(--primary-blue-50); }
-
 /* TIP, 부가 서비스 */
 .biz-guide-tips {
   margin-top: 40px;
@@ -448,17 +407,13 @@
   background: var(--cool-gray-0);
 }
 
-.biz-guide-tips li > p {
-  margin-bottom: 10px;
-}
-
 .biz-guide > .cont-block-inner {
   margin-top: 40px;
 }
 
 .biz-guide-services {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   padding: 20px 24px;
   border: 1px solid var(--cool-gray-200);
   border-radius: var(--radius-12);
@@ -481,15 +436,15 @@
   background: var(--primary-blue-50);
 }
 
-/* 공지사항, 자주하는 질문, 옆 배너 */
+/* 공지사항, 자주하는 질문 */
 .biz-home-boards {
   display: grid;
-  grid-template-columns: 1fr 1fr 0.7fr;
+  grid-template-columns: 1fr 1fr;
   gap: 20px;
   margin-top: 40px;
 }
 
-.biz-home-page .biz-board-list button {
+.biz-home-page .biz-board-list p {
   display: flex;
   justify-content: space-between;
   gap: 12px;
@@ -519,33 +474,6 @@
   color: var(--primary-blue-900);
 }
 
-.biz-home-side {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.biz-home-page .biz-home-side button {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 20px 24px;
-  line-height: 1.5;
-  border-radius: var(--radius-12);
-}
-
-.biz-home-page .biz-home-side .side-mint {
-  flex: 1;
-  background: var(--primary-blue-50);
-}
-
-.biz-home-page .biz-home-side .side-pink {
-  flex-direction: row;
-  align-items: center;
-  background: var(--cool-gray-50);
-}
-
 @media (max-width: 1024px) {
   .biz-home-top {
     grid-template-columns: 1fr 1fr;
@@ -554,20 +482,6 @@
       'promo company'
       'product company'
       'talent talent';
-  }
-
-  .biz-home-boards {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .biz-home-side {
-    grid-column: 1 / -1;
-    flex-direction: row;
-  }
-
-  .biz-guide-services {
-    grid-template-columns: repeat(3, 1fr);
-    row-gap: 16px;
   }
 }
 
@@ -593,38 +507,10 @@
   }
 
   .biz-talent-list,
-  .biz-home-banners,
   .biz-guide-tips ul,
   .biz-home-boards {
     grid-template-columns: 1fr;
   }
-
-  .biz-guide-services {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .biz-home-side {
-    flex-direction: column;
-  }
-}
-
-/* 푸터 링크 (components/layout/footer) */
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin: 0 0 12px;
-  padding: 0;
-  list-style: none;
-}
-
-.footer-link {
-  padding: 0;
-  font: inherit;
-  color: var(--cool-gray-600);
-  background: none;
-  border: 0;
-  cursor: pointer;
 }
 
 /* 안내 대화상자의 번호 목록 (리셋이 목록 표시를 지워서 다시 켠다) */
