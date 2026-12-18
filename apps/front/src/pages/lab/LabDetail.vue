@@ -18,11 +18,31 @@
         <p>{{ item.attempt }}</p>
         <h2>결과</h2>
         <p>{{ item.result }}</p>
+        <template v-if="item.before || item.after">
+          <h2>전과 후</h2>
+          <div class="lab-compare">
+            <div v-if="item.before">
+              <h3>전</h3>
+              <p>{{ item.before }}</p>
+            </div>
+            <div v-if="item.after">
+              <h3>후</h3>
+              <p>{{ item.after }}</p>
+            </div>
+          </div>
+        </template>
+        <template v-if="item.evidence?.length">
+          <h2>근거</h2>
+          <ul>
+            <li v-for="line in item.evidence" :key="line">{{ line }}</li>
+          </ul>
+        </template>
       </section>
 
       <section v-if="item.demo" class="lab-demo" aria-labelledby="lab-demo-title">
         <h2 id="lab-demo-title">데모</h2>
         <p>{{ item.demo.text }}</p>
+        <component :is="demoComponents[item.demo.component]" v-if="demoComponents[item.demo.component]" />
         <router-link v-if="item.demo.to" :to="item.demo.to" :class="buttonClassName({ variant: 'secondary' })">
           {{ item.demo.label }}
         </router-link>
@@ -40,6 +60,7 @@ import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { EdsBadge, buttonClassName } from '@ella-ds/vue';
 import { findExperiment } from '@/lab/experiments.js';
+import { demoComponents } from '@/lab/demos/index.js';
 
 const route = useRoute();
 const item = computed(() => findExperiment(route.params.slug));
