@@ -51,8 +51,5 @@ export const goTarget = (router, target, newWindow = false) => {
   return undefined;
 };
 
-// 목록 항목(li)을 누를 수 있게 하는 속성. 갈 화면이 없으면 빈 객체라 그냥 글자로 보인다
-export const targetAttrs = (router, target) =>
-  hasTarget(target)
-    ? { tabindex: 0, class: 'is-link', onClick: () => goTarget(router, target), onKeydown: e => e.key === 'Enter' && goTarget(router, target) }
-    : {};
+// 목록 항목을 링크로 그릴 속성. 갈 화면이 있으면 router-link의 to, 없으면 빈 객체(그냥 글자로 그린다)
+export const targetAttrs = target => (hasTarget(target) ? { to: pathOf(target) } : {});

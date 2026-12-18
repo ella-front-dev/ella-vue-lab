@@ -14,9 +14,9 @@ describe('로그인 전 기업 화면 라우트', () => {
     expect(guestRedirect()).toBe(Path.biz.home);
   });
 
-  it('개인 회원은 메인으로 보낸다', () => {
+  it('개인 회원은 로그인 전 기업 화면에 그대로 둔다 (기업 홈 샘플 안에 머문다)', () => {
     useAuthStore().setLogin({ accessToken: 'a', refreshToken: 'r', user: { userId: 'x', memberType: 'PERSON' } });
-    expect(guestRedirect()).toBe(Path.main);
+    expect(guestRedirect()).toBe(Path.biz.guest);
   });
 
   it('소개 화면은 로그인 없이 열리는 guestOnly이고 기업 홈은 기업 회원만 연다', () => {

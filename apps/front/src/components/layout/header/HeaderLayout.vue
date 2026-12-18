@@ -22,7 +22,7 @@
 
       <nav v-if="pageType !== 'common'" class="header-menu">
         <ul class="header-menu-list">
-          <li v-for="menu in MENUS" :key="menu.name">
+          <li v-for="menu in menus" :key="menu.name">
             <router-link :to="menu.path" class="btn-menu-link" :class="{ on: isActive(menu) }">
               {{ menu.name }}
             </router-link>
@@ -44,7 +44,7 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import Path from '@/paths/routingPath.js';
+import Path, { inBizSample } from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionLogout } from '@/composable/actions/useAuth.js';
 import { EdsButton, buttonClassName } from '@ella-ds/vue';
@@ -58,15 +58,15 @@ const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 
-// 채용 공고 샘플의 메뉴. 지금 주소가 path로 시작하면 선택 표시
-const MENUS = [
-  { name: '공고 목록', path: Path.job.list },
-  { name: '공고 등록', path: Path.job.regist },
-];
-const isActive = menu => route.path.startsWith(menu.path);
+// 채용 공고 샘플의 메뉴. 지금 주소가 match 중 하나로 시작하면 선택 표시. 공고 등록은 기업 회원만
+const menus = computed(() => [
+  { name: '공고 목록', path: Path.job.list, match: [Path.job.list, Path.job.detail] },
+  ...(authStore.isCompany ? [{ name: '공고 등록', path: Path.job.regist, match: [Path.job.regist] }] : []),
+]);
+const isActive = menu => menu.match.some(p => route.path.startsWith(p));
 
 // 로고만 있는 화면(로그인·404 등)은 지금 있는 샘플의 첫 화면으로
-const logoTo = computed(() => (route.path.startsWith(Path.biz.guest) ? Path.biz.guest : Path.main));
+const logoTo = computed(() => (inBizSample(route.path) ? Path.biz.guest : Path.main));
 
 const onLogout = async to => {
   try {

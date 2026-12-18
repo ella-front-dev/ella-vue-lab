@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Path from '@/paths/routingPath.js';
+import Path, { inBizSample } from '@/paths/routingPath.js';
 import useAuthStore from '@/stores/useAuthStore.js';
 import { actionRefreshToken, actionVerifyToken } from '@/composable/actions/useAuth.js';
 import { showAlert } from '@/composable/utils/alertUtil.js';
@@ -22,9 +22,8 @@ export const LEGACY_PATHS = [
   ...OLD_PAGES.map(([from, to]) => [`/samples/ats${from}`, to]),
 ];
 
-// 샘플 첫 화면. 샘플 안의 없는 주소(404)와 로그인 화면 선택에 쓴다
+// 샘플 첫 화면. 샘플 안의 없는 주소(404)에 쓴다
 const SAMPLE_ROOTS = [Path.main, Path.biz.guest];
-export const inBizSample = path => path === Path.biz.guest || path.startsWith(`${Path.biz.guest}/`);
 
 const router = createRouter({
   history: createWebHistory(),
@@ -103,14 +102,20 @@ const ensureValidToken = async () => {
 
 router.beforeEach(async to => {
   // 로그인 전 화면: 유효하게 로그인한 회원은 돌려보내고, 만료된 로그인은 정리한 뒤 그대로 보여준다
-  if (to.meta.guestOnly) return (await ensureValidToken()) ? guestRedirect() : true;
+  // 보낼 곳이 지금 화면이면(개인 회원이 로그인 전 기업 화면에 온 경우) 그대로 보여 준다
+  if (to.meta.guestOnly) {
+    if (!(await ensureValidToken())) return true;
+    const target = guestRedirect();
+    return target === to.path ? true : target;
+  }
   if (!to.meta.requiresAuth) return true;
   // 로그인 화면은 샘플마다 다르다: 기업 홈 샘플은 로그인 전 기업 화면의 로그인 폼
   const login = inBizSample(to.path) ? Path.biz.guest : Path.auth.login;
   if (!(await ensureValidToken())) return { path: login, query: { redirect: to.fullPath } };
   if (to.meta.companyOnly && !useAuthStore().isCompany) {
     showAlert({ contents: ['기업 회원만 이용할 수 있어요.'] });
-    return Path.main;
+    // 지금 있는 샘플 안에 머문다
+    return inBizSample(to.path) ? Path.biz.guest : Path.main;
   }
   return true;
 });

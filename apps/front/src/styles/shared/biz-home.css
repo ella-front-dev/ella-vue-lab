@@ -127,10 +127,10 @@
   }
 }
 
-/* 갈 화면이 있는 항목만 누를 수 있다 (targets.js의 targetAttrs) */
-.biz-status-stats li.is-link,
-.biz-product-items li.is-link {
-  cursor: pointer;
+/* 현황·상품 항목: 갈 화면이 있으면 링크(a), 없으면 div (targets.js의 targetAttrs) */
+a.biz-target {
+  color: inherit;
+  text-decoration: none;
 }
 
 .biz-status-guide {
@@ -152,7 +152,7 @@
   background: var(--cool-gray-50);
 }
 
-.biz-status-stats li {
+.biz-status-stats .biz-target {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -267,7 +267,7 @@
 }
 
 /* 보유 상품 */
-.biz-product-items li {
+.biz-product-items .biz-target {
   display: flex;
   align-items: center;
   gap: 6px;

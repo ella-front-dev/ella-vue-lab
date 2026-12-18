@@ -25,4 +25,7 @@ const Path = {
   },
 };
 
+// 기업 홈 샘플(/samples/biz와 그 아래) 주소인지. 헤더 로고·404·로그인 화면 선택이 같이 쓴다
+export const inBizSample = path => path === Path.biz.guest || path.startsWith(`${Path.biz.guest}/`);
+
 export default Path;

@@ -3,9 +3,11 @@
     <p class="biz-home-card-title title-18">공고·지원자 현황</p>
 
     <ul class="biz-status-stats">
-      <li v-for="stat in stats" :key="stat.key" v-bind="targetAttrs(router, stat.target)">
-        <span class="title-14">{{ stat.label }}</span>
-        <strong class="title-20 text-primary-900">{{ stat.value.toLocaleString() }}</strong>
+      <li v-for="stat in stats" :key="stat.key">
+        <component :is="hasTarget(stat.target) ? RouterLink : 'div'" class="biz-target" v-bind="targetAttrs(stat.target)">
+          <span class="title-14">{{ stat.label }}</span>
+          <strong class="title-20 text-primary-900">{{ stat.value.toLocaleString() }}</strong>
+        </component>
       </li>
     </ul>
 
@@ -79,7 +81,7 @@
 
 <script setup>
 import { computed, ref } from 'vue';
-import { useRouter } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import { EdsButton } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
 import { actionPublishJob, actionRepostJob } from '@/composable/actions/useBiz.js';

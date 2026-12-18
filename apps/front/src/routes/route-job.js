@@ -20,6 +20,6 @@ export const routeJob = [
     path: Path.job.regist,
     name: 'JobRegist',
     component: () => import('@/pages/job/JobRegist.vue'),
-    meta: { title: '채용 공고 등록', requiresAuth: true, layout: { pageType: 'main' } },
+    meta: { title: '채용 공고 등록', requiresAuth: true, companyOnly: true, layout: { pageType: 'main' } },
   },
 ];
