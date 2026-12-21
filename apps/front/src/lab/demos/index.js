@@ -7,4 +7,5 @@ import { defineAsyncComponent } from 'vue';
 export const demoComponents = {
   'parallel-load': defineAsyncComponent(() => import('./ParallelLoadDemo.vue')),
   'login-redirect': defineAsyncComponent(() => import('./LoginRedirectDemo.vue')),
+  'promo-banner': defineAsyncComponent(() => import('./PromoBannerDemo.vue')),
 };
