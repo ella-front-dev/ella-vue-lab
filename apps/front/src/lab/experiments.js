@@ -36,6 +36,8 @@ export const experiments = [
     demo: {
       text: '영역마다 가짜 API의 결과(성공·실패·네트워크 오류·느리게)를 고르고 세 방식으로 불러 본다. "원본 첫 구현"은 불러오는 중에도 "공고 없음" 안내가 뜨고 실패 안내에서 빠져나갈 수 없다. 공지사항만 실패로 두면 현재 방식은 그 칸만 비운다.',
       component: 'parallel-load',
+      to: Path.biz.home,
+      label: '기업 홈 샘플 열기',
     },
   },
   {
@@ -64,6 +66,8 @@ export const experiments = [
     demo: {
       text: '회원 유형, 로그인한 화면, 돌아갈 주소를 고르면 세 방식이 각각 어디로 보내는지와 그 과정을 보여 준다. 기업 회원 + 돌아갈 주소 "로그인 전 기업 소개 화면"이 원래 버그 상황이다.',
       component: 'login-redirect',
+      to: Path.biz.guest,
+      label: '로그인 전 기업 소개 샘플 열기',
     },
   },
   {
@@ -93,6 +97,8 @@ export const experiments = [
     demo: {
       text: '인증 상태와 켜진 종류를 바꾸면 원본 방식(서버 목록)과 현재 방식(화면이 하나 고름)이 각각 몇 장을 어떻게 그리는지 보여 준다. "긴 회사명·사유"를 켜면 글자 수 줄임과 전체 사유 펼치기를 확인할 수 있다.',
       component: 'promo-banner',
+      to: Path.biz.home,
+      label: '기업 홈 샘플에서 배너 보기',
     },
   },
   {
