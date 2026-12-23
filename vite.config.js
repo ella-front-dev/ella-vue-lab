@@ -24,9 +24,15 @@ const denyDocPlugin = () => ({
   apply: 'serve',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      // 점 경로·대소문자(Windows)·인코딩을 정리한 뒤 비교한다
-      const path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname).toLowerCase();
-      if (!path.replace(/\/{2,}/g, '/').startsWith('/_doc')) return next();
+      // 점 경로·인코딩·역슬래시·대소문자(Windows)를 정리한 뒤 비교한다. 디코드할 수 없는 주소도 막는다
+      let path;
+      try {
+        path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
+      } catch {
+        path = '/_doc';
+      }
+      path = path.replace(/\\/g, '/').replace(/\/{2,}/g, '/').toLowerCase();
+      if (path !== '/_doc' && !path.startsWith('/_doc/')) return next();
       res.statusCode = 404;
       res.end();
     });

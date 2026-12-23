@@ -13,7 +13,7 @@ export const routeBiz = [
     path: Path.biz.guest,
     name: 'BizGuest',
     component: () => import('@/pages/biz/BizGuest.vue'),
-    meta: { title: '기업 회원', guestOnly: true, layout: { pageType: 'common' } },
+    meta: { title: '기업 회원', guestOnly: true, layout: { pageType: 'main' } },
   },
   {
     path: Path.biz.home,
