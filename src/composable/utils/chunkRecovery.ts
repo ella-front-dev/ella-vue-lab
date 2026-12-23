@@ -18,8 +18,11 @@ const PATTERNS = [
   /Unable to preload CSS/i, // Vite
 ];
 
-export const isChunkLoadError = error =>
-  error?.name === 'ChunkLoadError' || PATTERNS.some(re => re.test(error?.message ?? String(error ?? '')));
+// 던져진 값은 Error가 아닐 수도 있어 필요한 속성만 본다
+type ErrorLike = { name?: string; message?: string } | null | undefined;
+
+export const isChunkLoadError = (error: unknown): boolean =>
+  (error as ErrorLike)?.name === 'ChunkLoadError' || PATTERNS.some(re => re.test((error as ErrorLike)?.message ?? String(error ?? '')));
 
 let reloading = false; // 새로고침을 시작한 뒤 같은 실패가 또 들어와도 안내를 띄우지 않는다
 export const resetChunkRecovery = () => {
@@ -29,14 +32,24 @@ export const resetChunkRecovery = () => {
 const defaultStorage = () => globalThis.sessionStorage;
 
 /**
- * @param {{ target?: string|null, now?: number, storage?: Storage, reload: (target: string) => void, notify: () => void }} p
- *   target: 이동하려던 주소(이동 중일 때만). reload·notify는 호출하는 쪽이 정한다
- * @returns {'reloaded'|'notified'|'ignored'}
+ * target: 이동하려던 주소(이동 중일 때만). reload·notify는 호출하는 쪽이 정한다
  */
-export const recoverFromChunkError = ({ target, now = Date.now(), storage, reload, notify }) => {
+export const recoverFromChunkError = ({
+  target,
+  now = Date.now(),
+  storage,
+  reload,
+  notify,
+}: {
+  target?: string | null;
+  now?: number;
+  storage?: Pick<Storage, 'getItem' | 'setItem'>;
+  reload: (target: string) => void;
+  notify: () => void;
+}): 'reloaded' | 'notified' | 'ignored' => {
   if (reloading) return 'ignored';
 
-  const giveUp = () => {
+  const giveUp = (): 'notified' => {
     notify();
     return 'notified';
   };

@@ -6,7 +6,7 @@ const board = {
   faqs: '/v1/faqs',
 };
 
-Object.keys(board).forEach(key => {
+(Object.keys(board) as (keyof typeof board)[]).forEach(key => {
   board[key] = `${PREFIX}${board[key]}`;
 });
 

@@ -6,6 +6,7 @@ import { createPinia, setActivePinia } from 'pinia';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import Path from '@/paths/routingPath';
 import useAuthStore from '@/stores/useAuthStore';
+import type { LoginData } from '@/types';
 
 const actions = vi.hoisted(() => ({ actionLogin: vi.fn(), actionSocialLogin: vi.fn() }));
 const alerts = vi.hoisted(() => ({ showAlert: vi.fn(), showFail: vi.fn() }));
@@ -15,8 +16,9 @@ vi.mock('@/features/biz-home/coachmark/coachmark', () => ({ resetCoachmarkClosed
 
 const { useLoginForm, safeRedirect } = await import('../useLoginForm');
 
-const company = { accessToken: 'a', refreshToken: 'r', user: { userId: 'c', memberType: 'COMPANY' } };
-const person = { accessToken: 'a', refreshToken: 'r', user: { userId: 'p', memberType: 'PERSON' } };
+// 테스트에 필요 없는 userName은 뺐다
+const company = { accessToken: 'a', refreshToken: 'r', user: { userId: 'c', memberType: 'COMPANY' } } as LoginData;
+const person = { accessToken: 'a', refreshToken: 'r', user: { userId: 'p', memberType: 'PERSON' } } as LoginData;
 
 // 컴포저블을 컴포넌트 안에서 실행하고 반환값을 꺼낸다
 const setup = async (url = '/login') => {
@@ -25,7 +27,7 @@ const setup = async (url = '/login') => {
     routes: ['/login', Path.main, Path.biz.guest, Path.biz.home, '/job/list'].map(path => ({ path, component: { render: () => null } })),
   });
   await router.push(url);
-  let api;
+  let api!: ReturnType<typeof useLoginForm>;
   mount(
     defineComponent({
       setup() {
@@ -110,7 +112,7 @@ describe('useLoginForm', () => {
   });
 
   it('제출 중에는 같은 요청을 다시 보내지 않는다', async () => {
-    let finish;
+    let finish!: (value: unknown) => void;
     actions.actionSocialLogin.mockReturnValue(new Promise(resolve => (finish = resolve)));
     const { api } = await setup();
     const first = api.onSocial('social-a');

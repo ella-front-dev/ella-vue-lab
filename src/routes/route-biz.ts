@@ -1,3 +1,4 @@
+import type { RouteRecordRaw } from 'vue-router';
 import Path from '@/paths/routingPath';
 import useAuthStore from '@/stores/useAuthStore';
 
@@ -8,7 +9,7 @@ import useAuthStore from '@/stores/useAuthStore';
 export const guestRedirect = () => (useAuthStore().isCompany ? Path.biz.home : Path.biz.guest);
 
 // 기업 회원 전용 화면. meta.companyOnly면 라우터 가드가 기업 회원인지 확인한다
-export const routeBiz = [
+export const routeBiz: RouteRecordRaw[] = [
   {
     path: Path.biz.guest,
     name: 'BizGuest',

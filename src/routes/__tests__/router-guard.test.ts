@@ -3,18 +3,20 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createPinia, setActivePinia } from 'pinia';
 import Path from '@/paths/routingPath';
 import useAuthStore from '@/stores/useAuthStore';
+import type { LoginData, MemberType } from '@/types';
 import { showAlert } from '@/composable/utils/alertUtil';
 
 vi.mock('@/composable/actions/useAuth', () => ({
   actionVerifyToken: vi.fn(async () => ({ code: '0000' })),
   actionRefreshToken: vi.fn(),
 }));
-window.scrollTo = vi.fn(); // jsdom에 없음 (라우터 scrollBehavior)
+window.scrollTo = vi.fn() as unknown as typeof window.scrollTo; // jsdom에 없음 (라우터 scrollBehavior)
 vi.mock('@/composable/utils/alertUtil', () => ({ showAlert: vi.fn() }));
 
 const { default: router } = await import('../index');
 
-const loginAs = memberType => useAuthStore().setLogin({ accessToken: 'a', refreshToken: 'r', user: { userId: 'x', memberType } });
+const loginAs = (memberType: MemberType) =>
+  useAuthStore().setLogin({ accessToken: 'a', refreshToken: 'r', user: { userId: 'x', memberType } } as LoginData);
 
 describe('라우터 가드 (샘플 경로로 옮긴 뒤)', () => {
   beforeEach(async () => {
@@ -44,7 +46,7 @@ describe('라우터 가드 (샘플 경로로 옮긴 뒤)', () => {
   });
 
   it('개인 회원이 기업 홈에 가면 알림 후 기업 홈 샘플의 로그인 전 화면에 머문다', async () => {
-    showAlert.mockClear();
+    vi.mocked(showAlert).mockClear();
     loginAs('PERSON');
     await router.push(Path.biz.home);
     expect(router.currentRoute.value.path).toBe(Path.biz.guest);
@@ -52,7 +54,7 @@ describe('라우터 가드 (샘플 경로로 옮긴 뒤)', () => {
   });
 
   it('개인 회원이 공고 등록에 가면 알림 후 채용 공고 샘플 메인으로', async () => {
-    showAlert.mockClear();
+    vi.mocked(showAlert).mockClear();
     loginAs('PERSON');
     await router.push(Path.job.regist);
     expect(router.currentRoute.value.path).toBe(Path.main);

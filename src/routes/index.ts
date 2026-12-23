@@ -1,4 +1,5 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory, type RouteLocation } from 'vue-router';
+import type { Tokens } from '@/types';
 import Path, { inBizSample } from '@/paths/routingPath';
 import useAuthStore from '@/stores/useAuthStore';
 import { actionRefreshToken, actionVerifyToken } from '@/composable/actions/useAuth';
@@ -8,7 +9,7 @@ import { routeJob } from '@/routes/route-job';
 import { guestRedirect, routeBiz } from '@/routes/route-biz';
 
 // 예전 주소 → 새 주소. 샘플로 옮기기 전(/job/list 등), 하나였던 ATS 샘플(/samples/ats/...), 둘로 나뉘었던 채용 공고 샘플(/samples/jobs)
-const OLD_PAGES = [
+const OLD_PAGES: [string, string][] = [
   ['/auth/login', Path.auth.login],
   ['/job/list', Path.job.list],
   ['/job/detail', Path.job.detail],
@@ -16,10 +17,10 @@ const OLD_PAGES = [
   ['/biz', Path.biz.guest],
   ['/biz/home', Path.biz.home],
 ];
-export const LEGACY_PATHS = [
+export const LEGACY_PATHS: [string, string][] = [
   ...OLD_PAGES,
   ['/samples/ats', Path.main],
-  ...OLD_PAGES.map(([from, to]) => [`/samples/ats${from}`, to]),
+  ...OLD_PAGES.map(([from, to]): [string, string] => [`/samples/ats${from}`, to]),
   ['/samples/jobs', Path.main],
   ['/samples/jobs/login', Path.auth.login],
 ];
@@ -51,7 +52,7 @@ const router = createRouter({
     ...routeJob,
     ...routeBiz,
     // 예전 주소 → 새 주소. 쿼리·해시는 그대로
-    ...LEGACY_PATHS.map(([from, to]) => ({ path: from, redirect: r => ({ path: to, query: r.query, hash: r.hash }) })),
+    ...LEGACY_PATHS.map(([from, to]) => ({ path: from, redirect: (r: RouteLocation) => ({ path: to, query: r.query, hash: r.hash }) })),
     // 샘플 안의 없는 주소는 샘플 레이아웃으로, 나머지는 연습장 틀로
     {
       path: `${Path.main}/:pathMatch(.*)*`,
@@ -82,7 +83,7 @@ const ensureValidToken = async () => {
     if (verified?.code === 'AUTH002') {
       const refreshed = await actionRefreshToken({ refreshToken: authStore.refreshToken });
       if (refreshed?.code === '0000') {
-        authStore.setTokens(refreshed.data);
+        authStore.setTokens(refreshed.data as Tokens);
         return true;
       }
     }

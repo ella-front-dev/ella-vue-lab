@@ -8,7 +8,7 @@ const biz = {
   resumes: '/v1/biz/resumes',
 };
 
-Object.keys(biz).forEach(key => {
+(Object.keys(biz) as (keyof typeof biz)[]).forEach(key => {
   biz[key] = `${PREFIX}${biz[key]}`;
 });
 

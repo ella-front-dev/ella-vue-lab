@@ -1,6 +1,7 @@
+import type { RouteRecordRaw } from 'vue-router';
 import Path from '@/paths/routingPath';
 
-export const routeAuth = [
+export const routeAuth: RouteRecordRaw[] = [
   {
     path: Path.auth.login,
     name: 'Login',

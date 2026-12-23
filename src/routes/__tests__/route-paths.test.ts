@@ -14,7 +14,7 @@ describe('연습장 주소', () => {
   });
 
   it('로그인이 필요한 샘플 화면은 옮긴 뒤에도 가드 meta를 유지한다', () => {
-    expect(routeJob.find(r => r.path === Path.job.regist).meta.requiresAuth).toBe(true);
+    expect(routeJob.find(r => r.path === Path.job.regist)!.meta!.requiresAuth).toBe(true);
   });
 
   it('실험 slug는 겹치지 않고 상세 주소로 찾을 수 있다', () => {

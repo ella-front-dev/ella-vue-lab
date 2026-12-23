@@ -1,8 +1,9 @@
+import type { RouteRecordRaw } from 'vue-router';
 import Path from '@/paths/routingPath';
 
 // meta.requiresAuth: 로그인해야 들어갈 수 있는 화면 (라우터 가드가 토큰을 확인한다)
 // meta.layout.pageType: 헤더 종류 (components/layout/PageLayout.vue). 없으면 main
-export const routeJob = [
+export const routeJob: RouteRecordRaw[] = [
   {
     path: Path.job.list,
     name: 'JobList',

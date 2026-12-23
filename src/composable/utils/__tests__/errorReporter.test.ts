@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
 import { createApp, defineComponent } from 'vue';
 import { LIMITS, getStats, reportError, resetReporter, scrub, setNotifier, setSink } from '../errorReporter';
 import errorHandler from '@/plugins/errorHandler';
@@ -9,13 +9,15 @@ const alertState = { isShow: false };
 vi.mock('@/stores/useAlertStore', () => ({ default: () => alertState }));
 import { showAlert } from '@/composable/utils/alertUtil';
 
-let sink;
+let sink: Mock;
 beforeEach(() => {
   resetReporter();
   sink = vi.fn();
   setSink(sink);
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 const boom = (msg = 'boom') => new Error(msg);
 
@@ -93,7 +95,7 @@ describe('reportError', () => {
 
 describe('사용자 안내', () => {
   it('세션당 한 번만 호출한다', () => {
-    const notifier = vi.fn().mockResolvedValue();
+    const notifier = vi.fn().mockResolvedValue(undefined);
     setNotifier(notifier);
     reportError(boom('a'), 'w');
     reportError(boom('b'), 'w');
@@ -112,7 +114,7 @@ describe('사용자 안내', () => {
     await Promise.resolve();
   });
   it('안내가 건너뛰어지면(false) 다음 에러 때 다시 시도한다', () => {
-    const notifier = vi.fn().mockReturnValueOnce(false).mockResolvedValue();
+    const notifier = vi.fn().mockReturnValueOnce(false).mockResolvedValue(undefined);
     setNotifier(notifier);
     reportError(boom('a'), 'w');
     reportError(boom('b'), 'w');
@@ -129,10 +131,10 @@ describe('사용자 안내', () => {
 
 describe('plugins/errorHandler 연결', () => {
   // install이 window에 단 리스너를 테스트마다 걷어낸다 (쌓이면 호출 횟수 검증이 왜곡됨)
-  const added = [];
+  const added: [string, EventListenerOrEventListenerObject][] = [];
   beforeEach(() => {
     alertState.isShow = false;
-    showAlert.mockClear();
+    vi.mocked(showAlert).mockClear();
     const orig = window.addEventListener.bind(window);
     vi.spyOn(window, 'addEventListener').mockImplementation((type, fn, opts) => {
       added.push([type, fn]);
@@ -179,7 +181,7 @@ describe('plugins/errorHandler 연결', () => {
   });
   it('처리 안 된 Promise 거절이 모인다', () => {
     createApp({ template: '<div />' }).use(errorHandler);
-    const ev = new Event('unhandledrejection');
+    const ev: Event & { reason?: unknown } = new Event('unhandledrejection');
     ev.reason = boom('거절됨');
     window.dispatchEvent(ev);
     expect(sink.mock.calls.at(-1)[0]).toMatchObject({ message: '거절됨', source: 'promise' });

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
+import type { LoginData, Tokens, User } from '@/types';
 
 // 로그인 정보. localStorage에 저장해 새로고침해도 유지한다
 const useAuthStore = defineStore(
@@ -7,17 +8,17 @@ const useAuthStore = defineStore(
   () => {
     const accessToken = ref('');
     const refreshToken = ref('');
-    const user = ref(null); // { userId, userName, memberType: 'PERSON' | 'COMPANY' }
+    const user = ref<User | null>(null);
 
     const isLogin = computed(() => !!accessToken.value);
     const isCompany = computed(() => user.value?.memberType === 'COMPANY');
 
-    const setTokens = tokens => {
+    const setTokens = (tokens: Tokens) => {
       accessToken.value = tokens.accessToken;
       refreshToken.value = tokens.refreshToken;
     };
 
-    const setLogin = data => {
+    const setLogin = (data: LoginData) => {
       setTokens(data);
       user.value = data.user;
     };

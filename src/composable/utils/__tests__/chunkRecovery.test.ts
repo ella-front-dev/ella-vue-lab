@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from 'vue';
-import { createMemoryHistory, createRouter } from 'vue-router';
+import { createMemoryHistory, createRouter, type Router } from 'vue-router';
 import { RELOAD_GAP_MS, STORAGE_KEY, isChunkLoadError, recoverFromChunkError, resetChunkRecovery } from '../chunkRecovery';
 import { reportError, resetReporter, setNotifier, setSink } from '../errorReporter';
 import chunkRecovery from '@/plugins/chunkRecovery';
@@ -9,9 +9,17 @@ import chunkRecovery from '@/plugins/chunkRecovery';
 vi.mock('@/composable/utils/alertUtil', () => ({ showAlert: vi.fn() }));
 vi.mock('@/stores/useAlertStore', () => ({ default: () => ({ isShow: false }) }));
 
-const memoryStorage = (initial = {}) => {
-  const data = { ...initial };
-  return { getItem: k => data[k] ?? null, setItem: (k, v) => (data[k] = String(v)), data };
+type TestStorage = Pick<Storage, 'getItem' | 'setItem'> & { data?: Record<string, string> };
+
+const memoryStorage = (initial: Record<string, string> = {}) => {
+  const data: Record<string, string> = { ...initial };
+  return {
+    getItem: (k: string) => data[k] ?? null,
+    setItem: (k: string, v: unknown) => {
+      data[k] = String(v);
+    },
+    data,
+  };
 };
 const chunkError = () => new TypeError('Failed to fetch dynamically imported module: https://h/assets/Page-abc123.js');
 
@@ -40,14 +48,14 @@ describe('isChunkLoadError', () => {
 });
 
 describe('recoverFromChunkError', () => {
-  const setup = (storage = memoryStorage()) => ({ storage, reload: vi.fn(), notify: vi.fn() });
+  const setup = (storage: TestStorage = memoryStorage()) => ({ storage, reload: vi.fn(), notify: vi.fn() });
 
   it('이동 중 첫 실패는 이동하려던 주소로 새로고침하고 시각을 기록한다', () => {
     const p = setup();
     expect(recoverFromChunkError({ target: '/biz/home?tab=1', now: 1000, ...p })).toBe('reloaded');
     expect(p.reload).toHaveBeenCalledWith('/biz/home?tab=1');
     expect(p.notify).not.toHaveBeenCalled();
-    expect(p.storage.data[STORAGE_KEY]).toBe('1000');
+    expect(p.storage.data![STORAGE_KEY]).toBe('1000');
   });
   it('30초 안에 다시 실패하면 새로고침하지 않고 안내만 한다 (무한 반복 방지)', () => {
     const p = setup(memoryStorage({ [STORAGE_KEY]: '1000' }));
@@ -89,7 +97,7 @@ describe('recoverFromChunkError', () => {
     const p = setup();
     expect(recoverFromChunkError({ target: null, ...p })).toBe('notified');
     expect(p.reload).not.toHaveBeenCalled();
-    expect(p.storage.data[STORAGE_KEY]).toBeUndefined();
+    expect(p.storage.data![STORAGE_KEY]).toBeUndefined();
   });
   it('새로고침을 시작한 뒤 들어온 같은 실패는 무시한다 (안내가 깜빡이지 않게)', () => {
     const p = setup();
@@ -110,9 +118,11 @@ describe('plugins/chunkRecovery (실제 라우터)', () => {
         { path: '/broken', component: () => Promise.reject(new Error('다른 오류')) },
       ],
     });
-  const install = (router, deps) => {
-    const listeners = [];
-    vi.spyOn(window, 'addEventListener').mockImplementation((t, fn) => listeners.push([t, fn]));
+  const install = (router: Router, deps: { reload: () => void; notify: () => void; storage: TestStorage }) => {
+    const listeners: [string, unknown][] = [];
+    vi.spyOn(window, 'addEventListener').mockImplementation((t, fn) => {
+      listeners.push([t, fn]);
+    });
     createApp({ template: '<div />' }).use(chunkRecovery, { router, ...deps });
     vi.restoreAllMocks();
     return listeners;
@@ -137,14 +147,14 @@ describe('plugins/chunkRecovery (실제 라우터)', () => {
     const router = makeRouter();
     const deps = { reload: vi.fn(), notify: vi.fn(), storage: memoryStorage() };
     const listeners = install(router, deps);
-    listeners.find(([t]) => t === 'vite:preloadError')[1]();
+    (listeners.find(([t]) => t === 'vite:preloadError')![1] as () => void)();
     expect(deps.notify).toHaveBeenCalledTimes(1);
     expect(deps.reload).not.toHaveBeenCalled();
   });
 
   // 파일을 받는 중인 느린 화면. fail()로 청크 오류와 함께 끝낸다
   const slowRouter = () => {
-    let fail;
+    let fail: (() => void) | undefined;
     const router = createRouter({
       history: createMemoryHistory(),
       routes: [
@@ -152,7 +162,7 @@ describe('plugins/chunkRecovery (실제 라우터)', () => {
         { path: '/slow', component: () => new Promise((_, reject) => (fail = () => reject(chunkError()))) },
       ],
     });
-    return { router, fail: () => fail() };
+    return { router, fail: () => fail!() };
   };
   const tick = () => new Promise(r => setTimeout(r, 0));
 
@@ -162,7 +172,7 @@ describe('plugins/chunkRecovery (실제 라우터)', () => {
     const listeners = install(router, deps);
     const nav = router.push('/slow').catch(() => {});
     await tick(); // 가드를 지나 화면 파일을 받는 중
-    listeners.find(([t]) => t === 'vite:preloadError')[1]();
+    (listeners.find(([t]) => t === 'vite:preloadError')![1] as () => void)();
     expect(deps.reload).toHaveBeenCalledWith('/slow');
     fail();
     await nav;
@@ -176,7 +186,7 @@ describe('plugins/chunkRecovery (실제 라우터)', () => {
     router.push('/slow').catch(() => {});
     await tick();
     await router.push('/'); // /slow를 취소하고 성공
-    listeners.find(([t]) => t === 'vite:preloadError')[1]();
+    (listeners.find(([t]) => t === 'vite:preloadError')![1] as () => void)();
     expect(deps.reload).not.toHaveBeenCalled(); // 이동이 끝났으므로 안내만
     expect(deps.notify).toHaveBeenCalledTimes(1);
   });
@@ -185,7 +195,7 @@ describe('plugins/chunkRecovery (실제 라우터)', () => {
     const deps = { reload: vi.fn(), notify: vi.fn(), storage: memoryStorage() };
     const listeners = install(router, deps);
     await router.push('/');
-    listeners.find(([t]) => t === 'vite:preloadError')[1]();
+    (listeners.find(([t]) => t === 'vite:preloadError')![1] as () => void)();
     expect(deps.reload).not.toHaveBeenCalled();
     expect(deps.notify).toHaveBeenCalledTimes(1);
   });

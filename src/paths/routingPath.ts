@@ -8,7 +8,7 @@ const BIZ = `${SAMPLE}/biz`;
 const Path = {
   lab: {
     home: '/',
-    detail: slug => `/lab/${slug}`,
+    detail: (slug: string) => `/lab/${slug}`,
   },
   main: SAMPLE,
   auth: {
@@ -26,6 +26,6 @@ const Path = {
 };
 
 // 기업 화면(/samples/biz와 그 아래) 주소인지. 로그인 화면 선택(기업 화면은 로그인 전 기업 화면의 폼)과 권한 없음 처리가 같이 쓴다
-export const inBizSample = path => path === Path.biz.guest || path.startsWith(`${Path.biz.guest}/`);
+export const inBizSample = (path: string): boolean => path === Path.biz.guest || path.startsWith(`${Path.biz.guest}/`);
 
 export default Path;

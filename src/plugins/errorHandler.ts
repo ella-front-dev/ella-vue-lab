@@ -1,3 +1,4 @@
+import type { App } from 'vue';
 import { showAlert } from '@/composable/utils/alertUtil';
 import { reportError, setNotifier } from '@/composable/utils/errorReporter';
 import useAlertStore from '@/stores/useAlertStore';
@@ -7,7 +8,7 @@ const isDev = import.meta.env.MODE === 'dev';
 // 처리되지 않은 에러를 errorReporter 한곳으로 모은다
 // 개발 모드(MSW)에서는 안내 창 없이 콘솔에만 남기고, Vue 기본 출력을 대신하므로 원본 에러도 그대로 찍는다 (중복 제거·개수 제한에 가려지지 않게)
 export default {
-  install(app) {
+  install(app: App) {
     app.config.errorHandler = (err, _instance, info) => {
       if (isDev) console.error(`[vue] ${info}`, err);
       reportError(err, `vue:${info}`);

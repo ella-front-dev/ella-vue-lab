@@ -9,7 +9,7 @@ const auth = {
   systemStatus: '/v1/system/status',
 };
 
-Object.keys(auth).forEach(key => {
+(Object.keys(auth) as (keyof typeof auth)[]).forEach(key => {
   auth[key] = `${PREFIX}${auth[key]}`;
 });
 

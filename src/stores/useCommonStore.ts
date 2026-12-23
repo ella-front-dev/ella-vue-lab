@@ -6,7 +6,7 @@ const useCommonStore = defineStore('common', () => {
   const loadCount = ref(0);
   const isLoading = computed(() => loadCount.value > 0);
 
-  const setLoading = on => {
+  const setLoading = (on: boolean) => {
     if (on) loadCount.value += 1;
     else if (loadCount.value > 0) loadCount.value -= 1;
   };

@@ -1,4 +1,6 @@
 import { reactive, ref } from 'vue';
+import type { AxiosError } from 'axios';
+import type { ApiResponse, LoginData } from '@/types';
 import { useRoute, useRouter } from 'vue-router';
 import Path from '@/paths/routingPath';
 import useAuthStore from '@/stores/useAuthStore';
@@ -7,7 +9,7 @@ import { showAlert, showFail } from '@/composable/utils/alertUtil';
 import { resetCoachmarkClosed } from '@/features/biz-home/coachmark/coachmark';
 
 // 다른 사이트로 보내지 않도록 앱 안의 경로만 허용한다
-export const safeRedirect = value => (typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : Path.main);
+export const safeRedirect = (value: unknown): string => (typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : Path.main);
 
 // 개발 모드(MSW)에서만 테스트 계정을 미리 채운다. 운영 빌드에서는 조건이 false라 값이 번들에서 빠진다
 const prefill = import.meta.env.MODE === 'dev' && import.meta.env.VITE_USE_MSW !== 'N';
@@ -24,7 +26,7 @@ export const useLoginForm = () => {
   const form = reactive(prefill ? { userId: 'biz01', password: 'test1234' } : { userId: '', password: '' });
   const submitting = ref(false);
 
-  const finish = data => {
+  const finish = (data: LoginData) => {
     authStore.setLogin(data);
     resetCoachmarkClosed();
     const fromBiz = route.path.startsWith(Path.biz.guest);
@@ -33,7 +35,7 @@ export const useLoginForm = () => {
   };
 
   // 요청 한 번을 감싸 중복 제출을 막고 실패 안내를 한곳에서 한다
-  const run = async request => {
+  const run = async (request: () => Promise<ApiResponse<LoginData> | undefined>) => {
     if (submitting.value) return;
     submitting.value = true;
     try {
@@ -42,9 +44,9 @@ export const useLoginForm = () => {
         showFail(result);
         return;
       }
-      finish(result.data);
+      finish(result.data as LoginData);
     } catch (e) {
-      showFail(e.response?.data);
+      showFail((e as AxiosError<ApiResponse>).response?.data);
     } finally {
       submitting.value = false;
     }
@@ -58,7 +60,7 @@ export const useLoginForm = () => {
     await run(() => actionLogin({ ...form }));
   };
 
-  const onSocial = provider => run(() => actionSocialLogin({ provider }));
+  const onSocial = (provider: string) => run(() => actionSocialLogin({ provider }));
 
   return { form, submitting, onLogin, onSocial };
 };

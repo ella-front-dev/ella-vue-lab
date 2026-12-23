@@ -1,12 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import axios from 'axios';
-import { RETRY, isRetryable, parseRetryAfter, retryDelay, retryRequest, sleep } from '../retry';
+import axios, { type AxiosAdapter } from 'axios';
+import { RETRY, isRetryable, parseRetryAfter, retryDelay, retryRequest, sleep, type RetryConfig, type RetryError } from '../retry';
 
-const err = ({ method = 'get', status, code, headers, signal } = {}) => ({
-  code,
-  config: { method, signal },
-  response: status ? { status, headers: headers ?? {} } : undefined,
-});
+type ErrOptions = { method?: string; status?: number; code?: string; headers?: Record<string, string>; signal?: AbortSignal };
+
+// 재시도 판단에 쓰는 값만 채운 가짜 axios 오류
+const err = ({ method = 'get', status, code, headers, signal }: ErrOptions = {}) =>
+  ({
+    code,
+    config: { method, signal },
+    response: status ? { status, headers: headers ?? {} } : undefined,
+  }) as unknown as RetryError & { config: RetryConfig };
 const mid = () => 0.5; // jitter 0
 
 describe('isRetryable', () => {
@@ -113,15 +117,15 @@ describe('retryRequest', () => {
 
 // 실제 axios 인스턴스와 어댑터로: 재요청에서 retryCount가 유지되는지, 호출 횟수가 맞는지
 describe('axios 연동', () => {
-  const make = (responses, headers = {}) => {
+  const make = (responses: number[], headers: Record<string, string> = {}) => {
     let calls = 0;
     const instance = axios.create({
-      adapter: config => {
+      adapter: (config => {
         const status = responses[calls++];
         if (status === 200) return Promise.resolve({ status, data: { ok: true }, headers: {}, config, statusText: 'OK' });
         const response = { status, headers, data: {}, config, statusText: '' };
         return Promise.reject(new axios.AxiosError('fail', 'ERR_BAD_RESPONSE', config, null, response));
-      },
+      }) as AxiosAdapter,
     });
     instance.interceptors.response.use(r => r, e => (axios.isCancel(e) ? Promise.reject(e) : retryRequest(instance, e, { wait: async () => 'done' })));
     return { instance, calls: () => calls };
@@ -145,7 +149,9 @@ describe('axios 연동', () => {
 });
 
 describe('sleep', () => {
-  afterEach(() => vi.useRealTimers());
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('시간이 지나면 done', async () => {
     vi.useFakeTimers();

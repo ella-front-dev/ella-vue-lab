@@ -6,7 +6,7 @@ const job = {
   categories: '/v1/categories',
 };
 
-Object.keys(job).forEach(key => {
+(Object.keys(job) as (keyof typeof job)[]).forEach(key => {
   job[key] = `${PREFIX}${job[key]}`;
 });
 

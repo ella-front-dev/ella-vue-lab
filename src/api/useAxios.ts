@@ -1,4 +1,5 @@
-import axios from 'axios';
+import axios, { type AxiosError, type AxiosResponse, type InternalAxiosRequestConfig } from 'axios';
+import type { ApiResponse, HttpMethod } from '@/types';
 import useAuthStore from '@/stores/useAuthStore';
 import { showAlert } from '@/composable/utils/alertUtil';
 import API from '@/end-point/end-points';
@@ -24,7 +25,7 @@ instance.interceptors.request.use(config => {
 });
 
 // 재발급 요청이 동시에 여러 번 나가지 않게 하나를 공유한다
-let refreshing = null;
+let refreshing: Promise<void> | null = null;
 
 const refreshToken = async () => {
   const authStore = useAuthStore();
@@ -39,7 +40,7 @@ const refreshToken = async () => {
 };
 
 // 401이 동시에 여러 개 와도 알림·화면 이동은 한 번만
-let expiring = null;
+let expiring: Promise<void> | null = null;
 
 const expireSession = () => {
   expiring ??= (async () => {
@@ -53,8 +54,10 @@ const expireSession = () => {
 
 instance.interceptors.response.use(
   response => response,
-  async error => {
-    const { config, response } = error;
+  async (error: AxiosError<ApiResponse>) => {
+    // 재발급 뒤 다시 보낸 요청인지 표시한다
+    const { response } = error;
+    const config = error.config as InternalAxiosRequestConfig & { retried?: boolean };
     if (axios.isCancel(error)) return Promise.reject(error);
     // 401이 아니면 일시적인 문제(네트워크·429·502~504)만 GET에 한해 다시 시도한다
     if (response?.status !== 401) return retryRequest(instance, error);
@@ -78,10 +81,10 @@ instance.interceptors.response.use(
 
 export default {
   /**
-   * @param {{ url: string, method: 'GET'|'POST'|'PUT'|'DELETE', params?: object, signal?: AbortSignal }} options
    * GET·DELETE는 params를 쿼리로, POST·PUT은 본문으로 보낸다
+   * 응답 본문은 { code, msg, data } (T는 data의 타입)
    */
-  call({ url, method, params, signal }) {
+  call<T = unknown>({ url, method, params, signal }: { url: string; method: HttpMethod; params?: object; signal?: AbortSignal }): Promise<AxiosResponse<ApiResponse<T>>> {
     const m = method.toUpperCase();
     if (m === 'GET' || m === 'DELETE') {
       return instance.request({ url, method: m, params, signal });
