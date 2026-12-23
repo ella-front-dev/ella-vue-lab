@@ -41,6 +41,7 @@
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `common` 로고만, `none` 헤더·푸터 없음)
 - 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`
 - 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
+- **화면 디자인 기준**: 여백·색·글자 위계는 `docs/design-rules.md`를 따른다
 - **기반 기능** (새로 만들기 전에 먼저 확인, 상세와 레시피는 `docs/foundation.md`)
   - 공통 컴포넌트 `src/ds/`(ella-ds에 아직 없는 탭·말풍선·캐러셀 등): 밖(`@/`·pinia·router·axios)을 import하지 않고, 화면은 `@ds`로만 쓴다(import 경계만 lint가 막음). 값은 `--ds-*` 토큰, 클래스는 `ds-` 접두사(이 둘은 지침)
   - API 재시도 `src/api/retry.js`: `useAxios.call()`을 거치면 GET만 자동 재시도(최대 2회). POST 등은 하지 않음

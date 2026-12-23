@@ -10,7 +10,7 @@
 
     <div class="biz-company-consultant">
       <template v-if="consultant">
-        <eds-badge variant="info">담당 컨설턴트</eds-badge>
+        <eds-badge class="biz-badge-accent">담당 컨설턴트</eds-badge>
         <p class="txt-14">{{ consultant.name }}</p>
         <p v-if="consultant.phone" class="txt-14">{{ consultant.phone }}</p>
       </template>

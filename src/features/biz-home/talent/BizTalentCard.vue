@@ -7,7 +7,7 @@
     <ul v-if="talents.length" class="biz-talent-list">
       <li v-for="talent in talents" :key="talent.id">
         <div class="biz-talent-item">
-          <eds-badge variant="info" class="biz-talent-flag">추천</eds-badge>
+          <eds-badge class="biz-talent-flag biz-badge-accent">추천</eds-badge>
           <span class="txt-13">{{ talent.name }} {{ talent.sexAge }}</span>
           <strong class="talent-tit title-14">{{ talent.title }}</strong>
           <span class="talent-row txt-12 text-gray-600">
