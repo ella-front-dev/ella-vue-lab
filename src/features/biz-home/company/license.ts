@@ -1,27 +1,33 @@
 // 영업허가증 상태 → 배너 (명세 §4)
 import { LICENSE, TEXT_LIMIT } from '@/features/biz-home/shared/config';
 import { BANNER_MSG } from '@/features/biz-home/shared/messages';
-import { TARGET } from '@/features/biz-home/shared/targets';
+import { TARGET, type Target } from '@/features/biz-home/shared/targets';
 import { truncate } from '@/features/biz-home/shared/text';
+import type { LicenseInfo, LicenseStatus } from '@/types';
 
-/**
- * @typedef {Object} LicenseInfo
- * @property {'REQUESTED'|'PENDING'|'REJECTED'|'APPROVED'|'CANCELED'|'NOT_TARGET'} status
- * @property {string} [reason] 거절·취소 사유
- */
+// 영업허가증(LicenseInfo) 타입은 src/types에 있다. 기존 import 경로도 쓸 수 있게 다시 내보낸다
+export type { LicenseInfo };
+
+export interface LicenseBanner {
+  key: 'license';
+  status: LicenseStatus;
+  tag: string;
+  title: string;
+  desc?: string;
+  descFull?: string;
+  button?: { label: string; disabled: boolean; target: Target; newWindow: boolean };
+}
 
 // 사유를 보여 주는 상태
-const WITH_REASON = ['REJECTED', 'CANCELED'];
+const WITH_REASON: LicenseStatus[] = ['REJECTED', 'CANCELED'];
 
 /**
- * @param {LicenseInfo|null} license
- * @returns {{ key: 'license', status: string, tag: string, title: string, desc?: string, descFull?: string,
- *   button?: { label: string, disabled: boolean, target: string, newWindow: boolean } } | null}
- *   등록 대상이 아니거나 이력이 없으면 null
+ * 등록 대상이 아니거나 이력이 없으면 null
  */
-export const getLicenseBanner = license => {
-  const text = BANNER_MSG.license[license?.status];
-  if (!text) return null;
+export const getLicenseBanner = (license: LicenseInfo | null | undefined): LicenseBanner | null => {
+  // 상태별 문구가 없으면(NOT_TARGET·모르는 값) 배너 없음. tag·button 키는 상태 이름과 겹치지 않는다
+  const text = BANNER_MSG.license[license?.status as Exclude<LicenseStatus, 'NOT_TARGET'>] as { title: string; desc?: string } | undefined;
+  if (!text || !license) return null;
 
   const { status } = license;
   const reason = WITH_REASON.includes(status) ? (license.reason ?? '') : null;

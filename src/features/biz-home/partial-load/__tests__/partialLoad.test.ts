@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { dataOf, firstFailure } from '../partialLoad';
 
-const ok = data => ({ status: 'fulfilled', value: { code: '0000', data } });
-const fail = (code, message) => ({ status: 'fulfilled', value: { code, message } });
-const reject = data => ({ status: 'rejected', reason: { response: { data } } });
+import type { ApiResponse } from '@/types';
+
+type Settled = PromiseSettledResult<ApiResponse | undefined>;
+
+const ok = (data: unknown): Settled => ({ status: 'fulfilled', value: { code: '0000', data } });
+// 실패 응답에 msg 대신 message가 와도 그대로 돌려주는지 본다
+const fail = (code: string, message: string): Settled => ({ status: 'fulfilled', value: { code, message } as ApiResponse });
+const reject = (data: unknown): Settled => ({ status: 'rejected', reason: { response: { data } } });
 
 describe('부분 실패 처리', () => {
   it('성공 코드면 data, 실패 코드·거절·빈 응답이면 null', () => {

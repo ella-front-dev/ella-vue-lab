@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { buildTodos } from '../todo';
+import type { Job } from '@/types';
+import { buildTodos, type TodoItem } from '../todo';
 import { daysAgo, daysLater, makeJob, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
 
-const valueOf = (items, key) => items.find(item => item.key === key);
-const depositJob = (dueAt, overrides = {}) =>
+const valueOf = (items: TodoItem[], key: string) => items.find(item => item.key === key)!;
+const depositJob = (dueAt: string, overrides: Partial<Job> = {}) =>
   makeJob({ status: 'WAIT', payStatus: 'AWAITING_DEPOSIT', deposit: { amount: 1000, bank: 'b', account: 'a', holder: 'h', dueAt }, ...overrides });
 
 describe('오늘 할 일', () => {

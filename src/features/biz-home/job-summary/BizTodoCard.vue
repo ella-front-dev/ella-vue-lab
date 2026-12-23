@@ -24,7 +24,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { RouterLink } from 'vue-router';
 import { hasTarget, targetAttrs } from '@/features/biz-home/shared/targets';
 

@@ -15,8 +15,8 @@ describe('글자·날짜 도구', () => {
   });
 
   it('시간대 표시가 있는 값은 그 시간대로 읽는다', () => {
-    expect(toDate('2026-10-15T01:00:00Z').getTime()).toBe(Date.UTC(2026, 9, 15, 1, 0, 0));
-    expect(toDate('2026-10-15T10:00:00+09:00').getTime()).toBe(Date.UTC(2026, 9, 15, 1, 0, 0));
+    expect(toDate('2026-10-15T01:00:00Z')!.getTime()).toBe(Date.UTC(2026, 9, 15, 1, 0, 0));
+    expect(toDate('2026-10-15T10:00:00+09:00')!.getTime()).toBe(Date.UTC(2026, 9, 15, 1, 0, 0));
   });
 
   it('시간대 표시가 없으면 브라우저 기준 시각', () => {

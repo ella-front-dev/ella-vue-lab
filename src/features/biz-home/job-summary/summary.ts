@@ -1,19 +1,23 @@
 // 일자리·지원자 현황과 보유 상품 집계 (명세 §11)
 import { isIngJob, isPassInUse } from '@/features/biz-home/shared/rules';
-import { TARGET } from '@/features/biz-home/shared/targets';
+import { TARGET, type Target } from '@/features/biz-home/shared/targets';
+import type { Coupon, Job, Pass } from '@/types';
 
-const sum = (list, pick) => list.reduce((total, item) => total + (pick(item) ?? 0), 0);
+export interface SummaryItem {
+  key: string;
+  label: string;
+  value: number;
+  target: Target;
+}
 
-/**
- * @param {{ jobs: import('@/features/biz-home/shared/rules').Job[], passes: import('@/features/biz-home/shared/rules').Pass[],
- *   coupons: { usable: boolean }[] }} data
- * @param {Date} now
- * @returns {{ stats: { key: string, label: string, value: number, target: string }[],
- *   products: { key: string, label: string, value: number, target: string }[] }}
- */
-export const buildSummary = ({ jobs, passes, coupons }, now) => {
+const sum = <T>(list: T[], pick: (item: T) => number | undefined) => list.reduce((total, item) => total + (pick(item) ?? 0), 0);
+
+export const buildSummary = (
+  { jobs, passes, coupons }: { jobs: Job[]; passes: Pass[]; coupons: Pick<Coupon, 'usable'>[] },
+  now: Date,
+): { stats: SummaryItem[]; products: SummaryItem[] } => {
   const ingJobs = jobs.filter(job => isIngJob(job, now));
-  const passRemain = kind => sum(passes.filter(p => p.kind === kind && isPassInUse(p, now)), p => p.remain);
+  const passRemain = (kind: Pass['kind']) => sum(passes.filter(p => p.kind === kind && isPassInUse(p, now)), p => p.remain);
 
   return {
     stats: [

@@ -26,13 +26,15 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { mdiBriefcaseOutline, mdiMapMarkerOutline } from '@mdi/js';
 import { EdsBadge } from '@ella-ds/vue';
+import type { PropType } from 'vue';
 import AppIcon from '@/components/common/AppIcon.vue';
+import type { TalentModel } from './talent';
 
 defineProps({
-  // pickTalents 결과: [{ id, name, sexAge, title, area, career, jobs }]
-  talents: { type: Array, default: () => [] },
+  // pickTalents 결과
+  talents: { type: Array as PropType<TalentModel[]>, default: () => [] },
 });
 </script>

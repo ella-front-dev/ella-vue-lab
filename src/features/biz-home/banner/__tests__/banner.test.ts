@@ -9,7 +9,7 @@ describe('배너 노출 엔진', () => {
       coupons: [{ name: '할인 쿠폰', usable: true, isFirstPurchase: false }],
     });
     expect(listEligibleBanners(ctx, NOW)).toEqual(['license', 'coupon']);
-    expect(selectBanner(ctx, NOW, fixedRandom(0.99)).key).toBe('license');
+    expect(selectBanner(ctx, NOW, fixedRandom(0.99))!.key).toBe('license');
   });
 
   it('B2 영업허가증 대상 아님 + 다른 조건 없음 → null', () => {
@@ -24,10 +24,10 @@ describe('배너 노출 엔진', () => {
         { registeredAt: daysAgo(3), dueAt: `${daysLater(2)} 23:59`, amount: 50000 },
       ],
     });
-    const banner = selectBanner(ctx, NOW, fixedRandom(0));
+    const banner = selectBanner(ctx, NOW, fixedRandom(0))!;
     expect(banner.key).toBe('deposit');
     expect(banner.desc).toContain('50,000원');
-    expect(banner.button.newWindow).toBe(true);
+    expect(banner.button!.newWindow).toBe(true);
   });
 
   it('B3-1 기한 남은 결제 대기가 여러 건 → 가장 최근 등록', () => {
@@ -37,7 +37,7 @@ describe('배너 노출 엔진', () => {
         { registeredAt: daysAgo(1), dueAt: `${daysLater(4)} 23:59`, amount: 70000 },
       ],
     });
-    expect(selectBanner(ctx, NOW, fixedRandom(0)).desc).toContain('70,000원');
+    expect(selectBanner(ctx, NOW, fixedRandom(0))!.desc).toContain('70,000원');
   });
 
   it('B3-2 입금 기한이 날짜만 있으면 그날 끝까지 대상', () => {
@@ -103,17 +103,17 @@ describe('배너 노출 엔진', () => {
       unreadApplicants: 2,
     });
     expect(listEligibleBanners(ctx, NOW)).toEqual(['promotion', 'coupon', 'unreadApplicant']);
-    expect(selectBanner(ctx, NOW, fixedRandom(0.99)).key).toBe('unreadApplicant');
+    expect(selectBanner(ctx, NOW, fixedRandom(0.99))!.key).toBe('unreadApplicant');
   });
 
   it('프로모션 배너는 이름·설명 30자 말줄임, 적용 상품 중 맨 위로 이동', () => {
     const ctx = makeContext({
       promotions: [{ name: '가'.repeat(31), desc: '나'.repeat(30), productIds: ['P1', 'P2'] }],
     });
-    const banner = selectBanner(ctx, NOW, fixedRandom(0));
+    const banner = selectBanner(ctx, NOW, fixedRandom(0))!;
     expect(banner.title).toBe(`${'가'.repeat(30)}…`);
     expect(banner.desc).toBe('나'.repeat(30));
-    expect(banner.button.focus).toBe('P1');
+    expect(banner.button!.focus).toBe('P1');
   });
 });
 

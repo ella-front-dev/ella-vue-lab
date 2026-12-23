@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import type { Resume } from '@/types';
 import { formatCareer, maskName, pickTalents } from '../talent';
 import { fixedRandom, makeJob } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const SEOUL = { big: '서울', mid: '강남구' };
 const company = { area: SEOUL };
 
-const makeResume = (i, overrides = {}) => ({
+const makeResume = (i: number, overrides: Partial<Resume> = {}): Resume => ({
   id: `r${i}`,
   name: '홍길동',
   gender: 'M',

@@ -1,14 +1,12 @@
 // 코치마크 (명세 §9). 처음 로그인한 뒤부터 첫 공고 등록 후 1주일까지 보여 준다
 import { COACHMARK } from '@/features/biz-home/shared/config';
-import { addDays, daysBetween } from '@/features/biz-home/shared/text';
+import { addDays, daysBetween, type DateInput } from '@/features/biz-home/shared/text';
 
 /**
- * @param {Date|string|null} firstJobRegisteredAt 첫 공고 등록 일시 (없으면 null)
- * @param {boolean} dontShowCookie "다시 보지 않기" 쿠키가 있는지
- * @param {Date} now
- * @returns {boolean}
+ * @param firstJobRegisteredAt 첫 공고 등록 일시 (없으면 null)
+ * @param dontShowCookie "다시 보지 않기" 쿠키가 있는지
  */
-export const shouldShowCoachmark = (firstJobRegisteredAt, dontShowCookie, now) => {
+export const shouldShowCoachmark = (firstJobRegisteredAt: DateInput, dontShowCookie: boolean, now: Date): boolean => {
   if (dontShowCookie) return false;
   if (!firstJobRegisteredAt) return true;
   // 등록일을 읽을 수 없으면 보여 주지 않는다
@@ -19,11 +17,9 @@ export const shouldShowCoachmark = (firstJobRegisteredAt, dontShowCookie, now) =
 /**
  * "다시 보지 않기" 쿠키 만료일: 보여 주는 기간이 끝나는 날 (⚠️ 가정)
  * 첫 공고가 아직 없으면 끝나는 날을 알 수 없어 기준 기간만큼 둔다
- * @param {Date|string|null} firstJobRegisteredAt
- * @param {Date} now
- * @returns {Date}
+ * 등록일을 읽을 수 없으면 null
  */
-export const coachmarkCookieExpires = (firstJobRegisteredAt, now) =>
+export const coachmarkCookieExpires = (firstJobRegisteredAt: DateInput, now: Date): Date | null =>
   firstJobRegisteredAt
     ? addDays(firstJobRegisteredAt, COACHMARK.showDaysAfterFirstJob + 1)
     : addDays(now, COACHMARK.cookieDaysWithoutJob);
@@ -34,7 +30,7 @@ const CLOSED = 'biz_coachmark_closed';
 
 export const hasDontShowCookie = () => document.cookie.split('; ').some(c => c.startsWith(`${COOKIE}=`));
 
-export const saveDontShowCookie = expires => {
+export const saveDontShowCookie = (expires: Date) => {
   document.cookie = `${COOKIE}=1; expires=${expires.toUTCString()}; path=/; SameSite=Lax`;
 };
 

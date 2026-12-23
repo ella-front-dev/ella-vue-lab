@@ -10,7 +10,7 @@
   </eds-dialog>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue';
 import { EdsButton, EdsCheckbox, EdsDialog } from '@ella-ds/vue';
 import { COACHMARK_MSG } from '@/features/biz-home/shared/messages';

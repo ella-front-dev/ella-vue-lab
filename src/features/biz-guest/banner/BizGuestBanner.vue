@@ -18,11 +18,18 @@
   </ds-carousel>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue';
 import { DsCarousel } from '@ds';
 
+export interface GuestBannerItem {
+  key: string;
+  tone: string;
+  title: string;
+  text: string;
+}
+
 defineProps({
-  // [{ key, tone, title, text }]
-  items: { type: Array, default: () => [] },
+  items: { type: Array as PropType<GuestBannerItem[]>, default: () => [] },
 });
 </script>

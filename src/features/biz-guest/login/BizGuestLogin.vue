@@ -17,7 +17,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { EdsButton, EdsInput } from '@ella-ds/vue';
 import { SOCIAL_LOGINS } from '@/features/biz-guest/content';
 import { useLoginForm } from '@/composable/utils/useLoginForm';

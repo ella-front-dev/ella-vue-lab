@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { buildSummary } from '../summary';
+import { buildSummary, type SummaryItem } from '../summary';
 import { daysAgo, daysLater, makeJob, makePass, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
 
-const valueOf = (list, key) => list.find(item => item.key === key).value;
+const valueOf = (list: SummaryItem[], key: string) => list.find(item => item.key === key)!.value;
 
 describe('현황·보유 상품 집계', () => {
   it('진행 중 공고만 세고, 지원자·미열람은 진행 중 공고의 합계', () => {

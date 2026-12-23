@@ -13,18 +13,20 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue';
 import { RouterLink } from 'vue-router';
 import { mdiFileAccountOutline, mdiTicketConfirmationOutline, mdiTicketPercentOutline } from '@mdi/js';
 import AppIcon from '@/components/common/AppIcon.vue';
 import { hasTarget, targetAttrs } from '@/features/biz-home/shared/targets';
+import type { SummaryItem } from '@/features/biz-home/job-summary/summary';
 
 defineProps({
-  // buildSummary().products: [{ key, label, value, target }]
-  products: { type: Array, default: () => [] },
+  // buildSummary().products
+  products: { type: Array as PropType<SummaryItem[]>, default: () => [] },
 });
 
-const ICONS = {
+const ICONS: Record<string, string> = {
   jobPass: mdiTicketConfirmationOutline,
   resumePass: mdiFileAccountOutline,
   coupon: mdiTicketPercentOutline,

@@ -1,37 +1,30 @@
 // 최근 진행한 일자리 (명세 §5)
 import { RECENT_JOB } from '@/features/biz-home/shared/config';
 import { RECENT_JOB_MSG } from '@/features/biz-home/shared/messages';
-import { TARGET } from '@/features/biz-home/shared/targets';
-import { formatDate, isWithinDaysAgo, timeOf } from '@/features/biz-home/shared/text';
+import { TARGET, type Target } from '@/features/biz-home/shared/targets';
+import { formatDate, isWithinDaysAgo, timeOf, type DateInput } from '@/features/biz-home/shared/text';
+import type { Draft, Job } from '@/types';
 
-/**
- * @typedef {Object} Draft 임시저장 공고
- * @property {number} draftId
- * @property {string} title
- * @property {string} savedAt 저장 일시
- */
+// 임시저장 공고(Draft) 타입은 src/types에 있다
 
-/**
- * @typedef {Object} RecentJobModel
- * @property {'RECENT'|'NO_RECENT'|'NONE'} case
- * @property {{ id: number, title: string, no: number, period: string, isDraft: boolean }} [job]
- * @property {string} [message] 후보가 없을 때 안내 문구
- * @property {{ label: string, target: string }} button
- */
+export interface RecentJobModel {
+  case: 'RECENT' | 'NO_RECENT' | 'NONE';
+  job?: { id: number; title: string; no: number; period: string; isDraft: boolean };
+  /** 후보가 없을 때 안내 문구 */
+  message?: string;
+  button: { label: string; target: Target };
+}
 
 const REGIST_BUTTON = { label: RECENT_JOB_MSG.regist, target: TARGET.JOB_REGIST };
 
-const within = (value, now) => isWithinDaysAgo(value, now, RECENT_JOB.withinDays);
+const within = (value: DateInput, now: Date) => isWithinDaysAgo(value, now, RECENT_JOB.withinDays);
 
 /**
  * 후보: 기준 기간 안에 게재한 공고 + 저장한 임시저장 공고
  * 기준 일시가 늦은 것, 같으면 번호가 큰 것을 고른다
- * @param {import('@/features/biz-home/shared/rules').Job[]} jobs 내 공고 전체
- * @param {Draft[]} drafts
- * @param {Date} now
- * @returns {RecentJobModel}
+ * @param jobs 내 공고 전체
  */
-export const selectRecentJob = (jobs, drafts, now) => {
+export const selectRecentJob = (jobs: Job[], drafts: Draft[], now: Date): RecentJobModel => {
   const candidates = [
     ...jobs
       .filter(job => job.postedAt && within(job.postedAt, now))
@@ -50,7 +43,7 @@ export const selectRecentJob = (jobs, drafts, now) => {
   ];
 
   if (!candidates.length) {
-    const result = jobs.length ? 'NO_RECENT' : 'NONE';
+    const result = jobs.length ? ('NO_RECENT' as const) : ('NONE' as const);
     return { case: result, message: RECENT_JOB_MSG[result], button: REGIST_BUTTON };
   }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildJobTabs, getWaitCase } from '../jobTabs';
+import { buildJobTabs, getWaitCase, type WaitButton } from '../jobTabs';
 import { daysAgo, daysLater, makeJob } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const deposit = { amount: 50000, bank: '샘플은행', account: '000-0000-0000', holder: '샘플 기업', dueAt: daysLater(3) };
@@ -9,8 +9,8 @@ describe('대기 중 공고', () => {
     const job = makeJob({ status: 'WAIT', productType: 'PAID', payStatus: 'PAID', reserved: true, reservedDate: '2026-10-20' });
     expect(getWaitCase(job)).toBe('RESERVED');
     const item = buildJobTabs([], [job]).wait.items[0];
-    expect(item.button.action).toBe('PUBLISH_NOW');
-    expect(item.button.confirm).toBe('2026-10-20에 게재하기로 예약해 둔 일자리예요. 지금 바로 게재할까요?');
+    expect(item.button!.action).toBe('PUBLISH_NOW');
+    expect((item.button as Extract<WaitButton, { action: 'PUBLISH_NOW' }>).confirm).toBe('2026-10-20에 게재하기로 예약해 둔 일자리예요. 지금 바로 게재할까요?');
   });
 
   it('W2 무료 + 검수 전 → FREE_BEFORE_REVIEW', () => {
@@ -20,7 +20,7 @@ describe('대기 중 공고', () => {
   it('W3 무료 + 검수 후 → FREE_AFTER_REVIEW, 누르면 알림', () => {
     const job = makeJob({ status: 'WAIT', productType: 'FREE', reviewStatus: 'AFTER' });
     expect(getWaitCase(job)).toBe('FREE_AFTER_REVIEW');
-    expect(buildJobTabs([], [job]).wait.items[0].button.action).toBe('ALERT');
+    expect(buildJobTabs([], [job]).wait.items[0].button!.action).toBe('ALERT');
   });
 
   it('W4 입금 대기 → AWAITING_DEPOSIT, 입금 정보 포함, 버튼 없음', () => {
@@ -33,7 +33,7 @@ describe('대기 중 공고', () => {
 
   it('W5 대기 중 1건 → 등록 유도 영역 노출', () => {
     const tab = buildJobTabs([], [makeJob({ status: 'WAIT' })]).wait;
-    expect(tab.registGuide.text).toBe('+ 새 일자리를 올리고 함께할 사람을 찾아보세요');
+    expect(tab.registGuide!.text).toBe('+ 새 일자리를 올리고 함께할 사람을 찾아보세요');
   });
 });
 

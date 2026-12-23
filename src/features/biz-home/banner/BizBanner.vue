@@ -21,15 +21,17 @@
   </ds-carousel>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue';
 import { useRouter } from 'vue-router';
 import { EdsButton } from '@ella-ds/vue';
 import { DsCarousel, DsTooltip } from '@ds';
 import { goTarget, hasTarget } from '@/features/biz-home/shared/targets';
+import type { BannerModel } from './banner';
 
 defineProps({
-  // listBanners 결과: [{ key, tag, title, desc?, button? }]
-  banners: { type: Array, required: true },
+  // listBanners 결과
+  banners: { type: Array as PropType<BannerModel[]>, required: true },
 });
 
 const router = useRouter();

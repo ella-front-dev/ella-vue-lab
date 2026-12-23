@@ -16,12 +16,19 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue';
+
+export interface BoardItem {
+  id: number;
+  text: string;
+  date?: string;
+}
+
 defineProps({
   title: { type: String, required: true },
   // notice: 글머리 점 + 날짜, faq: Q 표시
-  type: { type: String, default: 'notice' },
-  // [{ id, text, date? }]
-  items: { type: Array, default: () => [] },
+  type: { type: String as PropType<'notice' | 'faq'>, default: 'notice' },
+  items: { type: Array as PropType<BoardItem[]>, default: () => [] },
 });
 </script>
