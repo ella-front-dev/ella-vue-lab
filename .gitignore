@@ -8,18 +8,23 @@
 *.pem
 
 # 앱의 더미 env는 커밋한다 (xxx·localhost만).
-# 실제 값은 .env.local / .env.*.local에만 둔다 (계속 무시됨)
-!apps/*/.env
-!apps/*/.env.dev
-!apps/*/.env.stg
-!apps/*/.env.prd
+# 실제 값은 .env.local / .env.*.local에만 둔다 (아래 *.local로 계속 무시됨)
+!/.env
+!/.env.dev
+!/.env.stg
+!/.env.prd
+*.local
 
 # 비공개 참고 자료 (로컬 전용)
 _doc/
 
 node_modules/
+dist*/
 .DS_Store
 ._doc
+
+# ella-ds 로컬 tarball (pack:local)
+.ds-packs/
 
 # 프로젝트별 금지어 목록 (공개하면 안 되는 정보 자체이므로 커밋하지 않는다)
 .claude/forbidden-terms.local.txt

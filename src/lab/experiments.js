@@ -132,7 +132,7 @@ export const experiments = [
     result: '서버 없이 로그인·공고·기업 홈 화면을 상황별로 확인할 수 있다. 운영 빌드는 조건이 false가 되어 src/mocks/가 포함되지 않는다.',
     date: '2026-10-15',
     demo: {
-      text: '개발 서버에서 기업 회원 테스트 계정으로 로그인한 뒤, 콘솔에서 __mock.bizCase(...)를 바꿔 가며 기업 홈 배너가 달라지는지 본다. 계정은 apps/front/CLAUDE.md 참고.',
+      text: '개발 서버에서 기업 회원 테스트 계정으로 로그인한 뒤, 콘솔에서 __mock.bizCase(...)를 바꿔 가며 기업 홈 배너가 달라지는지 본다. 계정은 CLAUDE.md 참고.',
       to: Path.biz.home,
       label: '기업 홈 열기',
     },

@@ -1,12 +1,14 @@
 # ella-vue-lab
 
-[무엇을 하는 프로젝트인지 한두 줄]
+Vue 연습장(Vue Lab). 직접 겪은 시행착오를 실험 기록으로 남기고, 채용 서비스 샘플 화면(공고 목록·상세·등록·수정·삭제, 로그인, 기업 홈)으로 확인한다. 백엔드 없이 MSW로 API를 흉내 낸다.
 
 ## 빠른 시작
 ```bash
-[설치 명령]
-[개발 서버 실행 명령]
+npm ci
+npm run dev    # http://localhost:8080
 ```
+
+테스트 계정과 자세한 내용은 [CLAUDE.md](CLAUDE.md). 공통 기반 기능(공통 컴포넌트 경계, API 재시도, 에러 보고, 청크 로드 복구)과 새로 만들 때의 순서는 [docs/foundation.md](docs/foundation.md).
 
 ## Claude Code
 이 저장소에는 Claude Code 하네스(규칙, 권한, 훅, 리뷰어)가 들어 있습니다.

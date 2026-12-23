@@ -1,8 +1,0 @@
-node_modules/
-dist*/
-*.local
-.env.local
-.env.*.local
-
-# ella-ds 로컬 tarball (pack:local)
-.ds-packs/

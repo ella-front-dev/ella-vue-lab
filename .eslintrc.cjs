@@ -1,5 +1,7 @@
 module.exports = {
   root: true,
+  // 하네스 템플릿 스크립트는 앱 코드가 아니라 검사하지 않는다
+  ignorePatterns: ['scripts/', 'templates/'],
   env: {
     browser: true,
     es2022: true,
