@@ -58,7 +58,7 @@
   padding: 4px 12px;
   color: var(--eds-color-text-link);
   border: 1px solid var(--biz-tint-line);
-  border-radius: var(--radius-round);
+  border-radius: var(--eds-radius-badge);
   background: var(--biz-tint);
 }
 
@@ -75,7 +75,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--cool-gray-500);
+  background: var(--eds-color-text-secondary);
 }
 
 .biz-home-more-wrap {
@@ -181,7 +181,7 @@ a.biz-todo-item:focus-visible,
   padding: 2px 8px;
   font-weight: 700;
   color: var(--eds-color-feedback-danger-text);
-  border-radius: var(--radius-round);
+  border-radius: var(--eds-radius-badge);
   background: var(--eds-color-feedback-danger-bg);
 }
 
@@ -485,7 +485,7 @@ a.biz-status-tit:hover {
   content: 'Q';
   margin-right: 8px;
   font-weight: 700;
-  color: var(--primary-blue-900);
+  color: var(--eds-color-text-link);
 }
 
 /* 태블릿: 두 열을 위아래로 (모바일과 같은 순서: 회사 정보가 맨 위) */

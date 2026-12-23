@@ -62,6 +62,7 @@
             v-else-if="item.button && (item.button.action !== 'NAVIGATE' || hasTarget(item.button.target))"
             variant="secondary"
             size="sm"
+            :loading="busy"
             @click="onWaitButton(item)"
           >
             {{ item.button.label }}
@@ -107,6 +108,8 @@ const emit = defineEmits(['changed']);
 const TABS = ['ing', 'wait'];
 const router = useRouter();
 const active = ref('ing');
+// 즉시 게재처럼 API를 부르는 동안 버튼을 불러오는 중으로
+const busy = ref(false);
 // 입금 안내 대화상자에 보여 줄 줄 (jobTabs의 item.deposit: [제목, 금액, 계좌]). null이면 닫힘
 const depositLines = ref(null);
 const current = computed(() => props.tabs[active.value]);

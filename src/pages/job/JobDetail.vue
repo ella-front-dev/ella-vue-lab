@@ -1,13 +1,13 @@
 <template>
   <section class="ly-contents job-detail-page">
     <div class="cont-block-inner">
-      <template v-if="job">
+      <article v-if="job" class="job-card">
         <p class="job-category">{{ job.categoryName }}</p>
-        <h1>{{ job.title }}</h1>
+        <h1 class="job-page-title">{{ job.title }}</h1>
         <p class="meta">등록 {{ job.createdAt }} · 마감 {{ job.closeDate }} · 조회 {{ job.viewCount }}</p>
         <div class="description">{{ job.description }}</div>
-      </template>
-      <p v-else-if="loaded" class="list-empty">공고를 불러오지 못했어요.</p>
+      </article>
+      <p v-else-if="loaded" class="list-empty job-card">공고를 불러오지 못했어요.</p>
 
       <div class="actions">
         <router-link :to="Path.job.list" :class="buttonClassName({ variant: 'secondary' })">목록으로</router-link>

@@ -1,9 +1,9 @@
 <template>
   <section class="ly-contents job-regist-page">
     <div class="cont-block-inner">
-      <h1>{{ jobId ? '채용 공고 수정' : '채용 공고 등록' }}</h1>
+      <h1 class="job-page-title">{{ jobId ? '채용 공고 수정' : '채용 공고 등록' }}</h1>
 
-      <eds-form class="job-regist-form" @submit.prevent="onSubmit">
+      <eds-form class="job-regist-form job-card" @submit.prevent="onSubmit">
         <eds-input
           v-model="form.title"
           label="제목"

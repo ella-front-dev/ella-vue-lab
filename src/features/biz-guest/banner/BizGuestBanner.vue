@@ -3,8 +3,8 @@
     <template #default="{ item }">
       <div class="biz-guest-banner-slide" :class="`biz-guest-banner-tone-${item.tone}`">
         <div class="biz-guest-banner-text">
-          <p class="title-20">{{ item.title }}</p>
-          <p class="txt-14">{{ item.text }}</p>
+          <p class="biz-guest-banner-title">{{ item.title }}</p>
+          <p class="biz-guest-banner-desc">{{ item.text }}</p>
         </div>
         <!-- 자리 표시용 그림. 실제 이미지가 생기면 바꾼다 -->
         <svg class="biz-guest-banner-art" viewBox="0 0 120 120" aria-hidden="true" focusable="false">

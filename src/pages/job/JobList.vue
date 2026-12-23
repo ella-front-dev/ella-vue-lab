@@ -1,9 +1,9 @@
 <template>
   <section class="ly-contents job-list-page">
     <div class="cont-block-inner">
-      <h1>채용 공고</h1>
+      <h1 class="job-page-title">채용 공고</h1>
 
-      <eds-form class="search" @submit.prevent="search">
+      <eds-form class="search job-card" @submit.prevent="search">
         <div class="search-category">
           <eds-select v-model="query.categoryCode" :options="categoryOptions" label="분야" hide-label />
         </div>
@@ -19,22 +19,24 @@
         <eds-button type="submit" variant="primary">검색</eds-button>
       </eds-form>
 
-      <div class="list-head">
-        <p class="total">전체 {{ totalCount }}건</p>
-      </div>
+      <div class="job-card job-list-card">
+        <div class="list-head">
+          <p class="total">전체 {{ totalCount }}건</p>
+        </div>
 
-      <eds-list v-if="list.length" divided>
-        <eds-list-item
-          v-for="job in list"
-          :key="job.jobId"
-          :href="detailHref(job.jobId)"
-          :subtitle="`${job.categoryName} · 마감 ${job.closeDate} · 조회 ${job.viewCount}`"
-          @click="onItemClick($event, job.jobId)"
-        >
-          {{ job.title }}
-        </eds-list-item>
-      </eds-list>
-      <p v-else-if="loaded" class="list-empty">등록된 공고가 없어요.</p>
+        <eds-list v-if="list.length" divided>
+          <eds-list-item
+            v-for="job in list"
+            :key="job.jobId"
+            :href="detailHref(job.jobId)"
+            :subtitle="`${job.categoryName} · 마감 ${job.closeDate} · 조회 ${job.viewCount}`"
+            @click="onItemClick($event, job.jobId)"
+          >
+            {{ job.title }}
+          </eds-list-item>
+        </eds-list>
+        <p v-else-if="loaded" class="list-empty">등록된 공고가 없어요.</p>
+      </div>
 
       <eds-pagination v-if="pageCount > 1" v-model:page="query.page" :page-count="pageCount" @update:page="load" />
     </div>

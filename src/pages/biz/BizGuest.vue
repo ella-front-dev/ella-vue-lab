@@ -6,9 +6,9 @@
           <biz-guest-banner :items="BANNERS" />
           <ul class="biz-guest-promos">
             <li v-for="promo in PROMOTIONS" :key="promo.key">
-              <eds-card>
-                <template #header><h3 class="title-16">{{ promo.title }}</h3></template>
-                <p class="txt-14 text-gray-600">{{ promo.text }}</p>
+              <eds-card class="biz-guest-promo">
+                <template #header><h3 class="biz-guest-card-title">{{ promo.title }}</h3></template>
+                <p class="biz-guest-sub">{{ promo.text }}</p>
               </eds-card>
             </li>
           </ul>
@@ -17,13 +17,13 @@
       </div>
 
       <div class="biz-guest-intro">
-        <h2 class="title-18">서비스 소개</h2>
+        <h2 class="biz-guest-section-title">서비스 소개</h2>
         <ds-tabs v-model="activeTab" :items="INTRO_TABS" label="서비스 소개">
           <template #default="{ active }">
             <template v-for="tab in INTRO_TABS" :key="tab.key">
-              <div v-if="tab.key === active">
-                <p class="title-16">{{ tab.title }}</p>
-                <p class="txt-14 text-gray-600">{{ tab.text }}</p>
+              <div v-if="tab.key === active" class="biz-guest-intro-panel">
+                <p class="biz-guest-card-title">{{ tab.title }}</p>
+                <p class="biz-guest-sub">{{ tab.text }}</p>
               </div>
             </template>
           </template>

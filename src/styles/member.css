@@ -1,10 +1,35 @@
-/* 로그인 */
+/* 로그인 (docs/design-rules.md: 페이지 제목 28/700, 카드 토큰, 4px 배수 간격) */
+.login-page {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
 .login-page .cont-block-inner {
   max-width: 392px;
+}
+
+.login-page .login-title {
+  margin: 0 0 24px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--eds-color-text-primary);
+  text-align: center;
 }
 
 .login-page .login-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: var(--eds-size-card-padding);
+  border: 1px solid var(--eds-color-border-default);
+  border-radius: var(--eds-radius-card);
+  background: var(--eds-color-bg-surface);
+  box-shadow: var(--eds-shadow-card-sm);
+}
+
+@media (max-width: 640px) {
+  .login-page {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
 }

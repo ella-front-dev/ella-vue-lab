@@ -1,7 +1,7 @@
 <template>
   <section class="ly-contents login-page">
     <div class="cont-block-inner">
-      <h1>로그인</h1>
+      <h1 class="login-title">로그인</h1>
       <eds-form class="login-form" @submit.prevent="onLogin">
         <eds-input
           :model-value="form.userId"
