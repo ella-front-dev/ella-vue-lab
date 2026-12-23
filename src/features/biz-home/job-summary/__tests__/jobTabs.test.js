@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildJobTabs, getWaitCase } from '../jobTabs.js';
-import { daysAgo, daysLater, makeJob } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { buildJobTabs, getWaitCase } from '../jobTabs';
+import { daysAgo, daysLater, makeJob } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const deposit = { amount: 50000, bank: '샘플은행', account: '000-0000-0000', holder: '샘플 기업', dueAt: daysLater(3) };
 

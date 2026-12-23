@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import Path from '@/paths/routingPath.js';
-import { hasTarget, TARGET, TARGET_PATH, targetAttrs } from '../targets.js';
+import Path from '@/paths/routingPath';
+import { hasTarget, TARGET, TARGET_PATH, targetAttrs } from '../targets';
 
 describe('이동할 화면 (targets)', () => {
   it('주소가 있는 화면만 hasTarget이 true', () => {

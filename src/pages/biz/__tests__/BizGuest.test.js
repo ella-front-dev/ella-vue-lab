@@ -3,13 +3,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import { BANNERS, INTRO_TABS, SOCIAL_LOGINS } from '@/features/biz-guest/content.js';
+import { BANNERS, INTRO_TABS, SOCIAL_LOGINS } from '@/features/biz-guest/content';
 
 const board = vi.hoisted(() => ({ actionNoticeList: vi.fn(), actionFaqList: vi.fn() }));
 const auth = vi.hoisted(() => ({ actionLogin: vi.fn(), actionSocialLogin: vi.fn() }));
-vi.mock('@/composable/actions/useBoard.js', () => board);
-vi.mock('@/composable/actions/useAuth.js', () => auth);
-vi.mock('@/composable/utils/alertUtil.js', () => ({ showAlert: vi.fn(), showFail: vi.fn() }));
+vi.mock('@/composable/actions/useBoard', () => board);
+vi.mock('@/composable/actions/useAuth', () => auth);
+vi.mock('@/composable/utils/alertUtil', () => ({ showAlert: vi.fn(), showFail: vi.fn() }));
 
 // 게시판 카드는 이 테스트의 대상이 아니라 항목만 그리는 대역으로 바꾼다 (처음에는 Vuetify CSS import 때문이었다)
 vi.mock('@/features/biz-home/board/BizBoardCard.vue', () => ({

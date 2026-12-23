@@ -10,5 +10,5 @@
 
 <script setup>
 import { buttonClassName } from '@ella-ds/vue';
-import Path from '@/paths/routingPath.js';
+import Path from '@/paths/routingPath';
 </script>

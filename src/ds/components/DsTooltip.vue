@@ -19,7 +19,7 @@
 
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { nextUid } from '../uid.js';
+import { nextUid } from '../uid';
 
 defineProps({
   // 말풍선에 보일 전체 문구

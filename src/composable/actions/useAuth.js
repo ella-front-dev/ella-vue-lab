@@ -1,5 +1,5 @@
-import axios from '@/api/useAxios.js';
-import API from '@/end-point/end-points.js';
+import axios from '@/api/useAxios';
+import API from '@/end-point/end-points';
 
 // 로그인: { userId, password } → { accessToken, refreshToken, user }
 export const actionLogin = async params => {

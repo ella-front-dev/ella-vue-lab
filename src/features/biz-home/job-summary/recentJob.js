@@ -1,8 +1,8 @@
 // 최근 진행한 일자리 (명세 §5)
-import { RECENT_JOB } from '@/features/biz-home/shared/config.js';
-import { RECENT_JOB_MSG } from '@/features/biz-home/shared/messages.js';
-import { TARGET } from '@/features/biz-home/shared/targets.js';
-import { formatDate, isWithinDaysAgo, timeOf } from '@/features/biz-home/shared/text.js';
+import { RECENT_JOB } from '@/features/biz-home/shared/config';
+import { RECENT_JOB_MSG } from '@/features/biz-home/shared/messages';
+import { TARGET } from '@/features/biz-home/shared/targets';
+import { formatDate, isWithinDaysAgo, timeOf } from '@/features/biz-home/shared/text';
 
 /**
  * @typedef {Object} Draft 임시저장 공고
@@ -26,7 +26,7 @@ const within = (value, now) => isWithinDaysAgo(value, now, RECENT_JOB.withinDays
 /**
  * 후보: 기준 기간 안에 게재한 공고 + 저장한 임시저장 공고
  * 기준 일시가 늦은 것, 같으면 번호가 큰 것을 고른다
- * @param {import('@/features/biz-home/shared/rules.js').Job[]} jobs 내 공고 전체
+ * @param {import('@/features/biz-home/shared/rules').Job[]} jobs 내 공고 전체
  * @param {Draft[]} drafts
  * @param {Date} now
  * @returns {RecentJobModel}

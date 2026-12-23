@@ -1,6 +1,6 @@
-import { showAlert } from '@/composable/utils/alertUtil.js';
-import { reportError, setNotifier } from '@/composable/utils/errorReporter.js';
-import useAlertStore from '@/stores/useAlertStore.js';
+import { showAlert } from '@/composable/utils/alertUtil';
+import { reportError, setNotifier } from '@/composable/utils/errorReporter';
+import useAlertStore from '@/stores/useAlertStore';
 
 const isDev = import.meta.env.MODE === 'dev';
 

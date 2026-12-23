@@ -1,4 +1,4 @@
-import useAlertStore from '@/stores/useAlertStore.js';
+import useAlertStore from '@/stores/useAlertStore';
 
 /**
  * 알림·확인 창을 연다. 닫힐 때 확인이면 true, 취소면 false로 끝나는 Promise를 돌려준다

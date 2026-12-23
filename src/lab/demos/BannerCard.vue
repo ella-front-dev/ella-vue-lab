@@ -39,7 +39,7 @@
 <script setup>
 import { ref, useId } from 'vue';
 import { EdsBadge, EdsButton } from '@ella-ds/vue';
-import { CERT_STATUS, toParts } from './banner-engine.js';
+import { CERT_STATUS, toParts } from './banner-engine';
 
 defineProps({ banner: { type: Object, required: true } });
 

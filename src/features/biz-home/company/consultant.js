@@ -1,5 +1,5 @@
 // 담당 컨설턴트 (명세 §7). 위에서부터 처음 맞는 것을 쓴다
-import { timeOf } from '@/features/biz-home/shared/text.js';
+import { timeOf } from '@/features/biz-home/shared/text';
 
 /**
  * @typedef {Object} Member
@@ -21,7 +21,7 @@ const MANAGED_CHANNELS = ['BRANCH', 'CRM'];
  * 2. 공고가 없고 대행 가입 회원이면 대행 담당자
  * 3. 그 밖에는 기본 매니저 정보
  * @param {Member} member
- * @param {import('@/features/biz-home/shared/rules.js').Job[]} jobs 내 공고 전체
+ * @param {import('@/features/biz-home/shared/rules').Job[]} jobs 내 공고 전체
  * @param {{ name: string, phone?: string }} defaults
  * @returns {ConsultantModel}
  */

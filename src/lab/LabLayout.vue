@@ -62,8 +62,8 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router';
 import { EdsApp } from '@ella-ds/vue';
 import LabThemeSwitch from '@/lab/LabThemeSwitch.vue';
-import Path from '@/paths/routingPath.js';
-import { categories, experiments } from '@/lab/experiments.js';
+import Path from '@/paths/routingPath';
+import { categories, experiments } from '@/lab/experiments';
 
 /*
  * 연습장 공통 틀: 상단 바(로고, 실험·샘플 탭) + 실험 화면에서는 왼쪽 실험 목록

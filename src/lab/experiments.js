@@ -6,7 +6,7 @@
  * example: true는 코드에서 뽑은 예시(내가 겪은 시행착오가 아님). 실제 기록은 직접 겪은 것만 example 없이 넣는다
  * 내용은 이 저장소에 실제로 있는 코드에서만 뽑는다 (없는 실험을 지어내지 않는다)
  */
-import Path from '@/paths/routingPath.js';
+import Path from '@/paths/routingPath';
 
 export const experiments = [
   {

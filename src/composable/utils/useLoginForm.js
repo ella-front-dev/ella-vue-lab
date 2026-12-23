@@ -1,10 +1,10 @@
 import { reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
-import { actionLogin, actionSocialLogin } from '@/composable/actions/useAuth.js';
-import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
-import { resetCoachmarkClosed } from '@/features/biz-home/coachmark/coachmark.js';
+import Path from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
+import { actionLogin, actionSocialLogin } from '@/composable/actions/useAuth';
+import { showAlert, showFail } from '@/composable/utils/alertUtil';
+import { resetCoachmarkClosed } from '@/features/biz-home/coachmark/coachmark';
 
 // 다른 사이트로 보내지 않도록 앱 안의 경로만 허용한다
 export const safeRedirect = value => (typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : Path.main);

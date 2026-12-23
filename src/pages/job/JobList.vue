@@ -47,10 +47,10 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { EdsButton, EdsForm, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect } from '@ella-ds/vue';
-import Path from '@/paths/routingPath.js';
-import useCommonStore from '@/stores/useCommonStore.js';
-import { actionCategoryList, actionJobList } from '@/composable/actions/useJob.js';
-import { showFail } from '@/composable/utils/alertUtil.js';
+import Path from '@/paths/routingPath';
+import useCommonStore from '@/stores/useCommonStore';
+import { actionCategoryList, actionJobList } from '@/composable/actions/useJob';
+import { showFail } from '@/composable/utils/alertUtil';
 
 const PAGE_SIZE = 10;
 const router = useRouter();

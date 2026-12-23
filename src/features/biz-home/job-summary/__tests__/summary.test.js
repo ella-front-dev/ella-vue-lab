@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildSummary } from '../summary.js';
-import { daysAgo, daysLater, makeJob, makePass, NOW } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { buildSummary } from '../summary';
+import { daysAgo, daysLater, makeJob, makePass, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const valueOf = (list, key) => list.find(item => item.key === key).value;
 

@@ -1,5 +1,5 @@
 // 테스트용 기준 시각과 데이터 만들기
-import { addDays, formatDate } from '../text.js';
+import { addDays, formatDate } from '../text';
 
 // 2026-10-15 10:00 (브라우저 기준 시각)
 export const NOW = new Date(2026, 9, 15, 10, 0, 0);

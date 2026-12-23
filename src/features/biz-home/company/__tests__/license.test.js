@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getLicenseBanner } from '../license.js';
+import { getLicenseBanner } from '../license';
 
 describe('영업허가증 상태 판단', () => {
   it('L1 인증 대기 → 버튼 비활성', () => {

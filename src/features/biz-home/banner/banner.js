@@ -3,22 +3,22 @@
  * 회원마다 보여 줄 수 있는 배너를 모두 고른 뒤 하나만 보여 준다
  * 배너를 더하거나 바꿀 때는 BANNERS 배열만 고친다 (조건 함수 + 내용 만들기)
  */
-import { BANNER, TEXT_LIMIT } from '@/features/biz-home/shared/config.js';
-import { getLicenseBanner } from '@/features/biz-home/company/license.js';
-import { BANNER_MSG } from '@/features/biz-home/shared/messages.js';
-import { isPassInUse } from '@/features/biz-home/shared/rules.js';
-import { TARGET } from '@/features/biz-home/shared/targets.js';
-import { daysBetween, isBeforeDeadline, isWithinDaysAgo, pickOne, timeOf, truncate } from '@/features/biz-home/shared/text.js';
+import { BANNER, TEXT_LIMIT } from '@/features/biz-home/shared/config';
+import { getLicenseBanner } from '@/features/biz-home/company/license';
+import { BANNER_MSG } from '@/features/biz-home/shared/messages';
+import { isPassInUse } from '@/features/biz-home/shared/rules';
+import { TARGET } from '@/features/biz-home/shared/targets';
+import { daysBetween, isBeforeDeadline, isWithinDaysAgo, pickOne, timeOf, truncate } from '@/features/biz-home/shared/text';
 
 /**
  * @typedef {Object} BannerContext
  * @property {string} companyName
- * @property {import('@/features/biz-home/company/license.js').LicenseInfo|null} license
+ * @property {import('@/features/biz-home/company/license').LicenseInfo|null} license
  * @property {{ registeredAt: string, dueAt: string, amount: number }[]} pendingPayments 무통장입금 결제 대기. dueAt이 날짜만 있으면 그날 끝까지
  * @property {{ name: string, desc: string, productIds: string[] }[]} promotions 진행 중 프로모션
- * @property {import('@/features/biz-home/shared/rules.js').Job[]} jobs 내 공고 전체 (없으면 등록 이력 없음)
+ * @property {import('@/features/biz-home/shared/rules').Job[]} jobs 내 공고 전체 (없으면 등록 이력 없음)
  * @property {{ name: string, usable: boolean, isFirstPurchase: boolean }[]} coupons
- * @property {import('@/features/biz-home/shared/rules.js').Pass[]} passes
+ * @property {import('@/features/biz-home/shared/rules').Pass[]} passes
  * @property {number} unreadApplicants 미열람 지원자 수
  */
 

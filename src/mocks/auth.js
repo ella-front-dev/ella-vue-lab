@@ -1,5 +1,5 @@
-import { USERS } from '@/mocks/db.js';
-import { fail, getScenario } from '@/mocks/scenario.js';
+import { USERS } from '@/mocks/db';
+import { fail, getScenario } from '@/mocks/scenario';
 
 /*
  * MSW 토큰 처리

@@ -40,8 +40,8 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { EdsBadge } from '@ella-ds/vue';
-import Path from '@/paths/routingPath.js';
-import { categories, experiments } from '@/lab/experiments.js';
+import Path from '@/paths/routingPath';
+import { categories, experiments } from '@/lab/experiments';
 
 const ALL = '전체';
 const options = [ALL, ...categories];

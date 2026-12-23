@@ -1,6 +1,6 @@
-import { showAlert } from '@/composable/utils/alertUtil.js';
-import { isChunkLoadError, recoverFromChunkError } from '@/composable/utils/chunkRecovery.js';
-import useAlertStore from '@/stores/useAlertStore.js';
+import { showAlert } from '@/composable/utils/alertUtil';
+import { isChunkLoadError, recoverFromChunkError } from '@/composable/utils/chunkRecovery';
+import useAlertStore from '@/stores/useAlertStore';
 
 // 알림·확인 창은 앱 전체가 하나를 같이 쓰므로, 이미 열려 있으면 덮어쓰지 않는다
 const defaultNotify = () => {

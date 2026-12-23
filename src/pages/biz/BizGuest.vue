@@ -71,8 +71,8 @@ import AppIcon from '@/components/common/AppIcon.vue';
 import BizBoardCard from '@/features/biz-home/board/BizBoardCard.vue';
 import BizGuestBanner from '@/features/biz-guest/banner/BizGuestBanner.vue';
 import BizGuestLogin from '@/features/biz-guest/login/BizGuestLogin.vue';
-import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
-import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/features/biz-guest/content.js';
+import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard';
+import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/features/biz-guest/content';
 
 // 서비스 소개 특징 카드의 아이콘 (content.js의 icon 이름 → 아이콘)
 const ICONS = {

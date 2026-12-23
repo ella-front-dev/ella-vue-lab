@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { selectRecentJob } from '../recentJob.js';
-import { daysAgo, makeJob, NOW } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { selectRecentJob } from '../recentJob';
+import { daysAgo, makeJob, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
 
 describe('최근 진행한 일자리', () => {
   it('R1 89일 전 게재 1건 → RECENT', () => {

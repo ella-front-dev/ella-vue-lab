@@ -1,8 +1,8 @@
 import { http } from 'msw';
-import { CATEGORIES, deleteJob, findJob, findJobs, insertJob, publicJob, updateJob } from '@/mocks/db.js';
-import { COMPANIES } from '@/mocks/bizDb.js';
-import { requireCompany } from '@/mocks/auth.js';
-import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
+import { CATEGORIES, deleteJob, findJob, findJobs, insertJob, publicJob, updateJob } from '@/mocks/db';
+import { COMPANIES } from '@/mocks/bizDb';
+import { requireCompany } from '@/mocks/auth';
+import { common, fail, getScenario, ok } from '@/mocks/scenario';
 
 // 채용 공고 서버 흉내. 조회는 로그인 없이, 등록은 기업 회원만, 수정·삭제는 작성자 본인만
 const P = import.meta.env.VITE_JOB_PREFIX;

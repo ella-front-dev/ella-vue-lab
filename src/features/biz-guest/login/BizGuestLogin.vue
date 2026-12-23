@@ -19,8 +19,8 @@
 
 <script setup>
 import { EdsButton, EdsInput } from '@ella-ds/vue';
-import { SOCIAL_LOGINS } from '@/features/biz-guest/content.js';
-import { useLoginForm } from '@/composable/utils/useLoginForm.js';
+import { SOCIAL_LOGINS } from '@/features/biz-guest/content';
+import { useLoginForm } from '@/composable/utils/useLoginForm';
 
 const { form, submitting, onLogin, onSocial } = useLoginForm();
 </script>

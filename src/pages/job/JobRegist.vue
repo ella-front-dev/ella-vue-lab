@@ -41,16 +41,16 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { EdsButton, EdsForm, EdsInput, EdsSelect, EdsTextarea, rules } from '@ella-ds/vue';
-import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
-import useCommonStore from '@/stores/useCommonStore.js';
+import Path from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
+import useCommonStore from '@/stores/useCommonStore';
 import {
   actionCategoryList,
   actionInsertJob,
   actionJobDetail,
   actionUpdateJob,
-} from '@/composable/actions/useJob.js';
-import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
+} from '@/composable/actions/useJob';
+import { showAlert, showFail } from '@/composable/utils/alertUtil';
 
 const route = useRoute();
 const router = useRouter();

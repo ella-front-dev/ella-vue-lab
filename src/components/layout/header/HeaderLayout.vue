@@ -30,9 +30,9 @@
 <script setup>
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import Path, { inBizSample } from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
-import { actionLogout } from '@/composable/actions/useAuth.js';
+import Path, { inBizSample } from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
+import { actionLogout } from '@/composable/actions/useAuth';
 import { EdsButton, buttonClassName } from '@ella-ds/vue';
 
 defineProps({

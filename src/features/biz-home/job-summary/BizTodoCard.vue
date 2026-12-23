@@ -26,7 +26,7 @@
 
 <script setup>
 import { RouterLink } from 'vue-router';
-import { hasTarget, targetAttrs } from '@/features/biz-home/shared/targets.js';
+import { hasTarget, targetAttrs } from '@/features/biz-home/shared/targets';
 
 defineProps({
   // buildTodos 결과: { items: [{ key, label, unit, value, target, dueDays? }], empty }

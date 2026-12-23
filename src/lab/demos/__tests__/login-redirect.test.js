@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PAGES, guestGuard, judge, resolveAfterLogin, safeRedirect } from '../login-redirect.js';
+import { PAGES, guestGuard, judge, resolveAfterLogin, safeRedirect } from '../login-redirect';
 
 const go = (way, input) => resolveAfterLogin(way, { memberType: 'company', ...input });
 

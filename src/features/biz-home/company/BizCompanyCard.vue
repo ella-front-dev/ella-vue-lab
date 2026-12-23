@@ -31,8 +31,8 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { EdsBadge, EdsButton, EdsDialog } from '@ella-ds/vue';
-import { CONSULT_HOURS } from '@/features/biz-home/shared/config.js';
-import { HOME_MSG } from '@/features/biz-home/shared/messages.js';
+import { CONSULT_HOURS } from '@/features/biz-home/shared/config';
+import { HOME_MSG } from '@/features/biz-home/shared/messages';
 
 const props = defineProps({
   // { companyName, managerName }

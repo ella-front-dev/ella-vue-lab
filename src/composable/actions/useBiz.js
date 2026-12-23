@@ -1,5 +1,5 @@
-import axios from '@/api/useAxios.js';
-import API from '@/end-point/end-points.js';
+import axios from '@/api/useAxios';
+import API from '@/end-point/end-points';
 
 // 기업 회원 홈 API. 모두 기업 회원으로 로그인해야 한다
 

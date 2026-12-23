@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { listBanners, listEligibleBanners, selectBanner } from '../banner.js';
-import { daysAgo, daysLater, fixedRandom, makeContext, makeJob, makePass, NOW } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { listBanners, listEligibleBanners, selectBanner } from '../banner';
+import { daysAgo, daysLater, fixedRandom, makeContext, makeJob, makePass, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
 
 describe('배너 노출 엔진', () => {
   it('B1 영업허가증 등록 요청 + 쿠폰 보유 → 영업허가증 배너', () => {

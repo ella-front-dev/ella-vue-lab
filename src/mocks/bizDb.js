@@ -1,6 +1,6 @@
-import { applyCaseToCompany, applyCaseToDrafts } from '@/mocks/bizCase.js';
-import { atTime, dayText } from '@/mocks/date.js';
-import { AREAS, CATEGORIES, ownJobs } from '@/mocks/db.js';
+import { applyCaseToCompany, applyCaseToDrafts } from '@/mocks/bizCase';
+import { atTime, dayText } from '@/mocks/date';
+import { AREAS, CATEGORIES, ownJobs } from '@/mocks/db';
 
 /*
  * 기업 회원 홈 데이터: 회사 정보, 임시저장 공고, 인재(이력서 원본)

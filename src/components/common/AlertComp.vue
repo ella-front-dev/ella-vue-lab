@@ -14,7 +14,7 @@
 
 <script setup>
 import { EdsButton, EdsDialog } from '@ella-ds/vue';
-import useAlertStore from '@/stores/useAlertStore.js';
+import useAlertStore from '@/stores/useAlertStore';
 
 // 앱 전체에 하나만 둔다. 여는 방법은 alertUtil.showAlert()
 // EdsDialog는 제목이 필수(스크린리더가 창 이름으로 읽음)라 제목이 없으면 기본값을 쓴다

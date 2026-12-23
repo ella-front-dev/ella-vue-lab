@@ -1,5 +1,5 @@
-import { applyCaseToJobs } from '@/mocks/bizCase.js';
-import { addDays, atTime, dateText as toDate, nowText } from '@/mocks/date.js';
+import { applyCaseToJobs } from '@/mocks/bizCase';
+import { addDays, atTime, dateText as toDate, nowText } from '@/mocks/date';
 
 /*
  * MSW 메모리 DB

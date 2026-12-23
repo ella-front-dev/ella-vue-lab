@@ -1,5 +1,5 @@
-import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
+import Path from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
 
 /*
  * meta.guestOnly 화면(로그인 전 기업 소개)에 로그인한 회원이 오면 보낼 곳

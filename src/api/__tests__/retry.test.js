@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import axios from 'axios';
-import { RETRY, isRetryable, parseRetryAfter, retryDelay, retryRequest, sleep } from '../retry.js';
+import { RETRY, isRetryable, parseRetryAfter, retryDelay, retryRequest, sleep } from '../retry';
 
 const err = ({ method = 'get', status, code, headers, signal } = {}) => ({
   code,

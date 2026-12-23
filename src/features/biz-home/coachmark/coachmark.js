@@ -1,6 +1,6 @@
 // 코치마크 (명세 §9). 처음 로그인한 뒤부터 첫 공고 등록 후 1주일까지 보여 준다
-import { COACHMARK } from '@/features/biz-home/shared/config.js';
-import { addDays, daysBetween } from '@/features/biz-home/shared/text.js';
+import { COACHMARK } from '@/features/biz-home/shared/config';
+import { addDays, daysBetween } from '@/features/biz-home/shared/text';
 
 /**
  * @param {Date|string|null} firstJobRegisteredAt 첫 공고 등록 일시 (없으면 null)

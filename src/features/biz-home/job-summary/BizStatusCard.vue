@@ -92,11 +92,11 @@
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { EdsButton, EdsDialog } from '@ella-ds/vue';
-import Path from '@/paths/routingPath.js';
-import { actionPublishJob } from '@/composable/actions/useBiz.js';
-import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
-import { HOME_MSG, MSG } from '@/features/biz-home/shared/messages.js';
-import { goTarget, hasTarget, TARGET, targetAttrs } from '@/features/biz-home/shared/targets.js';
+import Path from '@/paths/routingPath';
+import { actionPublishJob } from '@/composable/actions/useBiz';
+import { showAlert, showFail } from '@/composable/utils/alertUtil';
+import { HOME_MSG, MSG } from '@/features/biz-home/shared/messages';
+import { goTarget, hasTarget, TARGET, targetAttrs } from '@/features/biz-home/shared/targets';
 
 const props = defineProps({
   // buildJobTabs 결과: { ing, wait }

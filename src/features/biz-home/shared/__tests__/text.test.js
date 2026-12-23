@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { daysBetween, formatWon, isBeforeDeadline, toDate, truncate } from '../text.js';
-import { NOW } from './fixtures.js';
+import { daysBetween, formatWon, isBeforeDeadline, toDate, truncate } from '../text';
+import { NOW } from './fixtures';
 
 describe('글자·날짜 도구', () => {
   it('최대 글자 수까지는 그대로, 넘으면 말줄임', () => {

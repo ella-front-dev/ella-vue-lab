@@ -63,7 +63,7 @@
 <script setup>
 import { computed, reactive, ref } from 'vue';
 import { EdsBadge, EdsButton, EdsSelect } from '@ella-ds/vue';
-import { AREAS, failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide } from './parallel-load.js';
+import { AREAS, failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide } from './parallel-load';
 
 const MODE_OPTIONS = [
   { value: 'ok', label: '성공' },

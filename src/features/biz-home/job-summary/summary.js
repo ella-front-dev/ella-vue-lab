@@ -1,11 +1,11 @@
 // 일자리·지원자 현황과 보유 상품 집계 (명세 §11)
-import { isIngJob, isPassInUse } from '@/features/biz-home/shared/rules.js';
-import { TARGET } from '@/features/biz-home/shared/targets.js';
+import { isIngJob, isPassInUse } from '@/features/biz-home/shared/rules';
+import { TARGET } from '@/features/biz-home/shared/targets';
 
 const sum = (list, pick) => list.reduce((total, item) => total + (pick(item) ?? 0), 0);
 
 /**
- * @param {{ jobs: import('@/features/biz-home/shared/rules.js').Job[], passes: import('@/features/biz-home/shared/rules.js').Pass[],
+ * @param {{ jobs: import('@/features/biz-home/shared/rules').Job[], passes: import('@/features/biz-home/shared/rules').Pass[],
  *   coupons: { usable: boolean }[] }} data
  * @param {Date} now
  * @returns {{ stats: { key: string, label: string, value: number, target: string }[],

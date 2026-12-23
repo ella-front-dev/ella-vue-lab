@@ -1,4 +1,4 @@
-import { atTime, dayText, nowText, shiftText } from '@/mocks/date.js';
+import { atTime, dayText, nowText, shiftText } from '@/mocks/date';
 
 /*
  * 기업 홈 상황 바꾸기 (배너·최근 일자리·담당자·코치마크 확인용)

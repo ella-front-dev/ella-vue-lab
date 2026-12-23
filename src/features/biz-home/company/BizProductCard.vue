@@ -17,7 +17,7 @@
 import { RouterLink } from 'vue-router';
 import { mdiFileAccountOutline, mdiTicketConfirmationOutline, mdiTicketPercentOutline } from '@mdi/js';
 import AppIcon from '@/components/common/AppIcon.vue';
-import { hasTarget, targetAttrs } from '@/features/biz-home/shared/targets.js';
+import { hasTarget, targetAttrs } from '@/features/biz-home/shared/targets';
 
 defineProps({
   // buildSummary().products: [{ key, label, value, target }]

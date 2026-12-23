@@ -18,7 +18,7 @@
 
 <script setup>
 import { EdsButton, EdsForm, EdsInput } from '@ella-ds/vue';
-import { useLoginForm } from '@/composable/utils/useLoginForm.js';
+import { useLoginForm } from '@/composable/utils/useLoginForm';
 
 const { form, submitting, onLogin } = useLoginForm();
 </script>

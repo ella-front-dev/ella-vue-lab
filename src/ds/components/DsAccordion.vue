@@ -31,7 +31,7 @@
 </template>
 
 <script setup>
-import { nextUid } from '../uid.js';
+import { nextUid } from '../uid';
 
 const props = defineProps({
   // 펼쳐진 항목의 key (없으면 빈 문자열). 한 번에 하나만 펼친다

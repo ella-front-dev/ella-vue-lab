@@ -1,5 +1,5 @@
-import axios from '@/api/useAxios.js';
-import API from '@/end-point/end-points.js';
+import axios from '@/api/useAxios';
+import API from '@/end-point/end-points';
 
 // 공지사항: { size } → { list: [{ noticeId, title, createdAt }] }
 export const actionNoticeList = async params => {

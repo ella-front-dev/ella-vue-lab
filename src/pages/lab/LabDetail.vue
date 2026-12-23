@@ -59,8 +59,8 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { EdsBadge, buttonClassName } from '@ella-ds/vue';
-import { findExperiment } from '@/lab/experiments.js';
-import { demoComponents } from '@/lab/demos/index.js';
+import { findExperiment } from '@/lab/experiments';
+import { demoComponents } from '@/lab/demos/index';
 
 const route = useRoute();
 const item = computed(() => findExperiment(route.params.slug));

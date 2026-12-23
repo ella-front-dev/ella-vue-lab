@@ -1,6 +1,6 @@
 // 인재 리스트 (명세 §8)
-import { TALENT, TEXT_LIMIT } from '@/features/biz-home/shared/config.js';
-import { truncate } from '@/features/biz-home/shared/text.js';
+import { TALENT, TEXT_LIMIT } from '@/features/biz-home/shared/config';
+import { truncate } from '@/features/biz-home/shared/text';
 
 /**
  * @typedef {Object} Resume
@@ -76,7 +76,7 @@ const toModel = resume => ({
  * 맞는 인재 중 앞에서부터 최대 50명을 섞어서 count명을 돌려준다
  * @param {Resume[]} resumes
  * @param {{ area: { big: string, mid: string } }} company
- * @param {import('@/features/biz-home/shared/rules.js').Job|null} latestJob
+ * @param {import('@/features/biz-home/shared/rules').Job|null} latestJob
  * @param {Set<string>} excludeIds 지원했거나 열람한 인재
  * @param {() => number} random
  * @param {number} [count]

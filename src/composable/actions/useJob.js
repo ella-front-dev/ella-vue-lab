@@ -1,5 +1,5 @@
-import axios from '@/api/useAxios.js';
-import API from '@/end-point/end-points.js';
+import axios from '@/api/useAxios';
+import API from '@/end-point/end-points';
 
 // 채용 공고 목록: { page, size, keyword, categoryCode } → { list, totalCount }
 export const actionJobList = async params => {

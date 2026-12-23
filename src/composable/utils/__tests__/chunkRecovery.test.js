@@ -2,12 +2,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp } from 'vue';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import { RELOAD_GAP_MS, STORAGE_KEY, isChunkLoadError, recoverFromChunkError, resetChunkRecovery } from '../chunkRecovery.js';
-import { reportError, resetReporter, setNotifier, setSink } from '../errorReporter.js';
-import chunkRecovery from '@/plugins/chunkRecovery.js';
+import { RELOAD_GAP_MS, STORAGE_KEY, isChunkLoadError, recoverFromChunkError, resetChunkRecovery } from '../chunkRecovery';
+import { reportError, resetReporter, setNotifier, setSink } from '../errorReporter';
+import chunkRecovery from '@/plugins/chunkRecovery';
 
-vi.mock('@/composable/utils/alertUtil.js', () => ({ showAlert: vi.fn() }));
-vi.mock('@/stores/useAlertStore.js', () => ({ default: () => ({ isShow: false }) }));
+vi.mock('@/composable/utils/alertUtil', () => ({ showAlert: vi.fn() }));
+vi.mock('@/stores/useAlertStore', () => ({ default: () => ({ isShow: false }) }));
 
 const memoryStorage = (initial = {}) => {
   const data = { ...initial };

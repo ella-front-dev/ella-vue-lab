@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { resolveConsultant } from '../consultant.js';
-import { daysAgo, makeJob } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { resolveConsultant } from '../consultant';
+import { daysAgo, makeJob } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const defaults = { name: '기본 매니저', phone: '0000-0000' };
 

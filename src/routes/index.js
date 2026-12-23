@@ -1,11 +1,11 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import Path, { inBizSample } from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
-import { actionRefreshToken, actionVerifyToken } from '@/composable/actions/useAuth.js';
-import { showAlert } from '@/composable/utils/alertUtil.js';
-import { routeAuth } from '@/routes/route-auth.js';
-import { routeJob } from '@/routes/route-job.js';
-import { guestRedirect, routeBiz } from '@/routes/route-biz.js';
+import Path, { inBizSample } from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
+import { actionRefreshToken, actionVerifyToken } from '@/composable/actions/useAuth';
+import { showAlert } from '@/composable/utils/alertUtil';
+import { routeAuth } from '@/routes/route-auth';
+import { routeJob } from '@/routes/route-job';
+import { guestRedirect, routeBiz } from '@/routes/route-biz';
 
 // 예전 주소 → 새 주소. 샘플로 옮기기 전(/job/list 등), 하나였던 ATS 샘플(/samples/ats/...), 둘로 나뉘었던 채용 공고 샘플(/samples/jobs)
 const OLD_PAGES = [

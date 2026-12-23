@@ -13,7 +13,7 @@
 <script setup>
 import { ref } from 'vue';
 import { EdsButton, EdsCheckbox, EdsDialog } from '@ella-ds/vue';
-import { COACHMARK_MSG } from '@/features/biz-home/shared/messages.js';
+import { COACHMARK_MSG } from '@/features/biz-home/shared/messages';
 
 // 닫을 때 "다시 보지 않기" 선택 여부를 함께 알린다
 const emit = defineEmits(['close']);

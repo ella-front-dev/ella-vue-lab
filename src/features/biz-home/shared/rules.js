@@ -1,5 +1,5 @@
 // 여러 영역이 같이 쓰는 판단: 진행 중 공고, 사용 중 이용권
-import { isTodayBetween } from './text.js';
+import { isTodayBetween } from './text';
 
 /**
  * 기업 홈에서 쓰는 공고 (MSW·서버 응답 기준)

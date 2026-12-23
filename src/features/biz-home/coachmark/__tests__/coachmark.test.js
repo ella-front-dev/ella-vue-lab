@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { coachmarkCookieExpires, shouldShowCoachmark } from '../coachmark.js';
-import { daysAgo, NOW } from '@/features/biz-home/shared/__tests__/fixtures.js';
-import { formatDate } from '@/features/biz-home/shared/text.js';
+import { coachmarkCookieExpires, shouldShowCoachmark } from '../coachmark';
+import { daysAgo, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
+import { formatDate } from '@/features/biz-home/shared/text';
 
 describe('코치마크', () => {
   it('K1 첫 공고 없음 → 노출', () => {

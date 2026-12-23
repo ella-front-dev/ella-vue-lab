@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildTodos } from '../todo.js';
-import { daysAgo, daysLater, makeJob, NOW } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { buildTodos } from '../todo';
+import { daysAgo, daysLater, makeJob, NOW } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const valueOf = (items, key) => items.find(item => item.key === key);
 const depositJob = (dueAt, overrides = {}) =>

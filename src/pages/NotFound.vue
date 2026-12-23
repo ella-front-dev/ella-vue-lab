@@ -11,7 +11,7 @@
 import { buttonClassName } from '@ella-ds/vue';
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import Path from '@/paths/routingPath.js';
+import Path from '@/paths/routingPath';
 
 // 연습장 404는 실험 목록으로, 샘플 안 404는 샘플 메인으로
 const route = useRoute();

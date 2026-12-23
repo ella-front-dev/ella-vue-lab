@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   EMPTY_TEXT, LIMIT, buildCertBanner, buildCurrent, buildGuestLegacy, buildOriginal, layoutOf, listEligible, toPlainString, truncate,
-} from '../banner-engine.js';
+} from '../banner-engine';
 
 const base = (over = {}) => ({
   companyName: '연습상사',

@@ -1,13 +1,13 @@
 // 일자리 리스트: 진행 중 / 대기 중 탭 (명세 §6)
-import { JOB_TABS, TEXT_LIMIT } from '@/features/biz-home/shared/config.js';
-import { MSG, PRODUCT_LINE, TAB_LABEL, WAIT_BUTTON } from '@/features/biz-home/shared/messages.js';
-import { TARGET } from '@/features/biz-home/shared/targets.js';
-import { formatDate, timeOf, truncate } from '@/features/biz-home/shared/text.js';
+import { JOB_TABS, TEXT_LIMIT } from '@/features/biz-home/shared/config';
+import { MSG, PRODUCT_LINE, TAB_LABEL, WAIT_BUTTON } from '@/features/biz-home/shared/messages';
+import { TARGET } from '@/features/biz-home/shared/targets';
+import { formatDate, timeOf, truncate } from '@/features/biz-home/shared/text';
 
 /**
  * 대기 중 공고의 경우
  * UNKNOWN: 아래 4가지가 아님 (⚠️ 대기 중 상태가 더 있는지 미정) → 버튼 없이 보여 준다
- * @param {import('@/features/biz-home/shared/rules.js').Job} job
+ * @param {import('@/features/biz-home/shared/rules').Job} job
  * @returns {'RESERVED'|'FREE_BEFORE_REVIEW'|'FREE_AFTER_REVIEW'|'AWAITING_DEPOSIT'|'UNKNOWN'}
  */
 export const getWaitCase = job => {
@@ -70,8 +70,8 @@ const buildTab = (jobs, dateKey, label, toItem, moreTarget) => {
 };
 
 /**
- * @param {import('@/features/biz-home/shared/rules.js').Job[]} ingJobs 진행 중 공고 전체
- * @param {import('@/features/biz-home/shared/rules.js').Job[]} waitJobs 대기 중 공고 전체
+ * @param {import('@/features/biz-home/shared/rules').Job[]} ingJobs 진행 중 공고 전체
+ * @param {import('@/features/biz-home/shared/rules').Job[]} waitJobs 대기 중 공고 전체
  */
 export const buildJobTabs = (ingJobs, waitJobs) => ({
   ing: buildTab(ingJobs, 'postedAt', TAB_LABEL.ing, ingItem, TARGET.JOB_MANAGE_ING),

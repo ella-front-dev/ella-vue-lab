@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { formatCareer, maskName, pickTalents } from '../talent.js';
-import { fixedRandom, makeJob } from '@/features/biz-home/shared/__tests__/fixtures.js';
+import { formatCareer, maskName, pickTalents } from '../talent';
+import { fixedRandom, makeJob } from '@/features/biz-home/shared/__tests__/fixtures';
 
 const SEOUL = { big: '서울', mid: '강남구' };
 const company = { area: SEOUL };

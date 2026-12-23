@@ -40,7 +40,7 @@ import { EdsButton, EdsCheckbox, EdsSelect } from '@ella-ds/vue';
 import BannerCard from './BannerCard.vue';
 import {
   BANNER_DEFS, CERT_STATUS, buildCurrent, buildGuestLegacy, buildOriginal, layoutOf,
-} from './banner-engine.js';
+} from './banner-engine';
 
 const CERT_OPTIONS = Object.entries(CERT_STATUS).map(([value, label]) => ({ value, label }));
 const CASE_DEFS = BANNER_DEFS.filter(d => d.key !== 'cert');

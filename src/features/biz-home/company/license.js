@@ -1,8 +1,8 @@
 // 영업허가증 상태 → 배너 (명세 §4)
-import { LICENSE, TEXT_LIMIT } from '@/features/biz-home/shared/config.js';
-import { BANNER_MSG } from '@/features/biz-home/shared/messages.js';
-import { TARGET } from '@/features/biz-home/shared/targets.js';
-import { truncate } from '@/features/biz-home/shared/text.js';
+import { LICENSE, TEXT_LIMIT } from '@/features/biz-home/shared/config';
+import { BANNER_MSG } from '@/features/biz-home/shared/messages';
+import { TARGET } from '@/features/biz-home/shared/targets';
+import { truncate } from '@/features/biz-home/shared/text';
 
 /**
  * @typedef {Object} LicenseInfo

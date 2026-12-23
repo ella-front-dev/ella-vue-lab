@@ -1,4 +1,4 @@
-import Path from '@/paths/routingPath.js';
+import Path from '@/paths/routingPath';
 
 export const routeAuth = [
   {

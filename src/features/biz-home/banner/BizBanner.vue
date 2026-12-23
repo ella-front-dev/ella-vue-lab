@@ -25,7 +25,7 @@
 import { useRouter } from 'vue-router';
 import { EdsButton } from '@ella-ds/vue';
 import { DsCarousel, DsTooltip } from '@ds';
-import { goTarget, hasTarget } from '@/features/biz-home/shared/targets.js';
+import { goTarget, hasTarget } from '@/features/biz-home/shared/targets';
 
 defineProps({
   // listBanners 결과: [{ key, tag, title, desc?, button? }]

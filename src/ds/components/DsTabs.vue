@@ -38,7 +38,7 @@
 
 <script setup>
 import { computed, ref } from 'vue';
-import { nextUid } from '../uid.js';
+import { nextUid } from '../uid';
 
 const props = defineProps({
   // 선택된 탭의 key

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dataOf, firstFailure } from '../partialLoad.js';
+import { dataOf, firstFailure } from '../partialLoad';
 
 const ok = data => ({ status: 'fulfilled', value: { code: '0000', data } });
 const fail = (code, message) => ({ status: 'fulfilled', value: { code, message } });

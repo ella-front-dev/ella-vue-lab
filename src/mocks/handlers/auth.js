@@ -1,7 +1,7 @@
 import { http } from 'msw';
-import { USERS } from '@/mocks/db.js';
-import { inspectToken, issueTokens, revoke } from '@/mocks/auth.js';
-import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
+import { USERS } from '@/mocks/db';
+import { inspectToken, issueTokens, revoke } from '@/mocks/auth';
+import { common, fail, getScenario, ok } from '@/mocks/scenario';
 
 // 인증 서버 흉내
 const P = import.meta.env.VITE_AUTH_PREFIX;

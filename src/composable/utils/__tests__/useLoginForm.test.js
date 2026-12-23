@@ -4,16 +4,16 @@ import { defineComponent, h } from 'vue';
 import { mount, flushPromises } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { createMemoryHistory, createRouter } from 'vue-router';
-import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
+import Path from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
 
 const actions = vi.hoisted(() => ({ actionLogin: vi.fn(), actionSocialLogin: vi.fn() }));
 const alerts = vi.hoisted(() => ({ showAlert: vi.fn(), showFail: vi.fn() }));
-vi.mock('@/composable/actions/useAuth.js', () => actions);
-vi.mock('@/composable/utils/alertUtil.js', () => alerts);
-vi.mock('@/features/biz-home/coachmark/coachmark.js', () => ({ resetCoachmarkClosed: vi.fn() }));
+vi.mock('@/composable/actions/useAuth', () => actions);
+vi.mock('@/composable/utils/alertUtil', () => alerts);
+vi.mock('@/features/biz-home/coachmark/coachmark', () => ({ resetCoachmarkClosed: vi.fn() }));
 
-const { useLoginForm, safeRedirect } = await import('../useLoginForm.js');
+const { useLoginForm, safeRedirect } = await import('../useLoginForm');
 
 const company = { accessToken: 'a', refreshToken: 'r', user: { userId: 'c', memberType: 'COMPANY' } };
 const person = { accessToken: 'a', refreshToken: 'r', user: { userId: 'p', memberType: 'PERSON' } };

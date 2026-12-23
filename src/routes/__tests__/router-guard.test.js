@@ -1,18 +1,18 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createPinia, setActivePinia } from 'pinia';
-import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
-import { showAlert } from '@/composable/utils/alertUtil.js';
+import Path from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
+import { showAlert } from '@/composable/utils/alertUtil';
 
-vi.mock('@/composable/actions/useAuth.js', () => ({
+vi.mock('@/composable/actions/useAuth', () => ({
   actionVerifyToken: vi.fn(async () => ({ code: '0000' })),
   actionRefreshToken: vi.fn(),
 }));
 window.scrollTo = vi.fn(); // jsdom에 없음 (라우터 scrollBehavior)
-vi.mock('@/composable/utils/alertUtil.js', () => ({ showAlert: vi.fn() }));
+vi.mock('@/composable/utils/alertUtil', () => ({ showAlert: vi.fn() }));
 
-const { default: router } = await import('../index.js');
+const { default: router } = await import('../index');
 
 const loginAs = memberType => useAuthStore().setLogin({ accessToken: 'a', refreshToken: 'r', user: { userId: 'x', memberType } });
 

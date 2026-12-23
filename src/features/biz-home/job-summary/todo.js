@@ -1,11 +1,11 @@
 // 오늘 할 일: 입금 대기, 확인 안 한 지원자, 재등록 가능 공고
-import { TODO } from '@/features/biz-home/shared/config.js';
-import { isIngJob } from '@/features/biz-home/shared/rules.js';
-import { TARGET } from '@/features/biz-home/shared/targets.js';
-import { daysBetween, isBeforeDeadline, isWithinDaysAgo } from '@/features/biz-home/shared/text.js';
+import { TODO } from '@/features/biz-home/shared/config';
+import { isIngJob } from '@/features/biz-home/shared/rules';
+import { TARGET } from '@/features/biz-home/shared/targets';
+import { daysBetween, isBeforeDeadline, isWithinDaysAgo } from '@/features/biz-home/shared/text';
 
 /**
- * @param {import('@/features/biz-home/shared/rules.js').Job[]} jobs 내 공고 전체
+ * @param {import('@/features/biz-home/shared/rules').Job[]} jobs 내 공고 전체
  * @param {Date} now
  * @returns {{ items: { key: string, label: string, unit: string, value: number, target: string, dueDays?: number }[], empty: boolean }}
  *   dueDays: 입금 기한까지 남은 날 중 가장 짧은 것 (기한이 남은 입금 대기가 없으면 없음)

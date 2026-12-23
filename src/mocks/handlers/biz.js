@@ -1,8 +1,8 @@
 import { http } from 'msw';
-import { canPublishNow, findBizJobs, findJob, publishJob, repostJob } from '@/mocks/db.js';
-import { bizCompany, bizDrafts, bizResumes } from '@/mocks/bizDb.js';
-import { requireCompany } from '@/mocks/auth.js';
-import { common, fail, getScenario, ok } from '@/mocks/scenario.js';
+import { canPublishNow, findBizJobs, findJob, publishJob, repostJob } from '@/mocks/db';
+import { bizCompany, bizDrafts, bizResumes } from '@/mocks/bizDb';
+import { requireCompany } from '@/mocks/auth';
+import { common, fail, getScenario, ok } from '@/mocks/scenario';
 
 // 기업 회원 홈 서버 흉내. 모두 기업 회원만. 상황 바꾸기는 __mock.bizCase(name) (mocks/bizCase.js)
 const P = import.meta.env.VITE_JOB_PREFIX;

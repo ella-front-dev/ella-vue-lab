@@ -2,7 +2,7 @@
  * 기업 홈 문구. 로직과 화면은 문구를 이 파일에서만 가져온다
  * 배너 문구는 아직 정해지지 않아(⚠️) 가정 문구다
  */
-import { formatWon } from './text.js';
+import { formatWon } from './text';
 
 export const MSG = {
   reservedPublishConfirm: date => `${date}에 게재하기로 예약해 둔 일자리예요. 지금 바로 게재할까요?`,

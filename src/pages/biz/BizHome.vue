@@ -29,7 +29,7 @@
 
 <script setup>
 import { onMounted, ref } from 'vue';
-import useCommonStore from '@/stores/useCommonStore.js';
+import useCommonStore from '@/stores/useCommonStore';
 import BizStatusCard from '@/features/biz-home/job-summary/BizStatusCard.vue';
 import BizTodoCard from '@/features/biz-home/job-summary/BizTodoCard.vue';
 import BizBanner from '@/features/biz-home/banner/BizBanner.vue';
@@ -38,11 +38,11 @@ import BizCompanyCard from '@/features/biz-home/company/BizCompanyCard.vue';
 import BizProductCard from '@/features/biz-home/company/BizProductCard.vue';
 import BizTalentCard from '@/features/biz-home/talent/BizTalentCard.vue';
 import BizBoardCard from '@/features/biz-home/board/BizBoardCard.vue';
-import { actionBizCompany, actionBizJobs, actionBizResumes } from '@/composable/actions/useBiz.js';
-import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
-import { showFail } from '@/composable/utils/alertUtil.js';
-import { dataOf, firstFailure } from '@/features/biz-home/partial-load/partialLoad.js';
-import { listBanners } from '@/features/biz-home/banner/banner.js';
+import { actionBizCompany, actionBizJobs, actionBizResumes } from '@/composable/actions/useBiz';
+import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard';
+import { showFail } from '@/composable/utils/alertUtil';
+import { dataOf, firstFailure } from '@/features/biz-home/partial-load/partialLoad';
+import { listBanners } from '@/features/biz-home/banner/banner';
 import {
   coachmarkCookieExpires,
   hasDontShowCookie,
@@ -50,15 +50,15 @@ import {
   markCoachmarkClosed,
   saveDontShowCookie,
   shouldShowCoachmark,
-} from '@/features/biz-home/coachmark/coachmark.js';
-import { DEFAULT_MANAGER } from '@/features/biz-home/shared/config.js';
-import { resolveConsultant } from '@/features/biz-home/company/consultant.js';
-import { buildJobTabs } from '@/features/biz-home/job-summary/jobTabs.js';
-import { isIngJob } from '@/features/biz-home/shared/rules.js';
-import { buildSummary } from '@/features/biz-home/job-summary/summary.js';
-import { buildTodos } from '@/features/biz-home/job-summary/todo.js';
-import { pickTalents } from '@/features/biz-home/talent/talent.js';
-import { timeOf } from '@/features/biz-home/shared/text.js';
+} from '@/features/biz-home/coachmark/coachmark';
+import { DEFAULT_MANAGER } from '@/features/biz-home/shared/config';
+import { resolveConsultant } from '@/features/biz-home/company/consultant';
+import { buildJobTabs } from '@/features/biz-home/job-summary/jobTabs';
+import { isIngJob } from '@/features/biz-home/shared/rules';
+import { buildSummary } from '@/features/biz-home/job-summary/summary';
+import { buildTodos } from '@/features/biz-home/job-summary/todo';
+import { pickTalents } from '@/features/biz-home/talent/talent';
+import { timeOf } from '@/features/biz-home/shared/text';
 
 const commonStore = useCommonStore();
 

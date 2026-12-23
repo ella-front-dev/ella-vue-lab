@@ -1,6 +1,6 @@
 import { http } from 'msw';
-import { FAQS, NOTICES } from '@/mocks/db.js';
-import { common, getScenario, ok } from '@/mocks/scenario.js';
+import { FAQS, NOTICES } from '@/mocks/db';
+import { common, getScenario, ok } from '@/mocks/scenario';
 
 // 공지사항·자주하는 질문 서버 흉내. 로그인 없이 조회
 const P = import.meta.env.VITE_JOB_PREFIX;

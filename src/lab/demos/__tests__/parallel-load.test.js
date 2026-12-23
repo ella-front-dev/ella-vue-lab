@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide } from '../parallel-load.js';
+import { failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide } from '../parallel-load';
 
 const now = () => Promise.resolve();
 const calls = modes => Object.fromEntries(Object.entries(modes).map(([k, m]) => [k, makeFakeApi(k, m, { wait: now })]));

@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { createPinia, setActivePinia } from 'pinia';
-import Path from '@/paths/routingPath.js';
-import useAuthStore from '@/stores/useAuthStore.js';
-import { guestRedirect, routeBiz } from '../route-biz.js';
+import Path from '@/paths/routingPath';
+import useAuthStore from '@/stores/useAuthStore';
+import { guestRedirect, routeBiz } from '../route-biz';
 
 describe('로그인 전 기업 화면 라우트', () => {
   beforeEach(() => {

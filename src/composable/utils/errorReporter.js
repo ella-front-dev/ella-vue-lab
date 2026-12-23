@@ -6,7 +6,7 @@
  *   → 사용자 안내는 세션당 한 번
  * - 보고 대상은 기본이 console.error. 서버가 생기면 setSink()로 바꾼다
  */
-import { isChunkLoadError } from './chunkRecovery.js';
+import { isChunkLoadError } from './chunkRecovery';
 
 export const LIMITS = {
   dedupeMs: 10000, // 같은 에러는 이 시간 안에 한 번만

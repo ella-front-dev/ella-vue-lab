@@ -2,7 +2,7 @@
  * 기업 홈 버튼이 이동할 곳. 로직은 페이지 이름(TARGET)만 정하고, 주소는 여기서 찾는다
  * 아직 만들지 않은 화면은 주소를 null로 둔다 → 화면은 그 버튼·링크를 그리지 않는다(hasTarget) (⚠️ 라우트 미정)
  */
-import Path from '@/paths/routingPath.js';
+import Path from '@/paths/routingPath';
 
 export const TARGET = {
   JOB_REGIST: 'jobRegist',

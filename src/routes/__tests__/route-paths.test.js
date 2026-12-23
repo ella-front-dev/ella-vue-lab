@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import Path from '@/paths/routingPath.js';
-import { routeAuth } from '../route-auth.js';
-import { routeJob } from '../route-job.js';
-import { routeBiz } from '../route-biz.js';
-import { experiments, findExperiment } from '@/lab/experiments.js';
+import Path from '@/paths/routingPath';
+import { routeAuth } from '../route-auth';
+import { routeJob } from '../route-job';
+import { routeBiz } from '../route-biz';
+import { experiments, findExperiment } from '@/lab/experiments';
 
 describe('연습장 주소', () => {
   it('샘플은 하나다: 메인은 /samples, 로그인·공고·기업 화면은 그 아래에 있다', () => {

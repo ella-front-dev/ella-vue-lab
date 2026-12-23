@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createApp, defineComponent } from 'vue';
-import { LIMITS, getStats, reportError, resetReporter, scrub, setNotifier, setSink } from '../errorReporter.js';
-import errorHandler from '@/plugins/errorHandler.js';
+import { LIMITS, getStats, reportError, resetReporter, scrub, setNotifier, setSink } from '../errorReporter';
+import errorHandler from '@/plugins/errorHandler';
 
-vi.mock('@/composable/utils/alertUtil.js', () => ({ showAlert: vi.fn() }));
+vi.mock('@/composable/utils/alertUtil', () => ({ showAlert: vi.fn() }));
 const alertState = { isShow: false };
-vi.mock('@/stores/useAlertStore.js', () => ({ default: () => alertState }));
-import { showAlert } from '@/composable/utils/alertUtil.js';
+vi.mock('@/stores/useAlertStore', () => ({ default: () => alertState }));
+import { showAlert } from '@/composable/utils/alertUtil';
 
 let sink;
 beforeEach(() => {

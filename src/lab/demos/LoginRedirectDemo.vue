@@ -42,7 +42,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { EdsBadge, EdsSelect } from '@ella-ds/vue';
-import { PAGES, judge, resolveAfterLogin } from './login-redirect.js';
+import { PAGES, judge, resolveAfterLogin } from './login-redirect';
 
 const NONE = '__none';
 const MEMBER_OPTIONS = [

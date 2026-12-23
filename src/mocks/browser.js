@@ -1,11 +1,11 @@
 import { setupWorker } from 'msw/browser';
-import { authHandlers } from '@/mocks/handlers/auth.js';
-import { jobHandlers } from '@/mocks/handlers/job.js';
-import { bizHandlers } from '@/mocks/handlers/biz.js';
-import { boardHandlers } from '@/mocks/handlers/board.js';
-import { resetDb } from '@/mocks/db.js';
-import { SCENARIOS } from '@/mocks/scenario.js';
-import { BIZ_CASES } from '@/mocks/bizCase.js';
+import { authHandlers } from '@/mocks/handlers/auth';
+import { jobHandlers } from '@/mocks/handlers/job';
+import { bizHandlers } from '@/mocks/handlers/biz';
+import { boardHandlers } from '@/mocks/handlers/board';
+import { resetDb } from '@/mocks/db';
+import { SCENARIOS } from '@/mocks/scenario';
+import { BIZ_CASES } from '@/mocks/bizCase';
 
 /*
  * 개발 모드에서만 켜는 MSW. 브라우저 콘솔에서 쓰는 도구

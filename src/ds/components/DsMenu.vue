@@ -45,7 +45,7 @@
 
 <script setup>
 import { nextTick, ref } from 'vue';
-import { nextUid } from '../uid.js';
+import { nextUid } from '../uid';
 
 defineProps({
   label: { type: String, default: '' },

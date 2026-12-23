@@ -1,9 +1,9 @@
 import axios from 'axios';
-import useAuthStore from '@/stores/useAuthStore.js';
-import { showAlert } from '@/composable/utils/alertUtil.js';
-import API from '@/end-point/end-points.js';
-import Path from '@/paths/routingPath.js';
-import { retryRequest } from '@/api/retry.js';
+import useAuthStore from '@/stores/useAuthStore';
+import { showAlert } from '@/composable/utils/alertUtil';
+import API from '@/end-point/end-points';
+import Path from '@/paths/routingPath';
+import { retryRequest } from '@/api/retry';
 
 /*
  * API 호출은 모두 이 파일을 거친다
@@ -45,7 +45,7 @@ const expireSession = () => {
   expiring ??= (async () => {
     useAuthStore().setLogout();
     await showAlert({ contents: ['로그인 정보가 만료되었어요. 다시 로그인해 주세요.'] });
-    const { default: router } = await import('@/routes/index.js');
+    const { default: router } = await import('@/routes/index');
     await router.push({ path: Path.auth.login, query: { redirect: router.currentRoute.value.fullPath } });
   })().finally(() => (expiring = null));
   return expiring;
