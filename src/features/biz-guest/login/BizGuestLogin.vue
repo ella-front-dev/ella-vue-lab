@@ -10,7 +10,8 @@
     <p class="biz-guest-login-or">간편 로그인</p>
     <ul class="biz-guest-social">
       <li v-for="social in SOCIAL_LOGINS" :key="social.key">
-        <eds-button variant="secondary" full-width :disabled="submitting" @click="onSocial(social.key)">{{ social.label }}</eds-button>
+        <!-- 로고 자리. 글자만 보이므로 읽는 이름은 aria-label로 준다 -->
+        <eds-button variant="secondary" icon-only :aria-label="social.label" :disabled="submitting" @click="onSocial(social.key)">{{ social.mark }}</eds-button>
       </li>
     </ul>
   </div>

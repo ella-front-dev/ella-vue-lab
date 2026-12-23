@@ -46,7 +46,9 @@ describe('BizGuest (로그인 전 기업 화면)', () => {
     expect(wrapper.text()).toContain('공지 하나');
     expect(wrapper.text()).toContain('질문 하나');
     expect(wrapper.find('input[autocomplete="username"]').exists()).toBe(true);
-    SOCIAL_LOGINS.forEach(s => expect(wrapper.text()).toContain(s.label));
+    // 간편 로그인은 로고 버튼이라 이름은 aria-label로 읽힌다
+    const socialNames = wrapper.findAll('.biz-guest-social button').map(b => b.attributes('aria-label'));
+    expect(socialNames).toEqual(SOCIAL_LOGINS.map(s => s.label));
   });
 
   it('탭을 누르면 해당 소개가 보인다', async () => {

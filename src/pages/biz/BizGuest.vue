@@ -22,8 +22,22 @@
           <template #default="{ active }">
             <template v-for="tab in INTRO_TABS" :key="tab.key">
               <div v-if="tab.key === active" class="biz-guest-intro-panel">
-                <p class="biz-guest-card-title">{{ tab.title }}</p>
-                <p class="biz-guest-sub">{{ tab.text }}</p>
+                <div class="biz-guest-intro-head">
+                  <div>
+                    <p class="biz-guest-intro-title">{{ tab.title }}</p>
+                    <p class="biz-guest-sub">{{ tab.text }}</p>
+                  </div>
+                  <ol class="biz-guest-steps" aria-label="시작하는 순서">
+                    <li v-for="(step, i) in tab.steps" :key="step"><span class="biz-guest-step-no" aria-hidden="true">{{ i + 1 }}</span>{{ step }}</li>
+                  </ol>
+                </div>
+                <ul class="biz-guest-points">
+                  <li v-for="point in tab.points" :key="point.title">
+                    <span class="biz-guest-point-icon"><app-icon :path="ICONS[point.icon]" :size="20" /></span>
+                    <p class="biz-guest-card-title">{{ point.title }}</p>
+                    <p class="biz-guest-sub">{{ point.text }}</p>
+                  </li>
+                </ul>
               </div>
             </template>
           </template>
@@ -42,11 +56,36 @@
 import { onMounted, ref } from 'vue';
 import { DsTabs } from '@ds';
 import { EdsCard } from '@ella-ds/vue';
+import {
+  mdiBellOutline,
+  mdiChartBar,
+  mdiContentSaveOutline,
+  mdiFormatListBulleted,
+  mdiMagnify,
+  mdiPencilOutline,
+  mdiRefresh,
+  mdiSendOutline,
+  mdiStarOutline,
+} from '@mdi/js';
+import AppIcon from '@/components/common/AppIcon.vue';
 import BizBoardCard from '@/features/biz-home/board/BizBoardCard.vue';
 import BizGuestBanner from '@/features/biz-guest/banner/BizGuestBanner.vue';
 import BizGuestLogin from '@/features/biz-guest/login/BizGuestLogin.vue';
 import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
 import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/features/biz-guest/content.js';
+
+// 서비스 소개 특징 카드의 아이콘 (content.js의 icon 이름 → 아이콘)
+const ICONS = {
+  form: mdiPencilOutline,
+  draft: mdiContentSaveOutline,
+  repost: mdiRefresh,
+  list: mdiFormatListBulleted,
+  bell: mdiBellOutline,
+  chart: mdiChartBar,
+  search: mdiMagnify,
+  star: mdiStarOutline,
+  send: mdiSendOutline,
+};
 
 const activeTab = ref(INTRO_TABS[0].key);
 const notices = ref([]);

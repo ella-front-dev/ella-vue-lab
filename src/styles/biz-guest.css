@@ -43,7 +43,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: var(--biz-gap);
-  align-items: start;
+  align-items: stretch;
 }
 
 .biz-guest-main {
@@ -54,10 +54,27 @@
 }
 
 /* 롤링 배너 */
+/* 배너가 남는 높이를 채워 왼쪽 열 아래 끝을 로그인 카드와 맞춘다 (슬라이드까지 높이를 넘겨 준다) */
 .biz-guest-banner {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
   overflow: hidden;
   border-radius: var(--eds-radius-card);
   box-shadow: var(--eds-shadow-card-sm);
+}
+
+.biz-guest-banner .ds-carousel-viewport,
+.biz-guest-banner .ds-carousel-track {
+  flex-grow: 1;
+}
+
+.biz-guest-banner .ds-carousel-viewport {
+  display: flex;
+}
+
+.biz-guest-banner .ds-carousel-slide > .biz-guest-banner-slide {
+  height: 100%;
 }
 
 .biz-guest-banner-slide {
@@ -177,13 +194,21 @@
   background: var(--eds-color-border-default);
 }
 
+/* 간편 로그인: 동그란 로고 버튼 한 줄 */
 .biz-guest-social {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.biz-guest-social .eds-button {
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+  border-radius: 50%;
 }
 
 /* 서비스 소개 */
@@ -194,11 +219,96 @@
 .biz-guest-intro-panel {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 24px;
   margin-top: 16px;
   padding: var(--eds-size-card-padding);
   border: 1px solid var(--biz-tint-line);
   border-radius: var(--eds-radius-card);
+  background: var(--biz-tint);
+}
+
+.biz-guest-intro-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.biz-guest-intro-title {
+  margin-bottom: 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 시작하는 순서: 번호 동그라미 + 글자, 사이에 짧은 선 */
+.biz-guest-steps {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  list-style: none;
+}
+
+.biz-guest-steps li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.biz-guest-steps li + li::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  margin-right: 2px;
+  background: var(--biz-tint-line);
+}
+
+.biz-guest-step-no {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--eds-color-text-on-action);
+  border-radius: 50%;
+  background: var(--eds-color-action-primary-bg);
+}
+
+.biz-guest-points {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.biz-guest-points li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border: 1px solid var(--eds-color-border-default);
+  border-radius: var(--eds-radius-control);
+  background: var(--eds-color-bg-surface);
+}
+
+.biz-guest-point-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  color: var(--eds-color-text-link);
+  border: 1px solid var(--biz-tint-line);
+  border-radius: 50%;
   background: var(--biz-tint);
 }
 
@@ -242,7 +352,13 @@
     padding-top: 16px;
   }
 
+  .biz-guest-intro-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .biz-guest-promos,
+  .biz-guest-points,
   .biz-guest-boards {
     grid-template-columns: minmax(0, 1fr);
   }
