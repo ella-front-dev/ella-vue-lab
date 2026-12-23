@@ -5,7 +5,7 @@ import DsCarousel from '../components/DsCarousel.vue';
 
 const items = [{ id: 1 }, { id: 2 }, { id: 3 }];
 
-function make(props = {}) {
+function make(props: Record<string, unknown> = {}) {
   return mount(DsCarousel, {
     props: { items, interval: 1000, ...props },
     slots: { default: '<template #default="{ item }">{{ item.id }}</template>' },
@@ -13,8 +13,12 @@ function make(props = {}) {
 }
 
 describe('DsCarousel', () => {
-  beforeEach(() => vi.useFakeTimers());
-  afterEach(() => vi.useRealTimers());
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('간격마다 다음 장으로 넘기고 마지막 다음은 처음으로 돌아간다', async () => {
     const wrapper = make();
@@ -63,7 +67,7 @@ describe('DsCarousel', () => {
 
   it('컨트롤에 포커스가 있어도 재생으로 바꾸면 다시 넘어간다', async () => {
     const wrapper = make({ autoplay: false });
-    const toggle = wrapper.find('.ds-carousel-toggle-icon').element.parentElement;
+    const toggle = wrapper.find('.ds-carousel-toggle-icon').element.parentElement!;
     toggle.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
     await wrapper.findAll('.ds-carousel-btn')[2].trigger('click');
     await vi.advanceTimersByTimeAsync(1000);

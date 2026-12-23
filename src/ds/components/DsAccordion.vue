@@ -30,28 +30,30 @@
   </ul>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue';
+import type { DsAccordionItem } from '../types';
 import { nextUid } from '../uid';
 
 const props = defineProps({
   // 펼쳐진 항목의 key (없으면 빈 문자열). 한 번에 하나만 펼친다
   modelValue: { type: String, default: '' },
   // [{ key, title }]
-  items: { type: Array, default: () => [] },
+  items: { type: Array as PropType<DsAccordionItem[]>, default: () => [] },
 });
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits<{ 'update:modelValue': [key: string] }>();
 
 const uid = nextUid('ds-acc');
 
-function buttonId(key) {
+function buttonId(key: string) {
   return `${uid}-button-${key}`;
 }
 
-function panelId(key) {
+function panelId(key: string) {
   return `${uid}-panel-${key}`;
 }
 
-function toggle(key) {
+function toggle(key: string) {
   emit('update:modelValue', key === props.modelValue ? '' : key);
 }
 </script>

@@ -13,7 +13,9 @@
   </component>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue';
+
 // href가 있으면 <a>, 없으면 클릭 이벤트용 <button>. 화면 이동은 쓰는 쪽에서 처리한다
 defineProps({
   href: { type: String, default: '' },
@@ -21,7 +23,7 @@ defineProps({
   external: { type: Boolean, default: false },
   // 글 끝의 화살표 (더 보기 같은 링크)
   arrow: { type: Boolean, default: false },
-  tone: { type: String, default: 'default', validator: (v) => ['default', 'muted', 'primary'].includes(v) },
+  tone: { type: String as PropType<'default' | 'muted' | 'primary'>, default: 'default', validator: (v: string) => ['default', 'muted', 'primary'].includes(v) },
 });
 </script>
 

@@ -39,7 +39,7 @@ describe('DsTabs', () => {
   it('클릭하면 해당 key로 갱신 이벤트를 보낸다', async () => {
     const wrapper = make('a');
     await wrapper.findAll('[role="tab"]')[1].trigger('click');
-    expect(wrapper.emitted('update:modelValue')[0]).toEqual(['b']);
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['b']);
   });
 
   it('이미 선택된 탭을 누르면 이벤트를 보내지 않는다', async () => {
@@ -51,17 +51,17 @@ describe('DsTabs', () => {
   it('오른쪽 방향키는 다음 탭, 마지막에서는 처음으로 돌아간다', async () => {
     const first = make('a');
     await first.findAll('[role="tab"]')[0].trigger('keydown', { key: 'ArrowRight' });
-    expect(first.emitted('update:modelValue')[0]).toEqual(['b']);
+    expect(first.emitted('update:modelValue')![0]).toEqual(['b']);
 
     const last = make('c');
     await last.findAll('[role="tab"]')[2].trigger('keydown', { key: 'ArrowRight' });
-    expect(last.emitted('update:modelValue')[0]).toEqual(['a']);
+    expect(last.emitted('update:modelValue')![0]).toEqual(['a']);
   });
 
   it('왼쪽 방향키는 이전 탭, 처음에서는 마지막으로 간다', async () => {
     const wrapper = make('a');
     await wrapper.findAll('[role="tab"]')[0].trigger('keydown', { key: 'ArrowLeft' });
-    expect(wrapper.emitted('update:modelValue')[0]).toEqual(['c']);
+    expect(wrapper.emitted('update:modelValue')![0]).toEqual(['c']);
   });
 
   it('방향키로 옮기면 포커스도 함께 옮겨진다', async () => {

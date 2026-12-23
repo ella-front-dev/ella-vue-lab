@@ -17,26 +17,26 @@
   </span>
 </template>
 
-<script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue';
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, type PropType } from 'vue';
 import { nextUid } from '../uid';
 
 defineProps({
   // 말풍선에 보일 전체 문구
   text: { type: String, required: true },
-  placement: { type: String, default: 'bottom', validator: (v) => ['top', 'bottom'].includes(v) },
+  placement: { type: String as PropType<'top' | 'bottom'>, default: 'bottom', validator: (v: string) => ['top', 'bottom'].includes(v) },
 });
 
 const tipId = nextUid('ds-tooltip');
-const root = ref(null);
+const root = ref<HTMLElement | null>(null);
 const open = ref(false);
 let touch = false;
 
 // 마우스는 올리면 열고 벗어나면 닫는다. 터치는 탭하면 열고 닫는다
-const isMouse = (e) => e.pointerType === 'mouse';
-const onEnter = (e) => { if (isMouse(e)) open.value = true; };
-const onLeave = (e) => { if (isMouse(e)) open.value = false; };
-const onDown = (e) => { touch = !isMouse(e); };
+const isMouse = (e: PointerEvent) => e.pointerType === 'mouse';
+const onEnter = (e: PointerEvent) => { if (isMouse(e)) open.value = true; };
+const onLeave = (e: PointerEvent) => { if (isMouse(e)) open.value = false; };
+const onDown = (e: PointerEvent) => { touch = !isMouse(e); };
 // 터치 탭은 초점이 먼저 오므로, 여기서 열면 곧이은 click이 다시 닫아 버린다. 탭은 click이 맡는다
 const onFocus = () => { if (!touch) open.value = true; };
 const onClick = () => {
@@ -45,7 +45,7 @@ const onClick = () => {
   open.value = !open.value;
 };
 // 바깥을 누르면 닫는다 (터치에서는 초점이 안 옮겨질 수 있다)
-const onOutside = (e) => { if (open.value && !root.value?.contains(e.target)) open.value = false; };
+const onOutside = (e: PointerEvent) => { if (open.value && !root.value?.contains(e.target as Node | null)) open.value = false; };
 
 onMounted(() => document.addEventListener('pointerdown', onOutside));
 onBeforeUnmount(() => document.removeEventListener('pointerdown', onOutside));

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { mount } from '@vue/test-utils';
+import { mount, type VueWrapper } from '@vue/test-utils';
 import DsMenu from '../components/DsMenu.vue';
 
 const items = [
@@ -9,19 +9,21 @@ const items = [
   { key: 'c', label: '다' },
 ];
 
-const wrappers = [];
-function make(props = {}) {
+const wrappers: VueWrapper[] = [];
+function make(props: Record<string, unknown> = {}) {
   const wrapper = mount(DsMenu, { props: { label: '메뉴', items, ...props }, attachTo: document.body });
   wrappers.push(wrapper);
   return wrapper;
 }
-const pointer = (wrapper, type, pointerType) => {
-  const e = new Event(type, { bubbles: true });
+// jsdom에는 PointerEvent가 없어 Event에 pointerType만 붙인다
+type PointerLike = Event & { pointerType?: string };
+const pointer = (wrapper: VueWrapper, type: string, pointerType: string) => {
+  const e: PointerLike = new Event(type, { bubbles: true });
   e.pointerType = pointerType;
   wrapper.element.dispatchEvent(e);
 };
-const list = (wrapper) => wrapper.find('[role="menu"]');
-const buttons = (wrapper) => wrapper.findAll('[role="menuitem"]');
+const list = (wrapper: VueWrapper) => wrapper.find('[role="menu"]');
+const buttons = (wrapper: VueWrapper) => wrapper.findAll('[role="menuitem"]');
 
 afterEach(() => {
   wrappers.splice(0).forEach((w) => w.unmount());
@@ -59,7 +61,7 @@ describe('DsMenu', () => {
     const wrapper = make();
     pointer(wrapper, 'pointerenter', 'mouse');
     const trigger = wrapper.find('.ds-menu-trigger');
-    const down = new Event('pointerdown', { bubbles: true });
+    const down: PointerLike = new Event('pointerdown', { bubbles: true });
     down.pointerType = 'mouse';
     trigger.element.dispatchEvent(down);
     await trigger.trigger('click');
@@ -90,7 +92,7 @@ describe('DsMenu', () => {
     const wrapper = make();
     await wrapper.find('.ds-menu-trigger').trigger('click');
     await buttons(wrapper)[1].trigger('click');
-    expect(wrapper.emitted('select')[0][0]).toEqual(items[1]);
+    expect(wrapper.emitted('select')![0][0]).toEqual(items[1]);
     expect(wrapper.find('.ds-menu-trigger').attributes('aria-expanded')).toBe('false');
   });
 

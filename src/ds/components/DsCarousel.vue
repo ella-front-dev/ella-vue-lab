@@ -25,7 +25,7 @@
           aria-roledescription="slide"
           :aria-label="`${i + 1} / ${items.length}`"
           :aria-hidden="i === index ? undefined : 'true'"
-          :inert="i === index ? undefined : ''"
+          :inert="i === index ? undefined : INERT"
         >
           <slot :item="item" :index="i" />
         </li>
@@ -52,11 +52,11 @@
   </section>
 </template>
 
-<script setup>
-import { computed, ref, watch, watchEffect } from 'vue';
+<script setup lang="ts" generic="T">
+import { computed, ref, watch, watchEffect, type PropType } from 'vue';
 
 const props = defineProps({
-  items: { type: Array, default: () => [] },
+  items: { type: Array as PropType<T[]>, default: () => [] },
   // 처음에 자동으로 넘길지 (마운트할 때 한 번만 읽는다). 사용자가 움직임을 줄이도록 설정했으면 멈춰 둔다
   autoplay: { type: Boolean, default: true },
   // 한 장을 보여 주는 시간(ms)
@@ -68,7 +68,10 @@ const props = defineProps({
   prevLabel: { type: String, default: '이전' },
   nextLabel: { type: String, default: '다음' },
 });
-const emit = defineEmits(['change']);
+const emit = defineEmits<{ change: [index: number] }>();
+
+// Vue 타입은 inert를 boolean으로 받지만, 전환 전과 같은 값(inert="")을 그대로 넘긴다
+const INERT = '' as unknown as boolean;
 
 const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -89,7 +92,7 @@ watchEffect((onCleanup) => {
 });
 
 // 직접 넘기기. 끝에서는 반대쪽으로 이어진다
-function go(step) {
+function go(step: number) {
   const count = props.items.length;
   index.value = (index.value + step + count) % count;
 }

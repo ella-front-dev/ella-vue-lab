@@ -36,26 +36,27 @@
   </div>
 </template>
 
-<script setup>
-import { computed, ref } from 'vue';
+<script setup lang="ts">
+import { computed, ref, type PropType } from 'vue';
+import type { DsTabItem } from '../types';
 import { nextUid } from '../uid';
 
 const props = defineProps({
   // 선택된 탭의 key
   modelValue: { type: String, default: '' },
   // [{ key, label, count? }]
-  items: { type: Array, default: () => [] },
+  items: { type: Array as PropType<DsTabItem[]>, default: () => [] },
   // 탭 목록의 이름 (보조 기기용)
   label: { type: String, default: '' },
 });
-const emit = defineEmits(['update:modelValue']);
+const emit = defineEmits<{ 'update:modelValue': [key: string] }>();
 
 const uid = nextUid('ds-tabs');
 const panelId = `${uid}-panel`;
-const tabRefs = ref([]);
+const tabRefs = ref<HTMLButtonElement[]>([]);
 
 // key에 공백 같은 문자가 있어도 id가 깨지지 않게 한다
-function tabId(key) {
+function tabId(key: string) {
   return `${uid}-tab-${String(key).replace(/\W+/g, '_')}`;
 }
 
@@ -63,12 +64,12 @@ function tabId(key) {
 const hasActive = computed(() => props.items.some((item) => item.key === props.modelValue));
 const tabbableKey = computed(() => (hasActive.value ? props.modelValue : props.items[0]?.key));
 
-function select(key) {
+function select(key: string) {
   if (key !== props.modelValue) emit('update:modelValue', key);
 }
 
 // 방향키: 이전·다음 탭으로 (끝에서 반대쪽으로 이어짐), Home·End: 첫·끝 탭으로. 선택과 포커스를 함께 옮긴다
-function move(from, step, to) {
+function move(from: number, step: number, to?: number) {
   const count = props.items.length;
   if (count === 0) return;
   const next = to !== undefined ? to : (from + step + count) % count;
