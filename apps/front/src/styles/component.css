@@ -25,7 +25,7 @@
 }
 
 /*
- * 공통 컴포넌트: 클래스 이름은 비공개 스타일과 같다. @ella-ds 컴포넌트에 붙여 쓴다 (이 파일은 레이어 밖이라 DS 스타일을 덮는다)
+ * 공통 컴포넌트: @ella-ds 컴포넌트에 붙여 쓴다 (이 파일은 레이어 밖이라 DS 스타일을 덮는다)
  *   <eds-button class="btn _primary _size40">
  *   <eds-button variant="ghost" class="btn-link _size14 _gray-500 no-line _arrow">
  *   <eds-badge class="flag _primary">

@@ -85,7 +85,7 @@
   justify-content: center;
 }
 
-/* 기업 회원 헤더: header-bottom 한 줄 (배치는 styles/shared/biz-home.css) */
+/* 기업 회원 헤더: header-bottom 한 줄 (배치는 styles/biz-home.css) */
 .header-bottom {
   background: var(--cool-gray-0);
 }

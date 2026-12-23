@@ -35,6 +35,6 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 테스트 계정(MSW): `user01`(개인) / `biz01`·`biz02`(기업), 비밀번호 `test1234`. 개발 모드(MSW)에서는 로그인 화면에 `biz01`/`test1234`가 미리 채워진다(운영 빌드에는 없음). 공고 수정·삭제는 작성자 본인만 (`ownerId`). 예전에 저장된 MSW 데이터는 전부 biz01 것으로 보이니, biz02 공고를 보려면 콘솔에서 `__mock.reset()`
 
 ## 스타일
-`src/styles/public/main.css`(공통·레이아웃·페이지별)와 `src/styles/shared/main.css`(기업 홈 등 화면 배치)를 불러온다.
+`src/styles/main.css` 하나가 공통·레이아웃·페이지별 CSS를 모두 불러온다.
 - 레이아웃 클래스: `wrapper`, `header`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등. 글자 `title-20/18/16/14`, `txt-16/14/13/12`
 - 버튼·배지·카드 같은 일반 부품은 ella-ds 컴포넌트를 쓴다. 화면 배치와 업무 전용 부품만 여기서 그린다

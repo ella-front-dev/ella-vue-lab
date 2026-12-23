@@ -12,3 +12,5 @@
 @import 'member.css'; /* 로그인 */
 @import 'content.css'; /* 채용 공고 */
 @import 'mainPage.css'; /* 메인, 404, 점검 */
+@import 'biz-home.css'; /* 기업 홈 */
+@import 'biz-guest.css'; /* 로그인 전 기업 화면 */

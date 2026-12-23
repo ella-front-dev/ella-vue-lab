@@ -17,9 +17,8 @@ if (import.meta.env.MODE === 'dev' && import.meta.env.VITE_USE_MSW !== 'N') {
   await startMock();
 }
 
-// 화면 스타일 (공통·레이아웃, 그다음 화면 배치)
-await import('@/styles/public/main.css');
-await import('@/styles/shared/main.css');
+// 화면 스타일
+await import('@/styles/main.css');
 
 createApp(App)
   .use(createPinia().use(createPersistedState()))
