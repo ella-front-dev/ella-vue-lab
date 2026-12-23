@@ -24,8 +24,9 @@ export const TARGET_PATH = {
   [TARGET.JOB_REGIST]: Path.job.regist,
   [TARGET.JOB_REPOST]: null,
   [TARGET.JOB_DRAFT]: null,
-  [TARGET.JOB_MANAGE_ING]: null,
-  [TARGET.JOB_MANAGE_WAIT]: null,
+  // 공고 관리 화면이 아직 없어 공고 목록으로 보낸다
+  [TARGET.JOB_MANAGE_ING]: Path.job.list,
+  [TARGET.JOB_MANAGE_WAIT]: Path.job.list,
   [TARGET.JOB_EDIT_PAYMENT]: null,
   [TARGET.APPLICANT_LIST]: null,
   [TARGET.APPLICANT_UNREAD]: null,

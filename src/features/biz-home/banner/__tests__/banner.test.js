@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listEligibleBanners, selectBanner } from '../banner.js';
+import { listBanners, listEligibleBanners, selectBanner } from '../banner.js';
 import { daysAgo, daysLater, fixedRandom, makeContext, makeJob, makePass, NOW } from '@/features/biz-home/shared/__tests__/fixtures.js';
 
 describe('배너 노출 엔진', () => {
@@ -114,5 +114,20 @@ describe('배너 노출 엔진', () => {
     expect(banner.title).toBe(`${'가'.repeat(30)}…`);
     expect(banner.desc).toBe('나'.repeat(30));
     expect(banner.button.focus).toBe('P1');
+  });
+});
+
+describe('롤링 배너 목록 (listBanners)', () => {
+  it('영업허가증 배너는 맨 앞, 나머지는 BANNERS 순서로 모두', () => {
+    const ctx = makeContext({
+      license: { status: 'REQUESTED' },
+      coupons: [{ name: '할인 쿠폰', usable: true, isFirstPurchase: false }],
+      unreadApplicants: 2,
+    });
+    expect(listBanners(ctx, NOW, fixedRandom(0)).map(b => b.key)).toEqual(['license', 'coupon', 'unreadApplicant']);
+  });
+
+  it('대상이 없으면 빈 배열', () => {
+    expect(listBanners(makeContext({ license: { status: 'NOT_TARGET' } }), NOW, fixedRandom(0))).toEqual([]);
   });
 });

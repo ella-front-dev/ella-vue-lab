@@ -35,7 +35,13 @@ export const RECENT_JOB = {
 };
 
 export const JOB_TABS = {
-  maxItems: 3,
+  // 탭마다 보여 줄 공고 수. 나머지는 "공고 전체 보기"로
+  maxItems: 5,
+};
+
+export const TODO = {
+  // ⚠️ "재등록 가능 공고" 정의 미정. 가정: 마감한 지 이 기간 안인 공고
+  repostWithinDays: 30,
 };
 
 export const TALENT = {

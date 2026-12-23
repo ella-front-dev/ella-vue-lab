@@ -2,16 +2,19 @@
   <section class="ly-contents biz-home-page">
     <template v-if="ready">
       <div class="cont-block-inner">
-        <div class="biz-home-top" :class="{ 'no-promo': !home?.banner }">
-          <biz-status-card v-if="home" class="area-status" :stats="home.summary.stats" :recent="home.recent" :tabs="home.tabs" @changed="reload" />
-          <biz-banner v-if="home?.banner" class="area-promo" :banner="home.banner" />
-          <biz-product-card class="area-product" :products="home?.summary.products" />
-          <biz-company-card class="area-company" :company="home?.company" :consultant="home?.consultant" />
-          <biz-talent-card class="area-talent" :talents="home?.talents" />
+        <div class="biz-home-top">
+          <div class="biz-home-col biz-home-col-main">
+            <biz-todo-card v-if="home" :todos="home.todos" />
+            <biz-status-card v-if="home" class="biz-home-grow" :recent="home.recent" :tabs="home.tabs" @changed="reload" />
+          </div>
+          <div class="biz-home-col biz-home-col-side">
+            <biz-company-card :company="home?.company" :consultant="home?.consultant" />
+            <biz-product-card :products="home?.summary.products" />
+            <biz-banner v-if="home?.banners.length" :banners="home.banners" />
+          </div>
         </div>
+        <biz-talent-card class="biz-home-talent" :talents="home?.talents" />
       </div>
-
-      <biz-guide />
 
       <div class="cont-block-inner">
         <div class="biz-home-boards">
@@ -19,6 +22,8 @@
           <biz-board-card title="자주하는 질문" type="faq" :items="faqs" />
         </div>
       </div>
+
+      <biz-guide />
     </template>
     <biz-coachmark v-if="showCoachmark" @close="onCoachmarkClose" />
   </section>
@@ -28,6 +33,7 @@
 import { onMounted, ref } from 'vue';
 import useCommonStore from '@/stores/useCommonStore.js';
 import BizStatusCard from '@/features/biz-home/job-summary/BizStatusCard.vue';
+import BizTodoCard from '@/features/biz-home/job-summary/BizTodoCard.vue';
 import BizBanner from '@/features/biz-home/banner/BizBanner.vue';
 import BizCoachmark from '@/features/biz-home/coachmark/BizCoachmark.vue';
 import BizCompanyCard from '@/features/biz-home/company/BizCompanyCard.vue';
@@ -39,7 +45,7 @@ import { actionBizCompany, actionBizDrafts, actionBizJobs, actionBizResumes } fr
 import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
 import { showFail } from '@/composable/utils/alertUtil.js';
 import { dataOf, firstFailure } from '@/features/biz-home/partial-load/partialLoad.js';
-import { selectBanner } from '@/features/biz-home/banner/banner.js';
+import { listBanners } from '@/features/biz-home/banner/banner.js';
 import {
   coachmarkCookieExpires,
   hasDontShowCookie,
@@ -54,6 +60,7 @@ import { buildJobTabs } from '@/features/biz-home/job-summary/jobTabs.js';
 import { isIngJob } from '@/features/biz-home/shared/rules.js';
 import { selectRecentJob } from '@/features/biz-home/job-summary/recentJob.js';
 import { buildSummary } from '@/features/biz-home/job-summary/summary.js';
+import { buildTodos } from '@/features/biz-home/job-summary/todo.js';
 import { pickTalents } from '@/features/biz-home/talent/talent.js';
 import { timeOf } from '@/features/biz-home/shared/text.js';
 
@@ -80,7 +87,8 @@ const buildHome = ({ company, jobs, drafts, resumes }, now) => {
 
   return {
     company,
-    banner: selectBanner({ ...company, jobs, unreadApplicants: sumOf(ingJobs, 'unreadCount') }, now, Math.random),
+    banners: listBanners({ ...company, jobs, unreadApplicants: sumOf(ingJobs, 'unreadCount') }, now, Math.random),
+    todos: buildTodos(jobs, now),
     summary: buildSummary({ jobs, passes: company.passes, coupons: company.coupons }, now),
     recent: selectRecentJob(jobs, drafts, now),
     tabs: buildJobTabs(ingJobs, waitJobs),

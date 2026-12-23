@@ -1,31 +1,35 @@
 <template>
-  <div class="biz-home-promo">
-    <p class="txt-12">{{ banner.tag }}</p>
-    <p class="title-18">{{ banner.title }}</p>
-    <div class="promo-foot">
-      <ds-tooltip v-if="banner.descFull" :text="banner.descFull"><span class="txt-12">{{ banner.desc }}</span></ds-tooltip>
-      <span v-else class="txt-12">{{ banner.desc }}</span>
-      <eds-button
-        v-if="banner.button && hasTarget(banner.button.target)"
-        class="btn _white _size32"
-        :disabled="banner.button.disabled"
-        @click="goTarget(router, banner.button.target, banner.button.newWindow)"
-      >
-        {{ banner.button.label }}
-      </eds-button>
-    </div>
-  </div>
+  <ds-carousel class="biz-home-promo" :items="banners" label="혜택·안내 배너" :interval="5000">
+    <template #default="{ item }">
+      <div class="biz-home-promo-slide">
+        <p class="txt-12 text-bold biz-home-promo-tag">{{ item.tag }}</p>
+        <p class="title-16">{{ item.title }}</p>
+        <ds-tooltip v-if="item.descFull" :text="item.descFull"><span class="txt-13 text-gray-600">{{ item.desc }}</span></ds-tooltip>
+        <span v-else-if="item.desc" class="txt-13 text-gray-600">{{ item.desc }}</span>
+        <eds-button
+          v-if="item.button && hasTarget(item.button.target)"
+          class="biz-home-promo-btn"
+          variant="secondary"
+          size="sm"
+          :disabled="item.button.disabled"
+          @click="goTarget(router, item.button.target, item.button.newWindow)"
+        >
+          {{ item.button.label }}
+        </eds-button>
+      </div>
+    </template>
+  </ds-carousel>
 </template>
 
 <script setup>
 import { useRouter } from 'vue-router';
 import { EdsButton } from '@ella-ds/vue';
-import { DsTooltip } from '@ds';
+import { DsCarousel, DsTooltip } from '@ds';
 import { goTarget, hasTarget } from '@/features/biz-home/shared/targets.js';
 
 defineProps({
-  // selectBanner 결과: { tag, title, desc?, button? }
-  banner: { type: Object, required: true },
+  // listBanners 결과: [{ key, tag, title, desc?, button? }]
+  banners: { type: Array, required: true },
 });
 
 const router = useRouter();

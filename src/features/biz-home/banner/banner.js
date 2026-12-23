@@ -157,3 +157,16 @@ export const selectBanner = (ctx, now, random) => {
   const key = BANNER.licenseFirst && keys.includes('license') ? 'license' : pickOne(keys, random);
   return BANNERS.find(b => b.key === key).build(ctx, now, random);
 };
+
+/**
+ * 돌려 보여 줄 배너 전부 (롤링 배너). 영업허가증 배너가 대상이면 맨 앞에 고정하고, 나머지는 BANNERS 순서
+ * @param {BannerContext} ctx
+ * @param {Date} now
+ * @param {() => number} random 같은 종류 안에서 하나를 고를 때 (프로모션·이용권)
+ * @returns {BannerModel[]}
+ */
+export const listBanners = (ctx, now, random) => {
+  const keys = listEligibleBanners(ctx, now);
+  const ordered = BANNER.licenseFirst && keys.includes('license') ? ['license', ...keys.filter(k => k !== 'license')] : keys;
+  return ordered.map(key => BANNERS.find(b => b.key === key).build(ctx, now, random));
+};

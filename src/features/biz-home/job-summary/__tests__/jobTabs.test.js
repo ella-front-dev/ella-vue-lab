@@ -38,11 +38,11 @@ describe('대기 중 공고', () => {
 });
 
 describe('일자리 탭', () => {
-  it('진행 중은 최근 게재순 3건, 탭에 전체 건수', () => {
-    const jobs = [1, 2, 3, 4].map(i => makeJob({ jobId: i, postedAt: daysAgo(10 - i) }));
+  it('진행 중은 최근 게재순 5건, 탭에 전체 건수', () => {
+    const jobs = [1, 2, 3, 4, 5, 6].map(i => makeJob({ jobId: i, postedAt: daysAgo(10 - i) }));
     const tab = buildJobTabs(jobs, []).ing;
-    expect(tab.label).toBe('진행 중 (4)');
-    expect(tab.items.map(item => item.jobId)).toEqual([4, 3, 2]);
+    expect(tab.label).toBe('진행 중 (6)');
+    expect(tab.items.map(item => item.jobId)).toEqual([6, 5, 4, 3, 2]);
     expect(tab.registGuide).toBeNull();
   });
 

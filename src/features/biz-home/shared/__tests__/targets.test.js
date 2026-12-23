@@ -5,7 +5,8 @@ import { hasTarget, TARGET, TARGET_PATH, targetAttrs } from '../targets.js';
 describe('이동할 화면 (targets)', () => {
   it('주소가 있는 화면만 hasTarget이 true', () => {
     expect(hasTarget(TARGET.JOB_REGIST)).toBe(true);
-    expect(hasTarget(TARGET.JOB_MANAGE_ING)).toBe(false);
+    expect(hasTarget(TARGET.JOB_MANAGE_ING)).toBe(true);
+    expect(hasTarget(TARGET.APPLICANT_LIST)).toBe(false);
     expect(hasTarget('없는 이름')).toBe(false);
     expect(hasTarget(undefined)).toBe(false);
   });
