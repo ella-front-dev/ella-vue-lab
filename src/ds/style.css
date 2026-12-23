@@ -4,28 +4,28 @@
  */
 :root {
   /* 색: 브랜드 */
-  --ds-color-primary: #3d6ef2;
-  --ds-color-primary-strong: #2f58c9;
-  --ds-color-primary-soft: #f2f6ff;
-  --ds-color-primary-line: #cfdcfb;
+  --ds-color-primary: var(--eds-color-action-primary-bg);
+  --ds-color-primary-strong: var(--eds-color-action-primary-bg-hover);
+  --ds-color-primary-soft: var(--eds-color-feedback-info-bg);
+  --ds-color-primary-line: var(--eds-color-feedback-info-border);
 
   /* 색: 글자 (진한 순) */
-  --ds-text-strong: #14171c;
-  --ds-text-default: #2a2f37;
-  --ds-text-sub: #565d6a;
-  --ds-text-mute: #6b7380;
-  --ds-text-inverse: #fff;
+  --ds-text-strong: var(--eds-color-text-primary);
+  --ds-text-default: var(--eds-color-text-primary);
+  --ds-text-sub: var(--eds-color-text-secondary);
+  --ds-text-mute: var(--eds-color-text-secondary);
+  --ds-text-inverse: #fff; /* 이미지 위 컨트롤 글자. 테마와 상관없이 흰색 */
 
   /* 색: 면과 선 */
-  --ds-surface: #fff;
-  --ds-surface-subtle: #f6f7f9;
-  --ds-line: #dfe3ea;
-  --ds-line-subtle: #eceff4;
-  --ds-line-strong: #b9c0cd;
+  --ds-surface: var(--eds-color-bg-surface);
+  --ds-surface-subtle: var(--eds-color-bg-subtle);
+  --ds-line: var(--eds-color-border-default);
+  --ds-line-subtle: var(--eds-color-border-default);
+  --ds-line-strong: var(--eds-color-border-strong);
 
   /* 색: 상태 */
-  --ds-color-danger: #e0385a;
-  --ds-color-danger-soft: #fdeff2;
+  --ds-color-danger: var(--eds-color-feedback-danger-text);
+  --ds-color-danger-soft: var(--eds-color-feedback-danger-bg);
 
   /* 색: 이미지 위에 얹는 컨트롤 배경 */
   --ds-overlay: rgb(20 23 28 / 70%);

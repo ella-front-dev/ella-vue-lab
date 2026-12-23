@@ -1,26 +1,26 @@
-/* 화면 CSS가 함께 쓰는 변수 */
+/* 화면 CSS가 함께 쓰는 변수. 색은 ella-ds 테마 변수(--eds-*)를 가리켜 테마·다크 모드를 따라간다 */
 :root {
   /* 주 색상 */
-  --primary-blue-900: #1f6feb;
-  --primary-blue-700: #4a8cf0;
-  --primary-blue-300: #9dc0f7;
-  --primary-blue-100: #dbe8fd;
-  --primary-blue-50: #f1f6fe;
+  --primary-blue-900: var(--eds-color-action-primary-bg);
+  --primary-blue-700: var(--eds-color-action-primary-bg-hover);
+  --primary-blue-300: var(--eds-color-feedback-info-border);
+  --primary-blue-100: var(--eds-color-action-secondary-bg-hover);
+  --primary-blue-50: var(--eds-color-feedback-info-bg);
 
   /* 회색 */
-  --cool-gray-900: #1f2329;
-  --cool-gray-700: #3f4652;
-  --cool-gray-600: #4b5260;
-  --cool-gray-500: #7d8595;
-  --cool-gray-300: #c3c9d4;
-  --cool-gray-200: #dfe3ea;
-  --cool-gray-100: #ebeef3;
-  --cool-gray-50: #f6f7f9;
-  --cool-gray-0: #fff;
+  --cool-gray-900: var(--eds-color-text-primary);
+  --cool-gray-700: var(--eds-color-text-primary);
+  --cool-gray-600: var(--eds-color-text-secondary);
+  --cool-gray-500: var(--eds-color-text-secondary);
+  --cool-gray-300: var(--eds-color-border-strong);
+  --cool-gray-200: var(--eds-color-border-default);
+  --cool-gray-100: var(--eds-color-bg-subtle);
+  --cool-gray-50: var(--eds-color-bg-canvas);
+  --cool-gray-0: var(--eds-color-bg-surface);
 
   /* 상태 */
-  --status-normal: #23845f;
-  --status-error: #d93654;
+  --status-normal: var(--eds-color-feedback-success-text);
+  --status-error: var(--eds-color-feedback-danger-text);
 
   /* 글자 크기 */
   --text-28: 28px;

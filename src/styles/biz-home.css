@@ -1,38 +1,15 @@
 /*
- * 기업 회원 홈 배치 (pages/biz/BizHome.vue, components/biz/home/, 기업 헤더)
+ * 기업 회원 홈 배치 (pages/biz/BizHome.vue, components/biz/home/)
  * 값은 직접 쓰지 않고 변수만 쓴다
  * → 글자 크기·색·버튼은 공통 클래스(title-18, btn _primary …)와 변수가 정하고, 여기서는 배치만 정한다
  */
-
-/* 기업 헤더: 로고 + 로그아웃 한 줄 */
-.header-bottom .biz-header-inner {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  width: 100%;
-  max-width: none;
-  padding: 0 32px;
-}
-
-.biz-header-inner .logo {
-  flex-shrink: 0;
-  font-size: var(--text-24);
-  font-weight: 800;
-  color: var(--primary-blue-900);
-}
-
-.biz-header-inner .header-bottom-utils {
-  flex-shrink: 0;
-  margin-left: auto;
-}
 
 /* 화면 공통 */
 .biz-home-page {
   padding-bottom: 0;
 }
 
-.biz-home-page p,
-.biz-header-inner p {
+.biz-home-page p {
   margin: 0;
 }
 
@@ -249,7 +226,7 @@ a.biz-target {
 /* 혜택 배너 */
 .biz-home-promo {
   padding: 20px;
-  color: var(--cool-gray-0);
+  color: var(--eds-color-text-on-action);
   border-radius: var(--radius-12);
   background: var(--primary-blue-900);
 }

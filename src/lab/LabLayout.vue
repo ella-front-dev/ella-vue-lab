@@ -28,6 +28,7 @@
           {{ tab.name }}
         </router-link>
       </nav>
+      <lab-theme-switch class="lab-top-theme" />
     </header>
 
     <div class="lab-body" :class="{ 'has-sidebar': withSidebar }">
@@ -60,6 +61,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { EdsApp } from '@ella-ds/vue';
+import LabThemeSwitch from '@/lab/LabThemeSwitch.vue';
 import Path from '@/paths/routingPath.js';
 import { categories, experiments } from '@/lab/experiments.js';
 

@@ -7,6 +7,7 @@ import errorHandler from '@/plugins/errorHandler.js';
 import chunkRecovery from '@/plugins/chunkRecovery.js';
 import '@ds/style.css';
 import '@ella-ds/tokens/themes/ella.css';
+import '@ella-ds/tokens/themes/teal.css';
 import '@ella-ds/css/index.css';
 import '@/lab/lab.css';
 

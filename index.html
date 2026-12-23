@@ -1,6 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="teal">
+<html lang="ko" data-theme="ella">
   <head>
+    <!-- 저장된 테마·색 모드를 첫 화면 전에 적용한다 (src/lab/LabThemeSwitch.vue, @ella-ds/vue useColorMode와 같은 키) -->
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var theme = null;
+        var mode = null;
+        try {
+          theme = localStorage.getItem('labTheme');
+          mode = localStorage.getItem('eds-color-mode');
+        } catch (e) {}
+        if (theme === 'teal') d.setAttribute('data-theme', 'teal');
+        if (mode !== 'light' && mode !== 'dark') mode = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-mode', mode);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>%VITE_APP_TITLE%</title>

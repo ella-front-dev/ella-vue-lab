@@ -43,9 +43,9 @@
   border-radius: 6px;
 }
 
-.eds-button.btn._primary { color: #fff; background: var(--primary-blue-900); }
-.eds-button.btn._secondary { color: var(--primary-blue-900); background: #fff; box-shadow: inset 0 0 0 1px var(--primary-blue-700); }
-.eds-button.btn._white { color: var(--primary-blue-900); background: #fff; }
+.eds-button.btn._primary { color: var(--eds-color-text-on-action); background: var(--primary-blue-900); }
+.eds-button.btn._secondary { color: var(--primary-blue-900); background: var(--cool-gray-0); box-shadow: inset 0 0 0 1px var(--primary-blue-700); }
+.eds-button.btn._white { color: var(--primary-blue-900); background: var(--cool-gray-0); }
 .eds-button.btn._gray { color: var(--cool-gray-700); background: var(--cool-gray-100); }
 
 .eds-button.btn._size40 { height: 40px; padding: 0 18px; font-size: 14px; }

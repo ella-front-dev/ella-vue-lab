@@ -7,6 +7,7 @@
     <!-- 샘플 화면: 원래 레이아웃 그대로, 위에 연습장으로 돌아가는 한 줄 -->
     <nav class="lab-back" aria-label="연습장">
       <router-link :to="Path.lab.home">← 실험 목록</router-link>
+      <lab-theme-switch />
     </nav>
     <page-layout>
       <router-view />
@@ -22,6 +23,7 @@ import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import PageLayout from '@/components/layout/PageLayout.vue';
 import LabLayout from '@/lab/LabLayout.vue';
+import LabThemeSwitch from '@/lab/LabThemeSwitch.vue';
 import MaintenanceView from '@/components/common/MaintenanceView.vue';
 import AlertComp from '@/components/common/AlertComp.vue';
 import SpinnerComp from '@/components/common/SpinnerComp.vue';

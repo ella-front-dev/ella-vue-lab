@@ -214,13 +214,46 @@
 }
 /* 샘플 화면 위 한 줄 */
 .lab-back {
-  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 1rem;
   background: var(--eds-color-bg-subtle);
   border-bottom: 1px solid var(--eds-color-border-default);
   font-size: 0.875rem;
 }
 .lab-back a {
   color: var(--eds-color-text-link);
+}
+
+/* 테마 전환 (상단 바·샘플 위 한 줄) */
+.lab-top-theme {
+  margin-left: auto;
+}
+.lab-theme {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.lab-theme-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--eds-color-text-secondary);
+}
+.lab-theme-select {
+  padding: 0.25rem 0.5rem;
+  font: inherit;
+  color: var(--eds-color-text-primary);
+  background: var(--eds-color-bg-surface);
+  border: 1px solid var(--eds-color-border-strong);
+  border-radius: var(--eds-radius-control);
+}
+.lab-theme-select:focus-visible {
+  outline: 2px solid var(--eds-color-border-focus);
+  outline-offset: 2px;
 }
 
 /* 실험 상세: 근거·전후 비교 */
@@ -386,7 +419,7 @@
 
 .lab-banner-desc,
 .lab-banner-full {
-  color: var(--eds-color-text-muted);
+  color: var(--eds-color-text-secondary);
 }
 
 .lab-banner-more {

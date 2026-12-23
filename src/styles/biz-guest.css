@@ -30,7 +30,7 @@
   gap: 24px;
   min-height: 200px;
   padding: 32px 40px;
-  color: var(--cool-gray-0);
+  color: var(--eds-color-text-on-action);
 }
 
 .biz-guest-banner-text {
@@ -43,7 +43,7 @@
   flex-shrink: 0;
   width: 120px;
   height: 120px;
-  fill: var(--cool-gray-0);
+  fill: var(--eds-color-text-on-action);
   opacity: 0.25;
 }
 
@@ -52,11 +52,11 @@
 }
 
 .biz-guest-banner-tone-b {
-  background: var(--cool-gray-900);
+  background: var(--eds-color-action-primary-bg-pressed);
 }
 
 .biz-guest-banner-tone-c {
-  background: var(--cool-gray-700);
+  background: var(--eds-color-action-primary-bg-hover);
 }
 
 /* 프로모션 */
