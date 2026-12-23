@@ -12,7 +12,8 @@
     "preview": "vite preview --port 8080",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "eslint . --ext .vue,.js,.cjs,.mjs --ignore-path .gitignore"
+    "check-types": "vue-tsc --noEmit",
+    "lint": "eslint . --ext .vue,.ts,.js,.cjs,.mjs --ignore-path .gitignore"
   },
   "dependencies": {
     "@ella-ds/css": "file:.ds-packs/ella-ds-css.tgz",
@@ -26,13 +27,20 @@
     "vue-router": "^4.2.2"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@typescript-eslint/eslint-plugin": "^6.21.0",
+    "@typescript-eslint/parser": "^6.21.0",
     "@vitejs/plugin-vue": "^4.2.3",
+    "@vue/eslint-config-typescript": "^12.0.0",
     "@vue/test-utils": "2.4.6",
+    "@vue/tsconfig": "0.5.1",
     "eslint": "^8.57.1",
     "eslint-plugin-vue": "^9.15.0",
     "jsdom": "22.1.0",
     "msw": "^2.15.0",
+    "typescript": "~5.3.3",
     "vite": "^4.3.9",
-    "vitest": "0.34.6"
+    "vitest": "0.34.6",
+    "vue-tsc": "1.8.27"
   }
 }

@@ -1,13 +1,14 @@
+/// <reference types="vitest" />
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath, URL } from 'node:url';
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
 const require = createRequire(import.meta.url);
 
 // 개발 서버에서 MSW 서비스 워커 파일을 node_modules에서 바로 제공한다 (public/에 복사하지 않음)
-const mswWorkerPlugin = () => ({
+const mswWorkerPlugin = (): Plugin => ({
   name: 'msw-worker',
   apply: 'serve',
   configureServer(server) {
@@ -19,13 +20,13 @@ const mswWorkerPlugin = () => ({
 });
 
 // 비공개 참고 자료(_doc/)는 저장소 루트 아래에 있다. fs.deny는 html 요청을 막지 못해 주소째 막는다
-const denyDocPlugin = () => ({
+const denyDocPlugin = (): Plugin => ({
   name: 'deny-doc',
   apply: 'serve',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
       // 점 경로·인코딩·역슬래시·대소문자(Windows)를 정리한 뒤 비교한다. 디코드할 수 없는 주소도 막는다
-      let path;
+      let path: string;
       try {
         path = decodeURIComponent(new URL(req.url ?? '/', 'http://localhost').pathname);
       } catch {
@@ -61,7 +62,7 @@ export default defineConfig(({ mode }) => {
         ? undefined
         : { '/api': { target: env.VITE_PROXY_TARGET, changeOrigin: true } },
     },
-    // main.js의 top-level await (MSW 시작)
+    // main.ts의 top-level await (MSW 시작)
     build: {
       target: 'es2022',
       outDir: 'dist',
@@ -74,7 +75,7 @@ export default defineConfig(({ mode }) => {
     // Vitest. 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom`
     test: {
       environment: 'node',
-      include: ['src/**/*.test.js'],
+      include: ['src/**/*.test.{js,ts}'],
     },
   };
 });
