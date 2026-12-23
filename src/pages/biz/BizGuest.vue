@@ -52,7 +52,9 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
+import type { ApiResponse } from '@/types';
+import type { BoardItem } from '@/features/biz-home/board/BizBoardCard.vue';
 import { onMounted, ref } from 'vue';
 import { DsTabs } from '@ds';
 import { EdsCard } from '@ella-ds/vue';
@@ -75,7 +77,7 @@ import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard';
 import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/features/biz-guest/content';
 
 // 서비스 소개 특징 카드의 아이콘 (content.js의 icon 이름 → 아이콘)
-const ICONS = {
+const ICONS: Record<string, string> = {
   form: mdiPencilOutline,
   draft: mdiContentSaveOutline,
   repost: mdiRefresh,
@@ -88,15 +90,16 @@ const ICONS = {
 };
 
 const activeTab = ref(INTRO_TABS[0].key);
-const notices = ref([]);
-const faqs = ref([]);
+const notices = ref<BoardItem[]>([]);
+const faqs = ref<BoardItem[]>([]);
 
-const dataOf = settled => (settled.status === 'fulfilled' && settled.value?.code === '0000' ? settled.value.data : null);
+const dataOf = <T,>(settled: PromiseSettledResult<ApiResponse<T> | undefined>) =>
+  settled.status === 'fulfilled' && settled.value?.code === '0000' ? settled.value.data : null;
 
 // 공지·FAQ를 못 받아도 나머지 화면은 보여준다 (빈 목록 안내가 나온다)
 onMounted(async () => {
   const results = await Promise.allSettled([actionNoticeList({ size: 5 }), actionFaqList({ size: 5 })]);
-  const [noticeData, faqData] = results.map(dataOf);
+  const [noticeData, faqData] = [dataOf(results[0]), dataOf(results[1])];
   notices.value = (noticeData?.list ?? []).map(n => ({ id: n.noticeId, text: n.title, date: n.createdAt }));
   faqs.value = (faqData?.list ?? []).map(f => ({ id: f.faqId, text: f.question }));
 });

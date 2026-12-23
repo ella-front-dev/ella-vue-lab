@@ -16,7 +16,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { EdsButton, EdsForm, EdsInput } from '@ella-ds/vue';
 import { useLoginForm } from '@/composable/utils/useLoginForm';
 

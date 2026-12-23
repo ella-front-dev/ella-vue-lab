@@ -42,7 +42,7 @@
       <section v-if="item.demo" class="lab-demo" aria-labelledby="lab-demo-title">
         <h2 id="lab-demo-title">데모</h2>
         <p>{{ item.demo.text }}</p>
-        <component :is="demoComponents[item.demo.component]" v-if="demoComponents[item.demo.component]" />
+        <component :is="demoComponents[item.demo.component!]" v-if="demoComponents[item.demo.component!]" />
         <router-link v-if="item.demo.to" :to="item.demo.to" :class="buttonClassName({ variant: 'secondary' })">
           {{ item.demo.label }}
         </router-link>
@@ -55,7 +55,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
 import { EdsBadge, buttonClassName } from '@ella-ds/vue';
@@ -63,5 +63,5 @@ import { findExperiment } from '@/lab/experiments';
 import { demoComponents } from '@/lab/demos/index';
 
 const route = useRoute();
-const item = computed(() => findExperiment(route.params.slug));
+const item = computed(() => findExperiment(route.params.slug as string));
 </script>

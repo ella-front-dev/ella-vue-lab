@@ -4,9 +4,9 @@
   </eds-icon>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
-import { EdsIcon } from '@ella-ds/vue';
+import { EdsIcon, type ControlSize } from '@ella-ds/vue';
 
 /*
  * mdi 아이콘(@mdi/js의 svg 경로)을 EdsIcon 안에 그린다.
@@ -19,5 +19,5 @@ const props = defineProps({
 });
 
 const pixel = computed(() => (typeof props.size === 'number' ? props.size : 0));
-const edsSize = computed(() => (typeof props.size === 'number' ? 'md' : props.size));
+const edsSize = computed(() => (typeof props.size === 'number' ? 'md' : (props.size as ControlSize)));
 </script>

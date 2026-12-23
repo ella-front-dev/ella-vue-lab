@@ -27,7 +27,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import Path, { inBizSample } from '@/paths/routingPath';
@@ -54,7 +54,7 @@ const menus = computed(() => [
     ]
     : [{ name: '기업 회원', path: Path.biz.guest, match: [Path.biz.guest] }]),
 ]);
-const isActive = menu => menu.match.some(p => route.path.startsWith(p));
+const isActive = (menu: { match: string[] }) => menu.match.some(p => route.path.startsWith(p));
 
 // 기업 화면에서 로그아웃하면 로그인 전 기업 화면, 그 외에는 메인
 const onLogout = async () => {

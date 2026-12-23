@@ -4,7 +4,7 @@
   </eds-overlay>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { EdsOverlay, EdsSpinner } from '@ella-ds/vue';
 import useCommonStore from '@/stores/useCommonStore';
 

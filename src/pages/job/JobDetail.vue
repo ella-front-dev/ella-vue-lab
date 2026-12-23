@@ -12,7 +12,7 @@
       <div class="actions">
         <router-link :to="Path.job.list" :class="buttonClassName({ variant: 'secondary' })">목록으로</router-link>
         <template v-if="isOwner">
-          <router-link :to="{ path: Path.job.regist, query: { jobId: job.jobId } }" :class="buttonClassName()">수정</router-link>
+          <router-link :to="{ path: Path.job.regist, query: { jobId: job!.jobId } }" :class="buttonClassName()">수정</router-link>
           <eds-button variant="danger" @click="onDelete">삭제</eds-button>
         </template>
       </div>
@@ -20,7 +20,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { EdsButton, buttonClassName } from '@ella-ds/vue';
@@ -29,12 +29,13 @@ import useAuthStore from '@/stores/useAuthStore';
 import useCommonStore from '@/stores/useCommonStore';
 import { actionDeleteJob, actionJobDetail } from '@/composable/actions/useJob';
 import { showAlert, showFail } from '@/composable/utils/alertUtil';
+import type { ApiError, Job } from '@/types';
 
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 const commonStore = useCommonStore();
-const job = ref(null);
+const job = ref<Job | null>(null);
 const loaded = ref(false);
 // 수정·삭제는 작성자 본인만
 const isOwner = computed(() => !!job.value && job.value.ownerId === authStore.user?.userId);
@@ -43,7 +44,7 @@ const onDelete = async () => {
   if (!(await showAlert({ type: 'confirm', contents: ['이 공고를 삭제할까요?'], confirmText: '삭제' }))) return;
   commonStore.setLoading(true);
   try {
-    const result = await actionDeleteJob(job.value.jobId);
+    const result = await actionDeleteJob(job.value!.jobId);
     if (result?.code !== '0000') {
       showFail(result);
       return;
@@ -51,7 +52,7 @@ const onDelete = async () => {
     await showAlert({ contents: ['삭제했어요.'] });
     router.replace(Path.job.list);
   } catch (e) {
-    showFail(e.response?.data);
+    showFail((e as ApiError).response?.data);
   } finally {
     commonStore.setLoading(false);
   }
@@ -65,11 +66,11 @@ onMounted(async () => {
   }
   commonStore.setLoading(true);
   try {
-    const result = await actionJobDetail(jobId);
-    if (result?.code === '0000') job.value = result.data;
+    const result = await actionJobDetail(jobId as string);
+    if (result?.code === '0000') job.value = result.data as Job;
     else showFail(result);
   } catch (e) {
-    showFail(e.response?.data);
+    showFail((e as ApiError).response?.data);
   } finally {
     loaded.value = true;
     commonStore.setLoading(false);

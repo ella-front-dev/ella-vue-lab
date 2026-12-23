@@ -27,8 +27,10 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onMounted, ref } from 'vue';
+import type { BizJobsData, Company, Faq, Job, ListData, Notice, ResumesData } from '@/types';
+import type { BoardItem } from '@/features/biz-home/board/BizBoardCard.vue';
 import useCommonStore from '@/stores/useCommonStore';
 import BizStatusCard from '@/features/biz-home/job-summary/BizStatusCard.vue';
 import BizTodoCard from '@/features/biz-home/job-summary/BizTodoCard.vue';
@@ -64,18 +66,18 @@ const commonStore = useCommonStore();
 
 const ready = ref(false);
 // 화면에 그릴 값 모음. 불러오기에 실패하면 null
-const home = ref(null);
-const notices = ref([]);
-const faqs = ref([]);
+const home = ref<ReturnType<typeof buildHome> | null>(null);
+const notices = ref<BoardItem[]>([]);
+const faqs = ref<BoardItem[]>([]);
 const showCoachmark = ref(false);
-const coachmarkExpires = ref(null);
+const coachmarkExpires = ref<Date | null>(null);
 // 이 화면에서 한 번 보여 준 뒤에는 다시 불러와도 다시 띄우지 않는다
 let coachmarkChecked = false;
 
-const sumOf = (list, key) => list.reduce((total, item) => total + item[key], 0);
+const sumOf = (list: Job[], key: 'unreadCount') => list.reduce((total, item) => total + item[key], 0);
 
 // 원본 데이터 → 영역별 화면 값 (판단은 biz-home 순수 함수가 한다)
-const buildHome = ({ company, jobs, resumes }, now) => {
+const buildHome = ({ company, jobs, resumes }: { company: Company; jobs: Job[]; resumes: ResumesData }, now: Date) => {
   const ingJobs = jobs.filter(job => isIngJob(job, now));
   const waitJobs = jobs.filter(job => job.status === 'WAIT');
   const latestJob = [...jobs].sort((a, b) => timeOf(b.createdAt) - timeOf(a.createdAt) || b.jobId - a.jobId)[0] ?? null;
@@ -100,7 +102,14 @@ const loadAll = async () => {
     actionNoticeList({ size: 5 }),
     actionFaqList({ size: 5 }),
   ]);
-  const [company, jobData, resumeData, noticeData, faqData] = results.map(dataOf);
+  // 응답마다 data 모양이 달라 자리별 타입을 적어 둔다
+  const [company, jobData, resumeData, noticeData, faqData] = (results as PromiseSettledResult<unknown>[]).map(r => dataOf(r as Parameters<typeof dataOf>[0])) as [
+    Company | null,
+    BizJobsData | null,
+    ResumesData | null,
+    ListData<Notice> | null,
+    ListData<Faq> | null,
+  ];
   notices.value = (noticeData?.list ?? []).map(n => ({ id: n.noticeId, text: n.title, date: n.createdAt }));
   faqs.value = (faqData?.list ?? []).map(f => ({ id: f.faqId, text: f.question }));
 
@@ -125,7 +134,7 @@ const loadAll = async () => {
   }
 
   // 한 영역이 실패해도 나머지는 그린 채로, 첫 실패 메시지만 알린다 (알림이 여러 번 뜨지 않게)
-  if (results.some(r => !dataOf(r))) showFail(firstFailure(results));
+  if (results.some(r => !dataOf(r as Parameters<typeof dataOf>[0]))) showFail(firstFailure(results as Parameters<typeof firstFailure>[0]));
 };
 
 const reload = async () => {
@@ -137,9 +146,10 @@ const reload = async () => {
   }
 };
 
-const onCoachmarkClose = dontShow => {
+const onCoachmarkClose = (dontShow: boolean) => {
   showCoachmark.value = false;
-  if (dontShow) saveDontShowCookie(coachmarkExpires.value);
+  // 만료일을 읽을 수 없으면(null) 전환 전처럼 그대로 넘긴다
+  if (dontShow) saveDontShowCookie(coachmarkExpires.value as Date);
   else markCoachmarkClosed();
 };
 

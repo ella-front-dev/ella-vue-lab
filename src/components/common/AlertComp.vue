@@ -12,7 +12,7 @@
   </eds-dialog>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { EdsButton, EdsDialog } from '@ella-ds/vue';
 import useAlertStore from '@/stores/useAlertStore';
 

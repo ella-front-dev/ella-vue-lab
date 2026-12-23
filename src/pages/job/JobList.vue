@@ -43,7 +43,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { EdsButton, EdsForm, EdsInput, EdsList, EdsListItem, EdsPagination, EdsSelect } from '@ella-ds/vue';
@@ -51,18 +51,19 @@ import Path from '@/paths/routingPath';
 import useCommonStore from '@/stores/useCommonStore';
 import { actionCategoryList, actionJobList } from '@/composable/actions/useJob';
 import { showFail } from '@/composable/utils/alertUtil';
+import type { ApiError, Category, Job } from '@/types';
 
 const PAGE_SIZE = 10;
 const router = useRouter();
 const commonStore = useCommonStore();
 const query = reactive({ page: 1, keyword: '', categoryCode: '' });
-const categories = ref([]);
+const categories = ref<Category[]>([]);
 // 값이 빈 문자열인 "전체" 항목이 선택 해제 역할을 한다 (EdsSelect의 placeholder는 비활성이라 다시 고를 수 없다)
 const categoryOptions = computed(() => [
   { value: '', label: '전체' },
   ...categories.value.map(c => ({ value: c.categoryCode, label: c.categoryName })),
 ]);
-const list = ref([]);
+const list = ref<Job[]>([]);
 const totalCount = ref(0);
 const loaded = ref(false);
 const pageCount = computed(() => Math.ceil(totalCount.value / PAGE_SIZE));
@@ -80,10 +81,10 @@ const load = async () => {
       showFail(result);
       return;
     }
-    list.value = result.data.list;
-    totalCount.value = result.data.totalCount;
+    list.value = result.data!.list;
+    totalCount.value = result.data!.totalCount;
   } catch (e) {
-    showFail(e.response?.data);
+    showFail((e as ApiError).response?.data);
   } finally {
     loaded.value = true;
     commonStore.setLoading(false);
@@ -95,12 +96,12 @@ const search = () => {
   load();
 };
 
-const detailLocation = jobId => ({ path: Path.job.detail, query: { jobId } });
-const detailHref = jobId => router.resolve(detailLocation(jobId)).href;
+const detailLocation = (jobId: number) => ({ path: Path.job.detail, query: { jobId } });
+const detailHref = (jobId: number) => router.resolve(detailLocation(jobId)).href;
 
 // 항목은 링크(<a>)라 새 탭 열기 등 수정 키가 눌린 클릭은 브라우저에 맡기고, 일반 클릭만 앱 안에서 이동한다
 // EdsListItem이 라우터 이동을 지원하면 이 처리는 필요 없다
-const onItemClick = (event, jobId) => {
+const onItemClick = (event: MouseEvent, jobId: number) => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   router.push(detailLocation(jobId));
@@ -109,7 +110,7 @@ const onItemClick = (event, jobId) => {
 onMounted(async () => {
   try {
     const result = await actionCategoryList();
-    if (result?.code === '0000') categories.value = result.data.list;
+    if (result?.code === '0000') categories.value = result.data!.list;
   } catch (e) {
     console.error('[job] 분야 목록 실패', e);
   }

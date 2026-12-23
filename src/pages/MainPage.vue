@@ -8,7 +8,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { buttonClassName } from '@ella-ds/vue';
 import Path from '@/paths/routingPath';
 </script>

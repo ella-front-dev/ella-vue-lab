@@ -6,7 +6,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 const appTitle = import.meta.env.VITE_APP_TITLE;
 const year = new Date().getFullYear();
 </script>

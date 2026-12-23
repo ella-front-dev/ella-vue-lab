@@ -37,7 +37,7 @@
   </section>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { EdsButton, EdsForm, EdsInput, EdsSelect, EdsTextarea, rules } from '@ella-ds/vue';
@@ -51,18 +51,20 @@ import {
   actionUpdateJob,
 } from '@/composable/actions/useJob';
 import { showAlert, showFail } from '@/composable/utils/alertUtil';
+import type { ApiError, Category } from '@/types';
 
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 const commonStore = useCommonStore();
-const jobId = route.query.jobId ?? '';
+// 주소의 ?jobId= 값. 없으면 빈 문자열(새로 등록)
+const jobId = (route.query.jobId ?? '') as string;
 const form = reactive({ title: '', categoryCode: '', closeDate: '', description: '' });
-const categories = ref([]);
+const categories = ref<Category[]>([]);
 const categoryOptions = computed(() => categories.value.map(c => ({ value: c.categoryCode, label: c.categoryName })));
 const submitting = ref(false);
 
-const pad = n => String(n).padStart(2, '0');
+const pad = (n: number) => String(n).padStart(2, '0');
 const now = new Date();
 const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 const required = rules.required('필수 항목이에요.');
@@ -74,12 +76,12 @@ const loadJob = async () => {
     router.replace(Path.job.list);
     return;
   }
-  if (result.data.ownerId !== authStore.user?.userId) {
+  if (result.data!.ownerId !== authStore.user?.userId) {
     await showAlert({ contents: ['내가 등록한 공고만 수정할 수 있어요.'] });
     router.replace({ path: Path.job.detail, query: { jobId } });
     return;
   }
-  const { title, categoryCode, closeDate, description } = result.data;
+  const { title, categoryCode, closeDate, description } = result.data!;
   Object.assign(form, { title, categoryCode, closeDate, description });
 };
 
@@ -96,7 +98,7 @@ const onSubmit = async () => {
     const savedId = result.data?.jobId ?? jobId;
     router.replace(savedId ? { path: Path.job.detail, query: { jobId: savedId } } : Path.job.list);
   } catch (e) {
-    showFail(e.response?.data);
+    showFail((e as ApiError).response?.data);
   } finally {
     submitting.value = false;
   }
@@ -111,10 +113,10 @@ onMounted(async () => {
   commonStore.setLoading(true);
   try {
     const result = await actionCategoryList();
-    if (result?.code === '0000') categories.value = result.data.list;
+    if (result?.code === '0000') categories.value = result.data!.list;
     if (jobId) await loadJob();
   } catch (e) {
-    showFail(e.response?.data);
+    showFail((e as ApiError).response?.data);
   } finally {
     commonStore.setLoading(false);
   }
