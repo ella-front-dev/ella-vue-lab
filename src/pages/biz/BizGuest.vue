@@ -42,11 +42,11 @@
 import { onMounted, ref } from 'vue';
 import { DsTabs } from '@ds';
 import { EdsCard } from '@ella-ds/vue';
-import BizBoardCard from '@/components/biz/home/BizBoardCard.vue';
-import BizGuestBanner from '@/components/biz/guest/BizGuestBanner.vue';
-import BizGuestLogin from '@/components/biz/guest/BizGuestLogin.vue';
+import BizBoardCard from '@/features/biz-home/board/BizBoardCard.vue';
+import BizGuestBanner from '@/features/biz-guest/banner/BizGuestBanner.vue';
+import BizGuestLogin from '@/features/biz-guest/login/BizGuestLogin.vue';
 import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
-import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/composable/utils/biz-guest.js';
+import { BANNERS, INTRO_TABS, PROMOTIONS } from '@/features/biz-guest/content.js';
 
 const activeTab = ref(INTRO_TABS[0].key);
 const notices = ref([]);

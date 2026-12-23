@@ -27,18 +27,19 @@
 <script setup>
 import { onMounted, ref } from 'vue';
 import useCommonStore from '@/stores/useCommonStore.js';
-import BizStatusCard from '@/components/biz/home/BizStatusCard.vue';
-import BizBanner from '@/components/biz/home/BizBanner.vue';
-import BizCoachmark from '@/components/biz/home/BizCoachmark.vue';
-import BizCompanyCard from '@/components/biz/home/BizCompanyCard.vue';
-import BizProductCard from '@/components/biz/home/BizProductCard.vue';
-import BizTalentCard from '@/components/biz/home/BizTalentCard.vue';
-import BizBoardCard from '@/components/biz/home/BizBoardCard.vue';
-import BizGuide from '@/components/biz/home/BizGuide.vue';
+import BizStatusCard from '@/features/biz-home/job-summary/BizStatusCard.vue';
+import BizBanner from '@/features/biz-home/banner/BizBanner.vue';
+import BizCoachmark from '@/features/biz-home/coachmark/BizCoachmark.vue';
+import BizCompanyCard from '@/features/biz-home/company/BizCompanyCard.vue';
+import BizProductCard from '@/features/biz-home/company/BizProductCard.vue';
+import BizTalentCard from '@/features/biz-home/talent/BizTalentCard.vue';
+import BizBoardCard from '@/features/biz-home/board/BizBoardCard.vue';
+import BizGuide from '@/features/biz-home/board/BizGuide.vue';
 import { actionBizCompany, actionBizDrafts, actionBizJobs, actionBizResumes } from '@/composable/actions/useBiz.js';
 import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
 import { showFail } from '@/composable/utils/alertUtil.js';
-import { selectBanner } from '@/composable/utils/biz-home/banner.js';
+import { dataOf, firstFailure } from '@/features/biz-home/partial-load/partialLoad.js';
+import { selectBanner } from '@/features/biz-home/banner/banner.js';
 import {
   coachmarkCookieExpires,
   hasDontShowCookie,
@@ -46,15 +47,15 @@ import {
   markCoachmarkClosed,
   saveDontShowCookie,
   shouldShowCoachmark,
-} from '@/composable/utils/biz-home/coachmark.js';
-import { DEFAULT_MANAGER } from '@/composable/utils/biz-home/config.js';
-import { resolveConsultant } from '@/composable/utils/biz-home/consultant.js';
-import { buildJobTabs } from '@/composable/utils/biz-home/jobTabs.js';
-import { isIngJob } from '@/composable/utils/biz-home/rules.js';
-import { selectRecentJob } from '@/composable/utils/biz-home/recentJob.js';
-import { buildSummary } from '@/composable/utils/biz-home/summary.js';
-import { pickTalents } from '@/composable/utils/biz-home/talent.js';
-import { timeOf } from '@/composable/utils/biz-home/text.js';
+} from '@/features/biz-home/coachmark/coachmark.js';
+import { DEFAULT_MANAGER } from '@/features/biz-home/shared/config.js';
+import { resolveConsultant } from '@/features/biz-home/company/consultant.js';
+import { buildJobTabs } from '@/features/biz-home/job-summary/jobTabs.js';
+import { isIngJob } from '@/features/biz-home/shared/rules.js';
+import { selectRecentJob } from '@/features/biz-home/job-summary/recentJob.js';
+import { buildSummary } from '@/features/biz-home/job-summary/summary.js';
+import { pickTalents } from '@/features/biz-home/talent/talent.js';
+import { timeOf } from '@/features/biz-home/shared/text.js';
 
 const commonStore = useCommonStore();
 
@@ -67,9 +68,6 @@ const showCoachmark = ref(false);
 const coachmarkExpires = ref(null);
 // 이 화면에서 한 번 보여 준 뒤에는 다시 불러와도 다시 띄우지 않는다
 let coachmarkChecked = false;
-
-// 결과가 성공이면 data, 아니면 null. 한 영역이 실패해도 나머지는 보여 준다
-const dataOf = settled => (settled.status === 'fulfilled' && settled.value?.code === '0000' ? settled.value.data : null);
 
 const sumOf = (list, key) => list.reduce((total, item) => total + item[key], 0);
 
@@ -125,9 +123,8 @@ const loadAll = async () => {
     home.value = null;
   }
 
-  // 실패한 첫 번째 결과의 메시지만 보여 준다 (알림이 여러 번 뜨지 않게)
-  const failed = results.find(r => !dataOf(r));
-  if (failed) showFail(failed.status === 'fulfilled' ? failed.value : failed.reason?.response?.data);
+  // 한 영역이 실패해도 나머지는 그린 채로, 첫 실패 메시지만 알린다 (알림이 여러 번 뜨지 않게)
+  if (results.some(r => !dataOf(r))) showFail(firstFailure(results));
 };
 
 const reload = async () => {

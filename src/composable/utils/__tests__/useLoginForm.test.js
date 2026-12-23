@@ -11,7 +11,7 @@ const actions = vi.hoisted(() => ({ actionLogin: vi.fn(), actionSocialLogin: vi.
 const alerts = vi.hoisted(() => ({ showAlert: vi.fn(), showFail: vi.fn() }));
 vi.mock('@/composable/actions/useAuth.js', () => actions);
 vi.mock('@/composable/utils/alertUtil.js', () => alerts);
-vi.mock('@/composable/utils/biz-home/coachmark.js', () => ({ resetCoachmarkClosed: vi.fn() }));
+vi.mock('@/features/biz-home/coachmark/coachmark.js', () => ({ resetCoachmarkClosed: vi.fn() }));
 
 const { useLoginForm, safeRedirect } = await import('../useLoginForm.js');
 

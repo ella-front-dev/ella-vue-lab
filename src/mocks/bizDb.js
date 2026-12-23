@@ -5,7 +5,7 @@ import { AREAS, CATEGORIES, ownJobs } from '@/mocks/db.js';
 /*
  * 기업 회원 홈 데이터: 회사 정보, 임시저장 공고, 인재(이력서 원본)
  * 조회만 하므로 저장하지 않는다. 날짜는 오늘 기준으로 그때그때 만든다
- * 배너·담당자·인재 판단은 화면 쪽 순수 함수(composable/utils/biz-home)가 하고, 여기서는 원본만 내려준다
+ * 배너·담당자·인재 판단은 화면 쪽 순수 함수(features/biz-home/)가 하고, 여기서는 원본만 내려준다
  */
 
 /*

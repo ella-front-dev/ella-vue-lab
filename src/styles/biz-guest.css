@@ -1,5 +1,5 @@
 /*
- * 로그인 전 기업 회원 화면 배치 (pages/biz/BizGuest.vue, components/biz/guest/)
+ * 로그인 전 기업 회원 화면 배치 (pages/biz/BizGuest.vue, features/biz-guest/)
  * 값은 직접 쓰지 않고 변수만 쓴다
  * 공지·FAQ 카드는 기업 홈과 같은 컴포넌트라 .biz-home-page의 모양을 그대로 받는다
  */
