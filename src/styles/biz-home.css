@@ -191,36 +191,6 @@ a.biz-todo-item:focus-visible,
   flex-direction: column;
 }
 
-.biz-status-recent {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  border-radius: var(--eds-radius-control);
-  background: var(--eds-color-bg-subtle);
-}
-
-.biz-status-recent .biz-home-chip,
-.biz-status-recent .eds-button {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.biz-status-recent-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.biz-status-recent .biz-status-tit {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 /* 밑줄 탭 */
 .biz-status-tabs {
   display: flex;
@@ -337,7 +307,7 @@ a.biz-status-tit:hover {
   text-decoration: underline;
 }
 
-/* 롤링 배너: 주 색상 틴트. 높이는 내용만큼 (남는 높이를 채우지 않는다) */
+/* 롤링 배너: 주 색상 틴트. 공고는 4개까지라 남는 높이가 작아서, 두 열 아래 끝을 맞추도록 남는 높이를 채운다 */
 .biz-home-promo {
   border: 1px solid var(--biz-tint-line);
   border-radius: var(--eds-radius-card);
@@ -384,7 +354,7 @@ a.biz-status-tit:hover {
 .biz-company {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .biz-company-head {
@@ -398,27 +368,25 @@ a.biz-status-tit:hover {
   flex-shrink: 0;
   justify-content: center;
   align-items: center;
-  width: 56px;
-  height: 56px;
-  border: 1px solid var(--cool-gray-200);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--biz-tint-line);
   border-radius: 50%;
   background: var(--biz-tint);
 }
 
 .biz-company-consultant {
-  flex: 1;
-  padding: 16px;
-  border: 1px solid var(--eds-color-border-default);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px;
   border-radius: var(--eds-radius-control);
-  background: var(--eds-color-action-secondary-bg);
+  background: var(--eds-color-bg-canvas);
 }
 
-.biz-company-consultant .eds-badge + p {
-  margin-top: 12px;
-}
-
-.biz-company-consultant p + p {
-  margin-top: 4px;
+.biz-company-consultant .eds-button {
+  align-self: stretch;
 }
 
 .biz-company-cert {
@@ -480,56 +448,6 @@ a.biz-status-tit:hover {
 
 .talent-row em {
   font-style: normal;
-}
-
-/* TIP, 부가 서비스 */
-.biz-guide-tips {
-  margin-top: var(--biz-block-gap);
-  padding: var(--biz-block-gap) 0;
-  background: var(--biz-tint);
-}
-
-.biz-guide-tips ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--biz-gap);
-}
-
-.biz-guide-tips li {
-  padding: 24px;
-  text-align: center;
-  border-radius: var(--eds-radius-card);
-  background: var(--eds-color-bg-surface);
-}
-
-.biz-guide > .cont-block-inner {
-  margin-top: var(--biz-block-gap);
-}
-
-.biz-guide-services {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding: var(--eds-size-card-padding);
-  border: 1px solid var(--eds-color-border-default);
-  border-radius: var(--eds-radius-card);
-}
-
-.biz-home-page .biz-guide-services button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.service-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 40px;
-  height: 40px;
-  color: var(--eds-color-text-link);
-  border: 1px solid var(--biz-tint-line);
-  border-radius: 50%;
-  background: var(--biz-tint);
 }
 
 /* 공지사항, 자주하는 질문 */
@@ -614,7 +532,6 @@ a.biz-status-tit:hover {
     scroll-snap-align: start;
   }
 
-  .biz-guide-tips ul,
   .biz-home-boards {
     grid-template-columns: 1fr;
   }

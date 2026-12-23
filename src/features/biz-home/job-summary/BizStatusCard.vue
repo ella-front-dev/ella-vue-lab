@@ -5,23 +5,6 @@
       <eds-button v-if="hasTarget(TARGET.JOB_REGIST)" size="sm" @click="go(TARGET.JOB_REGIST)">공고 등록</eds-button>
     </div>
 
-    <div v-if="recent.case === 'RECENT'" class="biz-status-recent">
-      <div class="biz-status-recent-info">
-        <span class="biz-home-chip txt-12 text-bold">최근 진행한 공고</span>
-        <p v-if="recent.job.isDraft" class="biz-status-tit title-14">{{ recent.job.title }}</p>
-        <router-link v-else :to="detailOf(recent.job.id)" class="biz-status-tit title-14">{{ recent.job.title }}</router-link>
-      </div>
-      <eds-button
-        v-if="recent.button.target === TARGET.JOB_REPOST || hasTarget(recent.button.target)"
-        variant="secondary"
-        size="sm"
-        :loading="busy"
-        @click="onRecentButton"
-      >
-        {{ recent.button.label }}
-      </eds-button>
-    </div>
-
     <div class="biz-status-tabs" role="tablist" aria-label="공고 상태">
       <button
         v-for="tab in TABS"
@@ -109,24 +92,21 @@ import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { EdsButton, EdsDialog } from '@ella-ds/vue';
 import Path from '@/paths/routingPath.js';
-import { actionPublishJob, actionRepostJob } from '@/composable/actions/useBiz.js';
+import { actionPublishJob } from '@/composable/actions/useBiz.js';
 import { showAlert, showFail } from '@/composable/utils/alertUtil.js';
 import { HOME_MSG, MSG } from '@/features/biz-home/shared/messages.js';
 import { goTarget, hasTarget, TARGET, targetAttrs } from '@/features/biz-home/shared/targets.js';
 
 const props = defineProps({
-  // selectRecentJob 결과
-  recent: { type: Object, required: true },
   // buildJobTabs 결과: { ing, wait }
   tabs: { type: Object, required: true },
 });
-// 재등록·즉시 게재처럼 숫자가 바뀌었을 때 화면에 다시 불러 달라고 알린다
+// 즉시 게재처럼 숫자가 바뀌었을 때 화면에 다시 불러 달라고 알린다
 const emit = defineEmits(['changed']);
 
 const TABS = ['ing', 'wait'];
 const router = useRouter();
 const active = ref('ing');
-const busy = ref(false);
 // 입금 안내 대화상자에 보여 줄 줄 (jobTabs의 item.deposit: [제목, 금액, 계좌]). null이면 닫힘
 const depositLines = ref(null);
 const current = computed(() => props.tabs[active.value]);
@@ -158,19 +138,6 @@ const runAction = async ({ confirm, call, done }) => {
   } finally {
     busy.value = false;
   }
-};
-
-const onRecentButton = () => {
-  const { target } = props.recent.button;
-  if (target !== TARGET.JOB_REPOST) {
-    go(target);
-    return;
-  }
-  runAction({
-    confirm: { type: 'confirm', contents: [HOME_MSG.repostConfirm], confirmText: HOME_MSG.repostConfirmText },
-    call: () => actionRepostJob(props.recent.job.id),
-    done: data => HOME_MSG.repostDone(data.jobId),
-  });
 };
 
 const onWaitButton = item => {

@@ -3,7 +3,7 @@
     <div class="biz-company-head">
       <span class="biz-company-logo title-20 text-primary-900" aria-hidden="true">{{ initial }}</span>
       <div>
-        <p class="title-18">{{ company?.companyName }}</p>
+        <p class="title-16">{{ company?.companyName }}</p>
         <p class="txt-13 text-gray-600">{{ company?.managerName }}</p>
       </div>
     </div>
@@ -12,7 +12,7 @@
       <template v-if="consultant">
         <eds-badge class="biz-badge-accent">담당 컨설턴트</eds-badge>
         <p class="txt-14">{{ consultant.name }}</p>
-        <p v-if="consultant.phone" class="txt-14">{{ consultant.phone }}</p>
+        <p v-if="consultant.phone" class="txt-13 text-gray-600">{{ consultant.phone }} · {{ CONSULT_HOURS }}</p>
         <eds-button v-if="consultant.phone" variant="secondary" size="sm" full-width @click="open = true">상담 요청하기</eds-button>
       </template>
       <p v-else class="txt-14 text-gray-500">{{ HOME_MSG.noConsultant }}</p>
@@ -20,7 +20,7 @@
 
     <eds-dialog :open="open" title="상담 요청" @close="open = false">
       <p class="txt-14">{{ consultant?.name }}에게 전화로 상담을 요청할 수 있어요.</p>
-      <p class="txt-14">{{ consultant?.phone }}</p>
+      <p class="txt-14">{{ consultant?.phone }} · {{ CONSULT_HOURS }}</p>
       <template #footer>
         <eds-button full-width @click="open = false">확인</eds-button>
       </template>
@@ -31,6 +31,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { EdsBadge, EdsButton, EdsDialog } from '@ella-ds/vue';
+import { CONSULT_HOURS } from '@/features/biz-home/shared/config.js';
 import { HOME_MSG } from '@/features/biz-home/shared/messages.js';
 
 const props = defineProps({

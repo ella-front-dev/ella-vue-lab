@@ -36,7 +36,7 @@ export const RECENT_JOB = {
 
 export const JOB_TABS = {
   // 탭마다 보여 줄 공고 수. 나머지는 "공고 전체 보기"로
-  maxItems: 5,
+  maxItems: 4,
 };
 
 export const TODO = {
@@ -63,3 +63,6 @@ export const DEFAULT_MANAGER = {
   name: '일자리 등록 매니저',
   phone: '0000-0000',
 };
+
+// ⚠️ 상담 가능 시간 (가정: 운영 설정 고정값)
+export const CONSULT_HOURS = '평일 9시~18시';

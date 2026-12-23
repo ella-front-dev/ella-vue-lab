@@ -5,12 +5,12 @@
         <div class="biz-home-top">
           <div class="biz-home-col biz-home-col-main">
             <biz-todo-card v-if="home" :todos="home.todos" />
-            <biz-status-card v-if="home" class="biz-home-grow" :recent="home.recent" :tabs="home.tabs" @changed="reload" />
+            <biz-status-card v-if="home" class="biz-home-grow" :tabs="home.tabs" @changed="reload" />
           </div>
           <div class="biz-home-col biz-home-col-side">
             <biz-company-card :company="home?.company" :consultant="home?.consultant" />
             <biz-product-card :products="home?.summary.products" />
-            <biz-banner v-if="home?.banners.length" :banners="home.banners" />
+            <biz-banner v-if="home?.banners.length" class="biz-home-grow" :banners="home.banners" />
           </div>
         </div>
         <biz-talent-card class="biz-home-talent" :talents="home?.talents" />
@@ -22,8 +22,6 @@
           <biz-board-card title="자주하는 질문" type="faq" :items="faqs" />
         </div>
       </div>
-
-      <biz-guide />
     </template>
     <biz-coachmark v-if="showCoachmark" @close="onCoachmarkClose" />
   </section>
@@ -40,8 +38,7 @@ import BizCompanyCard from '@/features/biz-home/company/BizCompanyCard.vue';
 import BizProductCard from '@/features/biz-home/company/BizProductCard.vue';
 import BizTalentCard from '@/features/biz-home/talent/BizTalentCard.vue';
 import BizBoardCard from '@/features/biz-home/board/BizBoardCard.vue';
-import BizGuide from '@/features/biz-home/board/BizGuide.vue';
-import { actionBizCompany, actionBizDrafts, actionBizJobs, actionBizResumes } from '@/composable/actions/useBiz.js';
+import { actionBizCompany, actionBizJobs, actionBizResumes } from '@/composable/actions/useBiz.js';
 import { actionFaqList, actionNoticeList } from '@/composable/actions/useBoard.js';
 import { showFail } from '@/composable/utils/alertUtil.js';
 import { dataOf, firstFailure } from '@/features/biz-home/partial-load/partialLoad.js';
@@ -58,7 +55,6 @@ import { DEFAULT_MANAGER } from '@/features/biz-home/shared/config.js';
 import { resolveConsultant } from '@/features/biz-home/company/consultant.js';
 import { buildJobTabs } from '@/features/biz-home/job-summary/jobTabs.js';
 import { isIngJob } from '@/features/biz-home/shared/rules.js';
-import { selectRecentJob } from '@/features/biz-home/job-summary/recentJob.js';
 import { buildSummary } from '@/features/biz-home/job-summary/summary.js';
 import { buildTodos } from '@/features/biz-home/job-summary/todo.js';
 import { pickTalents } from '@/features/biz-home/talent/talent.js';
@@ -79,7 +75,7 @@ let coachmarkChecked = false;
 const sumOf = (list, key) => list.reduce((total, item) => total + item[key], 0);
 
 // 원본 데이터 → 영역별 화면 값 (판단은 biz-home 순수 함수가 한다)
-const buildHome = ({ company, jobs, drafts, resumes }, now) => {
+const buildHome = ({ company, jobs, resumes }, now) => {
   const ingJobs = jobs.filter(job => isIngJob(job, now));
   const waitJobs = jobs.filter(job => job.status === 'WAIT');
   const latestJob = [...jobs].sort((a, b) => timeOf(b.createdAt) - timeOf(a.createdAt) || b.jobId - a.jobId)[0] ?? null;
@@ -90,7 +86,6 @@ const buildHome = ({ company, jobs, drafts, resumes }, now) => {
     banners: listBanners({ ...company, jobs, unreadApplicants: sumOf(ingJobs, 'unreadCount') }, now, Math.random),
     todos: buildTodos(jobs, now),
     summary: buildSummary({ jobs, passes: company.passes, coupons: company.coupons }, now),
-    recent: selectRecentJob(jobs, drafts, now),
     tabs: buildJobTabs(ingJobs, waitJobs),
     consultant: resolveConsultant(company.member, jobs, DEFAULT_MANAGER),
     talents: pickTalents(resumes.list, company, latestJob, excludeIds, Math.random),
@@ -101,23 +96,21 @@ const loadAll = async () => {
   const results = await Promise.allSettled([
     actionBizCompany(),
     actionBizJobs({ status: 'ALL', size: 0 }),
-    actionBizDrafts(),
     actionBizResumes(),
     actionNoticeList({ size: 5 }),
     actionFaqList({ size: 5 }),
   ]);
-  const [company, jobData, draftData, resumeData, noticeData, faqData] = results.map(dataOf);
+  const [company, jobData, resumeData, noticeData, faqData] = results.map(dataOf);
   notices.value = (noticeData?.list ?? []).map(n => ({ id: n.noticeId, text: n.title, date: n.createdAt }));
   faqs.value = (faqData?.list ?? []).map(f => ({ id: f.faqId, text: f.question }));
 
-  // 회사 정보와 공고가 있어야 홈을 그릴 수 있다. 임시저장·이력서는 없으면 빈 값으로
+  // 회사 정보와 공고가 있어야 홈을 그릴 수 있다. 이력서는 없으면 빈 값으로
   if (company && jobData) {
     const now = new Date();
     home.value = buildHome(
       {
         company,
         jobs: jobData.list,
-        drafts: draftData?.list ?? [],
         resumes: resumeData ?? { list: [], appliedIds: [], viewedIds: [] },
       },
       now,
