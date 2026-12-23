@@ -4,7 +4,7 @@
  * - 복구: 이동 중이었다면 이동하려던 주소로 한 번 새로고침해서 새 파일을 받는다
  * - 무한 새로고침 방지: 30초 안에 이미 새로고침했거나 기록을 남길 수 없으면 새로고침하지 않고 안내만 한다
  * - 이동 중이 아니면(이미 떠 있는 화면에서의 실패) 작성 중인 내용을 지우지 않도록 안내만 한다
- * 연결은 plugins/chunkRecovery.js
+ * 연결은 plugins/chunkRecovery.ts
  */
 export const RELOAD_GAP_MS = 30000;
 export const STORAGE_KEY = 'chunkReloadAt';

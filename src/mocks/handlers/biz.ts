@@ -4,7 +4,7 @@ import { bizCompany, bizDrafts, bizResumes } from '@/mocks/bizDb';
 import { requireCompany } from '@/mocks/auth';
 import { common, fail, getScenario, ok } from '@/mocks/scenario';
 
-// 기업 회원 홈 서버 흉내. 모두 기업 회원만. 상황 바꾸기는 __mock.bizCase(name) (mocks/bizCase.js)
+// 기업 회원 홈 서버 흉내. 모두 기업 회원만. 상황 바꾸기는 __mock.bizCase(name) (mocks/bizCase.ts)
 const P = import.meta.env.VITE_JOB_PREFIX;
 
 export const bizHandlers = [

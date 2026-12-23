@@ -1,5 +1,5 @@
 # 혜택 배너
 - 무엇: 회원 상황(이용권·입금·영업허가증·미열람 지원자 등)에 맞는 배너 후보를 모두 고른 뒤 하나만 보여 준다
 - 왜: 배너 규칙이 자주 바뀌므로 `BANNERS` 배열(조건 함수 + 내용)만 고치면 되게 했다. 무작위는 `random`을 인자로 받아 테스트에서 고정한다
-- 검증: `__tests__/banner.test.js`. 콘솔 `__mock.bizCase('deposit')` 등으로 상황을 바꿔 화면에서도 확인
+- 검증: `__tests__/banner.test.ts`. 콘솔 `__mock.bizCase('deposit')` 등으로 상황을 바꿔 화면에서도 확인
 - 화면: `/samples/biz/home` 가운데 위 카드

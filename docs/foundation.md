@@ -6,9 +6,9 @@
 | 장치 | 막는 문제 | 위치 |
 |---|---|---|
 | [ds 경계 린트](#1-ds-경계-린트) | 공통 컴포넌트가 프로젝트 코드에 얽혀 나중에 옮길 수 없게 되는 것 | `.eslintrc.cjs` |
-| [API 재시도](#2-api-재시도) | 일시적인 서버·네트워크 오류가 바로 실패로 보이는 것 | `src/api/retry.js` |
-| [전역 에러 보고](#3-전역-에러-보고) | 잡히지 않은 에러가 빈 화면만 남기고 기록되지 않는 것 | `src/composable/utils/errorReporter.js` |
-| [청크 로드 복구](#4-청크-로드-복구) | 새 배포 뒤 화면 이동이 멈추는 것 | `src/composable/utils/chunkRecovery.js` |
+| [API 재시도](#2-api-재시도) | 일시적인 서버·네트워크 오류가 바로 실패로 보이는 것 | `src/api/retry.ts` |
+| [전역 에러 보고](#3-전역-에러-보고) | 잡히지 않은 에러가 빈 화면만 남기고 기록되지 않는 것 | `src/composable/utils/errorReporter.ts` |
+| [청크 로드 복구](#4-청크-로드-복구) | 새 배포 뒤 화면 이동이 멈추는 것 | `src/composable/utils/chunkRecovery.ts` |
 
 ## 강제와 지침
 어느 규칙이 기계로 지켜지고 어느 것이 사람(에이전트)에게 맡겨졌는지 구분한다. 지침은 어길 수 있다.
@@ -16,20 +16,20 @@
 | 규칙 | 수단 | 구분 |
 |---|---|---|
 | `ds/` 안에서 `@/`·pinia·vue-router·axios·`ds/` 밖을 import 금지 | lint (`no-restricted-imports`) | 강제 |
-| `ds/` 밖에서는 `@ds`(index.js)로만 가져오기 | lint | 강제 |
+| `ds/` 밖에서는 `@ds`(index.ts)로만 가져오기 | lint | 강제 |
 | `ds/`의 색·글자·간격 값은 `--ds-*` 토큰으로만, 클래스는 `ds-` 접두사, 도메인 용어 금지(서비스 업무 용어인 공고·기업·지원 같은 이름을 쓰지 않고 `Button`·`Card`처럼 일반 UI 용어만) | 이 문서 | 지침 |
 | 모든 API 호출은 `useAxios.call()`을 거친다 (그래야 재시도·재발급이 적용됨) | 이 문서 | 지침 |
-| 잡히지 않은 에러는 전역 보고가 받는다 | 플러그인 등록(`main.js`) | 구조상 적용 (규칙을 막는 장치는 아님) |
+| 잡히지 않은 에러는 전역 보고가 받는다 | 플러그인 등록(`main.ts`) | 구조상 적용 (규칙을 막는 장치는 아님) |
 
 ## 1. ds 경계 린트
 - **무엇을 막나**: `src/ds/`는 나중에 별도 패키지로 통째로 옮길 폴더다. 프로젝트 코드를 import하면 옮길 때 끊어야 할 연결이 생긴다.
-- **어디에 있나**: 규칙은 `.eslintrc.cjs`의 `overrides`. `@ds` 별칭은 `vite.config.js`·`jsconfig.json`, 진입점은 `src/ds/index.js`.
+- **어디에 있나**: 규칙은 `.eslintrc.cjs`의 `overrides`. `@ds` 별칭은 `vite.config.ts`·`tsconfig.json`, 진입점은 `src/ds/index.ts`.
 - **동작**: `ds/` 안쪽에서 금지된 import를 하면 lint 오류가 난다. 오류 문구가 "ds는 ds 밖을 import하지 않습니다"면 import 경로를 `ds/` 안쪽으로 바꾼다. 밖에서 `@ds/components/...`를 직접 부르면 "`@ds`로 가져오세요"가 나온다.
 
 **새 공통 컴포넌트를 만들 때** (예: `DsBadge`)
 1. `src/ds/components/DsBadge.vue`를 만든다. 클래스는 `ds-badge`처럼 `ds-` 접두사, 값은 `var(--ds-...)`만 쓴다. 새 색·간격이 필요하면 컴포넌트가 아니라 `src/ds/style.css`의 토큰에 먼저 추가한다
-2. `src/ds/index.js`에 `export { default as DsBadge } from './components/DsBadge.vue';`를 추가한다
-3. `src/ds/__tests__/DsBadge.test.js`를 만든다 (파일 맨 위 `// @vitest-environment jsdom`)
+2. `src/ds/index.ts`에 `export { default as DsBadge } from './components/DsBadge.vue';`를 추가한다
+3. `src/ds/__tests__/DsBadge.test.ts`를 만든다 (파일 맨 위 `// @vitest-environment jsdom`)
 4. 화면에서는 `import { DsBadge } from '@ds';`로 쓴다
 5. `pnpm lint && pnpm test`
 
@@ -37,7 +37,7 @@
 
 ## 2. API 재시도
 - **무엇을 막나**: 서버의 일시적 오류(502·503·504), 요청 과다(429), 네트워크 끊김이 재시도 없이 바로 실패하는 것.
-- **어디에 있나**: 로직은 `src/api/retry.js`, 연결은 `src/api/useAxios.js`의 응답 인터셉터(401이 아니면 `retryRequest`). 테스트는 `src/api/__tests__/retry.test.js`.
+- **어디에 있나**: 로직은 `src/api/retry.ts`, 연결은 `src/api/useAxios.ts`의 응답 인터셉터(401이 아니면 `retryRequest`). 테스트는 `src/api/__tests__/retry.test.ts`.
 
 | 규칙 | 값 |
 |---|---|
@@ -48,13 +48,13 @@
 | 취소 | `AbortSignal`이 취소되면 즉시 멈추고 취소 오류를 던진다 |
 | 401 | 기존 토큰 재발급 흐름이 처리한다. 재시도와 섞지 않는다 |
 
-**새 API를 만들 때**: `useAxios.call({ url, method: 'GET', params })`만 쓰면 자동 적용된다. 값을 바꾸려면 `retry.js`의 `RETRY`를, 재시도할 상태를 늘리려면 `RETRY.statuses`를 고치고 `retry.test.js`의 해당 경우를 같이 갱신한다.
+**새 API를 만들 때**: `useAxios.call({ url, method: 'GET', params })`만 쓰면 자동 적용된다. 값을 바꾸려면 `retry.ts`의 `RETRY`를, 재시도할 상태를 늘리려면 `RETRY.statuses`를 고치고 `retry.test.ts`의 해당 경우를 같이 갱신한다.
 
 - **한계**: 재시도마다 axios timeout(30초)이 따로 적용돼 최악에는 약 90초 걸린다. 서버가 `Retry-After`를 주는지는 서버가 생겨야 알 수 있다. 값(2회, 0.5초)은 근거 자료 없이 정한 것이라 서버가 생기면 다시 본다.
 
 ## 3. 전역 에러 보고
 - **무엇을 막나**: 컴포넌트 렌더 예외, 스크립트 오류, 처리 안 된 Promise 거절이 사용자에게는 빈 화면, 개발자에게는 무기록이 되는 것.
-- **어디에 있나**: 보고 로직 `src/composable/utils/errorReporter.js`, 연결 `src/plugins/errorHandler.js`(`main.js`에서 등록). 테스트는 `src/composable/utils/__tests__/errorReporter.test.js`.
+- **어디에 있나**: 보고 로직 `src/composable/utils/errorReporter.ts`, 연결 `src/plugins/errorHandler.ts`(`main.ts`에서 등록). 테스트는 `src/composable/utils/__tests__/errorReporter.test.ts`.
 
 **에러 메시지는 누가 정하나**: 합치는 것은 "받는 방식"이지 "메시지"가 아니다.
 
@@ -74,13 +74,13 @@
 | 민감 값 | 토큰·쿼리·해시·`Basic` 인증·JSON 토큰의 값을 `***`로 가린다. 경로는 쿼리를 뺀다 |
 | 사용자 안내 | 세션당 한 번. 열려 있는 알림 창이 있으면 덮어쓰지 않는다. 개발 모드는 안내 없이 콘솔만 |
 
-**보고 대상을 서버로 바꿀 때**: 서버가 생기면 `src/plugins/errorHandler.js`의 `install` 안에서 `setSink(report => { ... })`를 한 번 호출해 교체한다(지금은 어디서도 호출하지 않아 기본값인 `console.error`가 쓰인다). `report`는 `{ message, stack, source, path, at }`다.
+**보고 대상을 서버로 바꿀 때**: 서버가 생기면 `src/plugins/errorHandler.ts`의 `install` 안에서 `setSink(report => { ... })`를 한 번 호출해 교체한다(지금은 어디서도 호출하지 않아 기본값인 `console.error`가 쓰인다). `report`는 `{ message, stack, source, path, at }`다.
 
 - **한계**: 실제 브라우저에서 에러를 일으켜 안내 창이 뜨는지는 확인하지 못했다. 에러를 분류해 문구를 고르는 층은 두지 않았다(오류 종류가 적고 서버 응답 형식이 확정 전).
 
 ## 4. 청크 로드 복구
 - **무엇을 막나**: 새 버전을 배포하면 화면 파일의 해시 이름이 바뀌어 옛 파일이 사라진다. 열어 둔 화면에서 다른 화면으로 이동하면 옛 파일을 요청해 이동이 멈춘다. 네트워크가 잠깐 끊겨도 같은 오류가 난다.
-- **어디에 있나**: 판별·복구 로직 `src/composable/utils/chunkRecovery.js`, 연결 `src/plugins/chunkRecovery.js`(`router.onError`와 `vite:preloadError`). 테스트는 `src/composable/utils/__tests__/chunkRecovery.test.js`.
+- **어디에 있나**: 판별·복구 로직 `src/composable/utils/chunkRecovery.ts`, 연결 `src/plugins/chunkRecovery.ts`(`router.onError`와 `vite:preloadError`). 테스트는 `src/composable/utils/__tests__/chunkRecovery.test.ts`.
 
 ```
 화면 이동 중 파일 로드 실패
@@ -90,7 +90,7 @@
   └─ 그 외 → 이동하려던 주소로 한 번 새로고침
 ```
 
-**값을 바꿀 때**: 간격은 `chunkRecovery.js`의 `RELOAD_GAP_MS`(30초), 안내 문구는 `plugins/chunkRecovery.js`의 `defaultNotify`.
+**값을 바꿀 때**: 간격은 `chunkRecovery.ts`의 `RELOAD_GAP_MS`(30초), 안내 문구는 `plugins/chunkRecovery.ts`의 `defaultNotify`.
 
 **직접 확인하는 방법(아직 실행해 보지 못한 절차)**: `pnpm build` → `pnpm preview`로 메인(`/`)을 연다 → `dist/assets/`에서 `LoginPage-*.js`를 지운다 → 메인에서 로그인 화면으로 이동한다. 한 번 새로고침되고, 30초 안에 같은 일을 반복하면 안내만 떠야 한다.
 

@@ -2,7 +2,7 @@
 
 ## 프로젝트
 - 한 줄 설명: 채용 서비스 프론트엔드(PC 웹)를 직접 작성하는 실험 저장소이자 Vue 연습장. **퍼블릭으로 바뀔 수 있다**
-- 스택: Vue 3.3 + Vite 4 + ella-ds(`@ella-ds/vue`·`css`·`tokens`) + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개발 모드 API 흉내). JavaScript. 백엔드 없음
+- 스택: Vue 3.3 + Vite 4 + ella-ds(`@ella-ds/vue`·`css`·`tokens`) + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개발 모드 API 흉내). TypeScript(strict, `vue-tsc`). 백엔드 없음
 - 패키지 매니저: pnpm 11.22.0 (package.json의 packageManager) — 다른 매니저로 설치하지 말 것
 - Node 24.21.0. 개발 포트 8080. 진행 상황은 `progress.md` 참고
 
@@ -21,22 +21,24 @@
 ## 명령어
 - 설치: `pnpm install --frozen-lockfile` (lockfile 갱신 금지)
 - 개발 서버: `pnpm dev` (http://localhost:8080, `--mode dev`, MSW 켜짐. `VITE_USE_MSW=N`이면 끔)
-- 테스트: `pnpm test` (Vitest 0.34.6, Vite 4에 맞춘 버전이라 올리지 말 것), `pnpm test:watch`. 테스트 파일은 `src/**/*.test.js`. 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom` + `@vue/test-utils`
-- 린트: `pnpm lint`. 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
+- 테스트: `pnpm test` (Vitest 0.34.6, Vite 4에 맞춘 버전이라 올리지 말 것), `pnpm test:watch`. 테스트 파일은 `src/**/*.test.ts`. 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom` + `@vue/test-utils`
+- 타입체크: `pnpm check-types` (`vue-tsc --noEmit`, strict). 기준: 에러 0
+- 린트: `pnpm lint` (.vue·.ts·.js). 기준: error 0, warning 0
 - 빌드: `pnpm build` (prd), `build:dev`, `build:stg`
 
 ## 구조
-- `src/api/useAxios.js` → `src/composable/actions/*` → 화면. 응답 `{ code, msg, data }`, 성공 `0000`
-- `src/end-point/`: API 주소, `src/paths/routingPath.js`: 화면 주소, `src/routes/`: 라우터·가드
+- `src/api/useAxios.ts` → `src/composable/actions/*` → 화면. 응답 `{ code, msg, data }`, 성공 `0000`
+- `src/end-point/`: API 주소, `src/paths/routingPath.ts`: 화면 주소, `src/routes/`: 라우터·가드
+- `src/types/`: 공고·회사·이력서·인증·API 응답(`ApiResponse<T>`) 타입과 라우트 meta 타입. `env.d.ts`: `import.meta.env`(VITE_*)와 `*.vue` 모듈 선언
 - `src/mocks/`: MSW. 콘솔 `__mock.scenario(name)`, `__mock.bizCase(name)`, `__mock.expire()`, `__mock.reset()`
 - 연습장(Vue Lab): `/` 실험 목록, `/lab/:slug` 실험 기록(`src/lab/`, `pages/lab/`, 라우트 `meta.lab`이면 App.vue가 연습장 틀로 그림). 상단 "샘플" 탭은 바로 샘플 메인으로 간다
-- 샘플은 채용 서비스 하나: 메인 `/samples`, 로그인 `/samples/login`, 공고 `/samples/jobs/...`, 기업 화면 `/samples/biz`(로그인 전)·`/samples/biz/home`. 주소는 `routingPath.js`, 예전 주소(`/job/...`, `/samples/ats/...`, `/samples/jobs`, `/samples/jobs/login`)는 redirect. 누르면 아무 일도 없는("준비 중") 버튼·메뉴는 두지 않는다
+- 샘플은 채용 서비스 하나: 메인 `/samples`, 로그인 `/samples/login`, 공고 `/samples/jobs/...`, 기업 화면 `/samples/biz`(로그인 전)·`/samples/biz/home`. 주소는 `routingPath.ts`, 예전 주소(`/job/...`, `/samples/ats/...`, `/samples/jobs`, `/samples/jobs/login`)는 redirect. 누르면 아무 일도 없는("준비 중") 버튼·메뉴는 두지 않는다
 - 헤더 하나(`HeaderLayout.vue`): 공고 목록, 기업 회원이면 공고 등록·기업 홈, 아니면 기업 회원(로그인 전 기업 화면), 로그인/로그아웃. 공고 등록·수정은 `/samples/jobs/regist?jobId=`, 삭제는 상세에서
-- 기업 홈(`/samples/biz/home`, 기업 회원만, 로그인 전 기업 화면에서 로그인하면 이동): `pages/biz/BizHome.vue`가 기능 폴더 `features/biz-home/*`의 부품을 배치. API `/v1/biz/{company,jobs,drafts,resumes,jobs/:id/repost,jobs/:id/publish}`, `/v1/{notices,faqs}`. 화면은 원본 데이터를 받아 `biz-home` 순수 함수로 배너·현황·최근 일자리·탭·컨설턴트·인재·코치마크를 정한다(`BizHome.vue`). 갈 화면이 없는 버튼·항목은 그리지 않는다(`targets.js`의 `hasTarget`·`targetAttrs`)
-- 기업 홈 MSW 데이터: 공고(`mocks/db.js`)에 상품·결제·검수·예약·게재 일시·등록 경로·담당자·근무 지역·입금 정보, 회사·임시저장·이력서 원본은 `mocks/bizDb.js`. `jobs?status=ALL&size=0`(전부), `POST jobs/:id/publish`(예약 공고 즉시 게재). 배너 등 상황은 콘솔 `__mock.bizCase('deposit')` (목록·설명은 `mocks/bizCase.js`, 저장 데이터는 그대로 두고 `/v1/biz/*` 응답만 바꾼다). 공고 데이터는 한 번 저장되면 그날 날짜로 굳으므로, 이 데이터가 추가되기 전에 저장했거나 날이 바뀌어 입금 기한·예약일이 지났으면 `__mock.reset()`
-- 기업 홈 기능 폴더 `src/features/biz-home/`: 기능마다 컴포넌트 + 순수 함수 + `__tests__/` + README(무엇을·왜·어떻게 검증). `job-summary`(집계·탭·최근 일자리), `banner`, `coachmark`, `talent`, `company`(컨설턴트·영업허가증), `board`, `partial-load`(부분 실패 처리), `shared`(config·messages·text·rules·targets, 테스트 fixtures). 날짜는 `now`, 무작위는 `random`을 인자로 받는다. 미정 값은 `config.js`, 문구는 `messages.js`, 이동할 화면은 `targets.js`(없는 화면은 `null`). 코치마크 저장(쿠키·sessionStorage)도 `coachmark.js`
+- 기업 홈(`/samples/biz/home`, 기업 회원만, 로그인 전 기업 화면에서 로그인하면 이동): `pages/biz/BizHome.vue`가 기능 폴더 `features/biz-home/*`의 부품을 배치. API `/v1/biz/{company,jobs,drafts,resumes,jobs/:id/repost,jobs/:id/publish}`, `/v1/{notices,faqs}`. 화면은 원본 데이터를 받아 `biz-home` 순수 함수로 배너·현황·최근 일자리·탭·컨설턴트·인재·코치마크를 정한다(`BizHome.vue`). 갈 화면이 없는 버튼·항목은 그리지 않는다(`targets.ts`의 `hasTarget`·`targetAttrs`)
+- 기업 홈 MSW 데이터: 공고(`mocks/db.ts`)에 상품·결제·검수·예약·게재 일시·등록 경로·담당자·근무 지역·입금 정보, 회사·임시저장·이력서 원본은 `mocks/bizDb.ts`. `jobs?status=ALL&size=0`(전부), `POST jobs/:id/publish`(예약 공고 즉시 게재). 배너 등 상황은 콘솔 `__mock.bizCase('deposit')` (목록·설명은 `mocks/bizCase.ts`, 저장 데이터는 그대로 두고 `/v1/biz/*` 응답만 바꾼다). 공고 데이터는 한 번 저장되면 그날 날짜로 굳으므로, 이 데이터가 추가되기 전에 저장했거나 날이 바뀌어 입금 기한·예약일이 지났으면 `__mock.reset()`
+- 기업 홈 기능 폴더 `src/features/biz-home/`: 기능마다 컴포넌트 + 순수 함수 + `__tests__/` + README(무엇을·왜·어떻게 검증). `job-summary`(집계·탭·최근 일자리), `banner`, `coachmark`, `talent`, `company`(컨설턴트·영업허가증), `board`, `partial-load`(부분 실패 처리), `shared`(config·messages·text·rules·targets, 테스트 fixtures). 날짜는 `now`, 무작위는 `random`을 인자로 받는다. 미정 값은 `config.ts`, 문구는 `messages.ts`, 이동할 화면은 `targets.ts`(없는 화면은 `null`). 코치마크 저장(쿠키·sessionStorage)도 `coachmark.ts`
 - 공고 상태(MSW): `OPEN` 진행 중, `WAIT` 대기, `CLOSED` 마감. 공개 목록에는 진행 중만. 예전에 저장된 MSW 데이터는 전부 진행 중으로 보이니 콘솔에서 `__mock.reset()`
-- 로그인 전 기업 화면(`/samples/biz`, `pages/biz/BizGuest.vue` + `features/biz-guest/`(login, banner)): 비로그인과 개인 회원에게 보임(기업 회원은 기업 홈으로). 기업 홈에 로그인 없이 가면 이 화면으로 온다(`redirect` 쿼리). 로그인 폼·간편 로그인(MSW `POST /v1/login/social`)은 `composable/utils/useLoginForm.js`를 `LoginPage`와 같이 씀. 고정 문구는 `features/biz-guest/content.js`
+- 로그인 전 기업 화면(`/samples/biz`, `pages/biz/BizGuest.vue` + `features/biz-guest/`(login, banner)): 비로그인과 개인 회원에게 보임(기업 회원은 기업 홈으로). 기업 홈에 로그인 없이 가면 이 화면으로 온다(`redirect` 쿼리). 로그인 폼·간편 로그인(MSW `POST /v1/login/social`)은 `composable/utils/useLoginForm.ts`를 `LoginPage`와 같이 씀. 고정 문구는 `features/biz-guest/content.ts`
 - 라우트 `meta.companyOnly`: 기업 회원만 (가드가 확인)
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본, `common` 로고만, `none` 헤더·푸터 없음)
 - 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`
@@ -44,9 +46,9 @@
 - **화면 디자인 기준**: 여백·색·글자 위계는 `docs/design-rules.md`를 따른다
 - **기반 기능** (새로 만들기 전에 먼저 확인, 상세와 레시피는 `docs/foundation.md`)
   - 공통 컴포넌트 `src/ds/`(ella-ds에 아직 없는 탭·말풍선·캐러셀 등): 밖(`@/`·pinia·router·axios)을 import하지 않고, 화면은 `@ds`로만 쓴다(import 경계만 lint가 막음). 값은 `--ds-*` 토큰, 클래스는 `ds-` 접두사(이 둘은 지침)
-  - API 재시도 `src/api/retry.js`: `useAxios.call()`을 거치면 GET만 자동 재시도(최대 2회). POST 등은 하지 않음
-  - 전역 에러 보고 `composable/utils/errorReporter.js`: 처리 안 된 에러만 받는다. 이미 처리한 에러의 메시지는 호출 지점이 정함(`showFail(result, fallback)`)
-  - 청크 로드 복구 `composable/utils/chunkRecovery.js`: 이동 중 화면 파일 로드 실패 시 한 번 새로고침
+  - API 재시도 `src/api/retry.ts`: `useAxios.call()`을 거치면 GET만 자동 재시도(최대 2회). POST 등은 하지 않음
+  - 전역 에러 보고 `composable/utils/errorReporter.ts`: 처리 안 된 에러만 받는다. 이미 처리한 에러의 메시지는 호출 지점이 정함(`showFail(result, fallback)`)
+  - 청크 로드 복구 `composable/utils/chunkRecovery.ts`: 이동 중 화면 파일 로드 실패 시 한 번 새로고침
 - `.claude/hooks/`: 세션 정보, 위험 명령 확인(대량 삭제·강제 푸시 등은 승인 창, `.env` 출력은 차단), 편집 후 lint (고친 코드 파일만 eslint로 검사)
 - `progress.md`: 저장소 전체의 유일한 진행 기록
 

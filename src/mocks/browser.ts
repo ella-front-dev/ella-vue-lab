@@ -12,7 +12,7 @@ import { BIZ_CASES } from '@/mocks/bizCase';
  *  - __mock.scenario('empty')         : 시나리오 바꾸고 새로고침
  *  - __mock.expire()                  : 지금까지 받은 액세스 토큰을 만료
  *  - __mock.expire({ refresh: true }) : 리프레시 토큰까지 만료
- *  - __mock.bizCase('deposit')        : 기업 홈 상황 바꾸고 새로고침 (목록은 mocks/bizCase.js)
+ *  - __mock.bizCase('deposit')        : 기업 홈 상황 바꾸고 새로고침 (목록은 mocks/bizCase.ts)
  *  - __mock.reset()                   : 시나리오·기업 홈 상황·토큰·데이터를 처음 상태로
  */
 // 콘솔에서 쓰는 도구 (window.__mock)

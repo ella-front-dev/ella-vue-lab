@@ -1,6 +1,6 @@
 /*
  * 처리되지 않은 에러를 한곳에서 받는 마지막 그물
- * - 받는 것: Vue 컴포넌트 예외, window 'error', 처리 안 된 Promise 거절 (연결은 plugins/errorHandler.js)
+ * - 받는 것: Vue 컴포넌트 예외, window 'error', 처리 안 된 Promise 거절 (연결은 plugins/errorHandler.ts)
  * - 받지 않는 것: 화면이 try/catch로 이미 처리한 에러, API 응답 실패(showFail). 메시지는 그 호출 지점이 정한다
  * - 하는 일: 걸러내기(취소·무해한 오류) → 같은 에러 반복 제거 → 개수 제한 → 민감한 값 지우기 → 보고 대상(sink)에 전달
  *   → 사용자 안내는 세션당 한 번

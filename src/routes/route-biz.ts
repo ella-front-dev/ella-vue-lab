@@ -4,7 +4,7 @@ import useAuthStore from '@/stores/useAuthStore';
 
 /*
  * meta.guestOnly 화면(로그인 전 기업 소개)에 로그인한 회원이 오면 보낼 곳
- * 기업 회원은 기업 홈, 그 외 회원은 이 화면 그대로. 토큰이 아직 유효한지는 라우터 가드(routes/index.js)가 먼저 확인한다
+ * 기업 회원은 기업 홈, 그 외 회원은 이 화면 그대로. 토큰이 아직 유효한지는 라우터 가드(routes/index.ts)가 먼저 확인한다
  */
 export const guestRedirect = () => (useAuthStore().isCompany ? Path.biz.home : Path.biz.guest);
 
