@@ -5,14 +5,14 @@ import { common, getScenario, ok } from '@/mocks/scenario';
 // 공지사항·자주하는 질문 서버 흉내. 로그인 없이 조회
 const P = import.meta.env.VITE_JOB_PREFIX;
 
-const pad = n => `${n}`.padStart(2, '0');
-const daysAgo = days => {
+const pad = (n: number) => `${n}`.padStart(2, '0');
+const daysAgo = (days: number) => {
   const d = new Date();
   d.setDate(d.getDate() - days);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-const sizeOf = request => Number(new URL(request.url).searchParams.get('size') || 5);
+const sizeOf = (request: Request) => Number(new URL(request.url).searchParams.get('size') || 5);
 
 export const boardHandlers = [
   // 공지사항: ?size=

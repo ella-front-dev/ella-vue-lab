@@ -1,11 +1,11 @@
 // MSW 데이터의 날짜 도구. 모든 날짜는 오늘 기준으로 만든다 (브라우저 시각)
 
-const pad = n => `${n}`.padStart(2, '0');
+const pad = (n: number) => `${n}`.padStart(2, '0');
 
 // Date → 'YYYY-MM-DD'
-export const dateText = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const dateText = (d: Date): string => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 
-export const addDays = (base, days) => {
+export const addDays = (base: Date | string | number, days: number): Date => {
   const d = new Date(base);
   d.setDate(d.getDate() + days);
   return d;
@@ -15,7 +15,7 @@ export const addDays = (base, days) => {
 export const dayText = (offset = 0) => dateText(addDays(new Date(), offset));
 
 // 'YYYY-MM-DD' + 시각 → 'YYYY-MM-DD HH:mm:ss'
-export const atTime = (date, hour = 9, minute = 0) => `${date} ${pad(hour)}:${pad(minute)}:00`;
+export const atTime = (date: string, hour: number = 9, minute: number = 0): string => `${date} ${pad(hour)}:${pad(minute)}:00`;
 
 // 지금 시각 'YYYY-MM-DD HH:mm:ss'
 export const nowText = () => {
@@ -24,7 +24,7 @@ export const nowText = () => {
 };
 
 // 'YYYY-MM-DD…' 값을 days만큼 옮긴다 (시각 부분은 그대로). 값이 없으면 그대로
-export const shiftText = (value, days) => {
+export const shiftText = <T extends string | null | undefined>(value: T, days: number): T | string => {
   if (!value) return value;
   const [date, time] = value.split(' ');
   const [y, m, d] = date.split('-').map(Number);

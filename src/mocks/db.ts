@@ -1,5 +1,38 @@
 import { applyCaseToJobs } from '@/mocks/bizCase';
 import { addDays, atTime, dateText as toDate, nowText } from '@/mocks/date';
+import type { Area, Category, Job, JobChannel, MemberType, ProductType } from '@/types';
+
+// MSW가 저장하는 공고: 화면용 공고 + 작성자·분류 코드·본문
+export interface MockJob extends Job {
+  categoryCode: string;
+  categoryName: string;
+  description: string;
+  ownerId: string;
+}
+
+export interface MockUser {
+  userId: string;
+  password: string;
+  userName: string;
+  memberType: MemberType;
+  locked?: boolean;
+}
+
+// 공고 번호는 주소(:jobId)에서 오면 문자열이다
+export type JobIdParam = number | string | readonly string[] | undefined;
+
+interface DbState {
+  jobs: MockJob[];
+  nextId: number;
+}
+
+export interface JobInput {
+  title: string;
+  categoryCode: string;
+  description?: string;
+  closeDate: string;
+  area?: Area;
+}
 
 /*
  * MSW 메모리 DB
@@ -7,7 +40,7 @@ import { addDays, atTime, dateText as toDate, nowText } from '@/mocks/date';
  */
 const STORAGE_KEY = 'mswDb';
 
-export const CATEGORIES = [
+export const CATEGORIES: Category[] = [
   { categoryCode: 'DEV', categoryName: '개발' },
   { categoryCode: 'DESIGN', categoryName: '디자인' },
   { categoryCode: 'PLAN', categoryName: '기획' },
@@ -17,17 +50,17 @@ export const CATEGORIES = [
 
 // 로그인 계정. 비밀번호는 모두 test1234
 // locked: 비밀번호가 맞아도 잠긴 계정으로 응답
-export const USERS = [
+export const USERS: MockUser[] = [
   { userId: 'user01', password: 'test1234', userName: '개인 회원', memberType: 'PERSON' },
   { userId: 'biz01', password: 'test1234', userName: '기업 회원', memberType: 'COMPANY' },
   { userId: 'biz02', password: 'test1234', userName: '다른 기업 회원', memberType: 'COMPANY' },
   { userId: 'lock01', password: 'test1234', userName: '잠긴 회원', memberType: 'PERSON', locked: true },
 ];
 
-const categoryName = code => CATEGORIES.find(c => c.categoryCode === code)?.categoryName ?? '';
+const categoryName = (code: string) => CATEGORIES.find(c => c.categoryCode === code)?.categoryName ?? '';
 
 // 근무 지역·희망 근무지·회사 주소 지역 (대지역·중지역)
-export const AREAS = [
+export const AREAS: Area[] = [
   { big: '서울', mid: '강남구' },
   { big: '서울', mid: '마포구' },
   { big: '경기', mid: '성남시' },
@@ -65,15 +98,15 @@ export const FAQS = [
  */
 const PRODUCT_NAMES = ['상단 노출 상품', '추천 공고 상품', '강조 표시 상품'];
 
-const MANAGERS = {
+const MANAGERS: Partial<Record<JobChannel, { managerName: string; managerPhone: string }>> = {
   BRANCH: { managerName: '지점 매니저', managerPhone: '02-0000-1111' },
   CRM: { managerName: '고객관리 매니저', managerPhone: '02-0000-2222' },
 };
 
 // 대기 공고 (번호 → 대기 중 경우). 11은 biz02, 나머지는 biz01 공고
 const RESERVE_AFTER_DAYS = 3;
-const paid = i => ({ productType: 'PAID', productName: PRODUCT_NAMES[i % PRODUCT_NAMES.length] });
-const WAIT_JOBS = {
+const paid = (i: number): Partial<MockJob> => ({ productType: 'PAID', productName: PRODUCT_NAMES[i % PRODUCT_NAMES.length] });
+const WAIT_JOBS: Record<number, (i: number) => Partial<MockJob>> = {
   2: i => ({ ...paid(i), payStatus: 'PAID', reserved: true, reservedDate: toDate(addDays(new Date(), RESERVE_AFTER_DAYS)) }),
   5: i => ({
     ...paid(i),
@@ -87,11 +120,11 @@ const WAIT_JOBS = {
   11: i => ({ ...paid(i), payStatus: 'PAID' }),
 };
 
-const PRODUCT_TYPES = ['PAID', 'FREE', 'BRAND'];
-const CHANNELS = ['SELF', 'BRANCH', 'SELF', 'CRM', 'SELF'];
+const PRODUCT_TYPES: ProductType[] = ['PAID', 'FREE', 'BRAND'];
+const CHANNELS: JobChannel[] = ['SELF', 'BRANCH', 'SELF', 'CRM', 'SELF'];
 
 // 게재된 공고(진행 중·마감)
-const postedJob = (i, start) => {
+const postedJob = (i: number, start: Date): Partial<MockJob> => {
   const productType = PRODUCT_TYPES[i % PRODUCT_TYPES.length];
   return {
     productType,
@@ -104,17 +137,17 @@ const postedJob = (i, start) => {
 };
 
 // 대기 공고: 예약이면 예약일부터, 아니면 오늘부터 30일. 아직 게재 전이라 지원자 없음
-const waitJob = (i, today) => {
+const waitJob = (i: number, today: Date): Partial<MockJob> => {
   const fields = WAIT_JOBS[i](i);
   const start = fields.reserved ? addDays(today, RESERVE_AFTER_DAYS) : today;
   return { reviewStatus: 'BEFORE', ...fields, startDate: toDate(start), closeDate: toDate(addDays(start, 30)), postedAt: null };
 };
 
-const seed = () => {
+const seed = (): DbState => {
   const today = new Date();
   const jobs = Array.from({ length: 23 }, (_, i) => {
     const category = CATEGORIES[i % CATEGORIES.length];
-    const status = WAIT_JOBS[i] ? 'WAIT' : i % 7 === 6 ? 'CLOSED' : 'OPEN';
+    const status: Job['status'] = WAIT_JOBS[i] ? 'WAIT' : i % 7 === 6 ? 'CLOSED' : 'OPEN';
     const applicantCount = status === 'WAIT' ? 0 : (i * 7) % 30;
     const start = addDays(today, -i);
     const channel = CHANNELS[i % CHANNELS.length];
@@ -137,24 +170,24 @@ const seed = () => {
       ...MANAGERS[channel],
       area: AREAS[i % AREAS.length],
       ...(status === 'WAIT' ? waitJob(i, today) : postedJob(i, start)),
-    };
+    } as MockJob;
     if (job.productType === 'PAID') job.paidEndDate = job.closeDate;
     return job;
   });
   return { jobs, nextId: 1000 + jobs.length };
 };
 
-let state = null;
+let state: DbState | null = null;
 
-const load = () => {
+const load = (): DbState => {
   if (state) return state;
   try {
-    state = JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? seed();
+    state = (JSON.parse(localStorage.getItem(STORAGE_KEY) as string) as DbState | null) ?? seed();
   } catch (e) {
     state = seed();
   }
   // 항목이 추가되기 전에 저장된 공고는 기본값으로 채운다 (작성자는 biz01, 상태는 진행 중, 직접 등록한 무료 공고)
-  state.jobs.forEach(job => {
+  state!.jobs.forEach(job => {
     job.ownerId ??= 'biz01';
     job.status ??= 'OPEN';
     job.startDate ??= job.createdAt;
@@ -163,11 +196,11 @@ const load = () => {
     job.productType ??= 'FREE';
     job.reviewStatus ??= 'AFTER';
     job.reserved ??= false;
-    job.postedAt ??= job.status === 'WAIT' ? null : atTime(job.startDate);
+    job.postedAt ??= job.status === 'WAIT' ? null : atTime(job.startDate as string);
     job.channel ??= 'SELF';
     job.area ??= AREAS[0];
   });
-  return state;
+  return state!;
 };
 
 const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -179,11 +212,21 @@ export const resetDb = () => {
 
 // 공개 목록·상세에 내보내지 않는 항목 (기업 회원 본인만 보는 결제·담당자 정보)
 const PRIVATE_KEYS = ['payStatus', 'deposit', 'managerName', 'managerPhone'];
-const omit = (job, keys) => Object.fromEntries(Object.entries(job).filter(([key]) => !keys.includes(key)));
-export const publicJob = job => omit(job, PRIVATE_KEYS);
+const omit = (job: MockJob, keys: string[]) => Object.fromEntries(Object.entries(job).filter(([key]) => !keys.includes(key)));
+export const publicJob = (job: MockJob) => omit(job, PRIVATE_KEYS);
 
 // 목록: 최신 등록순, keyword는 제목 포함 검색. 진행 중 공고만 (대기·마감은 빼고)
-export const findJobs = ({ page = 1, size = 10, keyword = '', categoryCode = '' }) => {
+export const findJobs = ({
+  page = 1,
+  size = 10,
+  keyword = '',
+  categoryCode = '',
+}: {
+  page?: number | string;
+  size?: number | string;
+  keyword?: string;
+  categoryCode?: string;
+}) => {
   const filtered = load().jobs.filter(
     job =>
       job.status === 'OPEN' &&
@@ -197,7 +240,7 @@ export const findJobs = ({ page = 1, size = 10, keyword = '', categoryCode = '' 
   };
 };
 
-export const findJob = (jobId, { countView = false } = {}) => {
+export const findJob = (jobId: JobIdParam, { countView = false }: { countView?: boolean } = {}): MockJob | undefined => {
   const job = load().jobs.find(j => j.jobId === Number(jobId));
   if (job && countView) {
     job.viewCount += 1;
@@ -207,10 +250,10 @@ export const findJob = (jobId, { countView = false } = {}) => {
 };
 
 // 직접 등록한 무료 공고로 바로 게재. 등록 화면에 지역 입력이 없어 근무 지역(area)은 부르는 쪽이 정한다 (없으면 첫 지역)
-export const insertJob = ({ title, categoryCode, description, closeDate, area }, ownerId) => {
+export const insertJob = ({ title, categoryCode, description, closeDate, area }: JobInput, ownerId: string): MockJob => {
   const db = load();
   const today = toDate(new Date());
-  const job = {
+  const job: MockJob = {
     jobId: db.nextId,
     title,
     categoryCode,
@@ -237,7 +280,7 @@ export const insertJob = ({ title, categoryCode, description, closeDate, area },
   return job;
 };
 
-export const updateJob = (jobId, { title, categoryCode, description, closeDate }) => {
+export const updateJob = (jobId: JobIdParam, { title, categoryCode, description, closeDate }: JobInput): MockJob | undefined => {
   const job = findJob(jobId);
   if (!job) return undefined;
   Object.assign(job, { title, categoryCode, categoryName: categoryName(categoryCode), description, closeDate });
@@ -247,7 +290,7 @@ export const updateJob = (jobId, { title, categoryCode, description, closeDate }
   return job;
 };
 
-export const deleteJob = jobId => {
+export const deleteJob = (jobId: JobIdParam) => {
   const db = load();
   const before = db.jobs.length;
   db.jobs = db.jobs.filter(j => j.jobId !== Number(jobId));
@@ -256,12 +299,12 @@ export const deleteJob = jobId => {
 };
 
 // 기업 회원의 공고 (최신 등록순). 기업 홈 상황(__mock.bizCase)을 입힌 복사본
-export const ownJobs = ownerId => applyCaseToJobs(load().jobs.filter(job => job.ownerId === ownerId));
+export const ownJobs = (ownerId: string): MockJob[] => applyCaseToJobs(load().jobs.filter(job => job.ownerId === ownerId));
 
 // 기업 회원의 상태별 공고: 목록 + 상태별 건수. status=ALL이면 전부, size가 0이면 개수 제한 없음
-export const findBizJobs = (ownerId, { status = 'OPEN', size = 3 }) => {
+export const findBizJobs = (ownerId: string, { status = 'OPEN', size = 3 }: { status?: string; size?: number | string }) => {
   const jobs = ownJobs(ownerId);
-  const count = value => jobs.filter(job => job.status === value).length;
+  const count = (value: Job['status']) => jobs.filter(job => job.status === value).length;
   return {
     list: jobs
       .filter(job => status === 'ALL' || job.status === status)
@@ -272,7 +315,7 @@ export const findBizJobs = (ownerId, { status = 'OPEN', size = 3 }) => {
 };
 
 // 재등록: 같은 내용·근무 지역으로 오늘부터 30일 동안 게재하는 새 공고를 만든다
-export const repostJob = (jobId, ownerId) => {
+export const repostJob = (jobId: JobIdParam, ownerId: string): MockJob | undefined => {
   const job = findJob(jobId);
   if (!job) return undefined;
   const { title, categoryCode, description, area } = job;
@@ -280,10 +323,10 @@ export const repostJob = (jobId, ownerId) => {
 };
 
 // 즉시 게재할 수 있는 공고: 결제를 마친 예약 대기 공고
-export const canPublishNow = job => job.status === 'WAIT' && job.payStatus === 'PAID' && job.reserved;
+export const canPublishNow = (job: MockJob) => job.status === 'WAIT' && job.payStatus === 'PAID' && job.reserved;
 
 // 즉시 게재: 예약을 풀고 지금부터 게재한다 (종료일은 그대로)
-export const publishJob = jobId => {
+export const publishJob = (jobId: JobIdParam): MockJob | undefined => {
   const job = findJob(jobId);
   if (!job || !canPublishNow(job)) return undefined;
   Object.assign(job, { status: 'OPEN', reserved: false, reservedDate: null, startDate: toDate(new Date()), postedAt: nowText() });

@@ -23,7 +23,7 @@ export const authHandlers = [
   http.post(`${P}/v1/login`, async ({ request }) => {
     const blocked = await common();
     if (blocked) return blocked;
-    const { userId, password } = await request.json();
+    const { userId, password } = (await request.json()) as { userId?: string; password?: string };
     if (!userId || !password) return fail('E400', '아이디와 비밀번호를 입력해 주세요.');
 
     const user = USERS.find(u => u.userId === userId);
@@ -40,10 +40,11 @@ export const authHandlers = [
   http.post(`${P}/v1/login/social`, async ({ request }) => {
     const blocked = await common();
     if (blocked) return blocked;
-    const { provider } = await request.json();
+    const { provider } = (await request.json()) as { provider: string };
     if (!SOCIAL_PROVIDERS.includes(provider)) return fail('E400', '지원하지 않는 로그인 방식이에요.');
 
-    const user = USERS.find(u => u.memberType === 'COMPANY');
+    // 기업 계정은 항상 있다
+    const user = USERS.find(u => u.memberType === 'COMPANY')!;
     return ok({
       ...issueTokens(user.userId),
       user: { userId: user.userId, userName: user.userName, memberType: user.memberType },
@@ -54,7 +55,7 @@ export const authHandlers = [
   http.post(`${P}/v1/logout`, async ({ request }) => {
     const blocked = await common();
     if (blocked) return blocked;
-    const { accessToken, refreshToken } = await request.json();
+    const { accessToken, refreshToken } = (await request.json()) as { accessToken?: string; refreshToken?: string };
     revoke(accessToken, refreshToken);
     return ok();
   }),
@@ -63,7 +64,7 @@ export const authHandlers = [
   http.post(`${P}/v1/token/verify`, async ({ request }) => {
     const blocked = await common();
     if (blocked) return blocked;
-    const { accessToken } = await request.json();
+    const { accessToken } = (await request.json()) as { accessToken?: string };
     const { state } = inspectToken(accessToken);
     if (state === 'valid') return ok();
     if (state === 'expired') return fail('AUTH002', '로그인 정보가 만료되었어요.');
@@ -74,9 +75,9 @@ export const authHandlers = [
   http.post(`${P}/v1/token/refresh`, async ({ request }) => {
     const blocked = await common();
     if (blocked) return blocked;
-    const { refreshToken } = await request.json();
+    const { refreshToken } = (await request.json()) as { refreshToken?: string };
     const { state, user } = inspectToken(refreshToken, 'refresh');
     if (state !== 'valid') return fail('AUTH003', '로그인 정보를 다시 발급하지 못했어요.', 401);
-    return ok(issueTokens(user.userId, refreshToken));
+    return ok(issueTokens(user!.userId, refreshToken));
   }),
 ];

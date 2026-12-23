@@ -1,4 +1,12 @@
 import { atTime, dayText, nowText, shiftText } from '@/mocks/date';
+import type { Company, Draft, Job, LicenseStatus } from '@/types';
+
+// 상황 하나: 회사 정보·공고·임시저장 응답을 바꾸는 함수 (없으면 그대로)
+export interface BizCase {
+  company?: (company: Company, original?: Company) => Company;
+  jobs?: <T extends Job>(jobs: T[]) => T[];
+  drafts?: (drafts: Draft[]) => Draft[];
+}
 
 /*
  * 기업 홈 상황 바꾸기 (배너·최근 일자리·담당자·코치마크 확인용)
@@ -16,16 +24,16 @@ import { atTime, dayText, nowText, shiftText } from '@/mocks/date';
  * unread·reregister는 공고가 있는 계정(biz01·biz02)에서만 확인된다
  */
 
-const LICENSE_REASON = {
+const LICENSE_REASON: Partial<Record<LicenseStatus, string>> = {
   REJECTED: '제출한 서류의 사업자 정보가 회원 정보와 달라요.',
   CANCELED: '제출한 서류의 유효 기간이 지났어요.',
 };
 
-const license = status => company => ({ ...company, license: { status, reason: LICENSE_REASON[status] } });
+const license = (status: LicenseStatus) => (company: Company): Company => ({ ...company, license: { status, reason: LICENSE_REASON[status] } });
 
 // 배너 조건을 모두 끈 상태: 영업허가증 대상 아님, 결제 대기·프로모션 없음,
 // 쓸 수 있는 쿠폰은 첫 구매 쿠폰만, 이용권 종료일은 넉넉히, 미열람 지원자 0
-const quietCompany = company => ({
+const quietCompany = (company: Company): Company => ({
   ...company,
   license: { status: 'NOT_TARGET' },
   pendingPayments: [],
@@ -33,23 +41,23 @@ const quietCompany = company => ({
   coupons: company.coupons.filter(coupon => !coupon.usable || coupon.isFirstPurchase),
   passes: company.passes.map(pass => (pass.status === 'IN_USE' ? { ...pass, endDate: dayText(60) } : pass)),
 });
-const quietJobs = jobs => jobs.map(job => ({ ...job, unreadCount: 0 }));
+const quietJobs = <T extends Job>(jobs: T[]): T[] => jobs.map(job => ({ ...job, unreadCount: 0 }));
 
-const quiet = (patch = {}) => ({
-  company: company => (patch.company ?? (c => c))(quietCompany(company), company),
+const quiet = (patch: BizCase = {}): BizCase => ({
+  company: company => (patch.company ?? ((c: Company) => c))(quietCompany(company), company),
   jobs: jobs => (patch.jobs ?? (j => j))(quietJobs(jobs)),
   drafts: patch.drafts,
 });
 
 const SHIFT_DAYS = -100;
-const shiftJob = job => ({
+const shiftJob = <T extends Job>(job: T): T => ({
   ...job,
   createdAt: shiftText(job.createdAt, SHIFT_DAYS),
   startDate: shiftText(job.startDate, SHIFT_DAYS),
   postedAt: shiftText(job.postedAt, SHIFT_DAYS),
 });
 
-export const BIZ_CASES = {
+export const BIZ_CASES: Record<string, BizCase> = {
   default: {},
   none: quiet(),
   'license-requested': quiet({ company: license('REQUESTED') }),
@@ -61,8 +69,9 @@ export const BIZ_CASES = {
   deposit: quiet({
     company: (company, original) => ({
       ...company,
-      pendingPayments: original.pendingPayments.length
-        ? original.pendingPayments
+      // quiet()가 원래 값을 함께 넘긴다
+      pendingPayments: original!.pendingPayments.length
+        ? original!.pendingPayments
         : [{ registeredAt: atTime(dayText(-1), 10), dueAt: dayText(2), amount: 55000 }],
     }),
   }),
@@ -102,13 +111,13 @@ export const BIZ_CASES = {
 
 export const getBizCase = () => {
   const value = localStorage.getItem('mswBizCase');
-  return Object.hasOwn(BIZ_CASES, value) ? value : 'default';
+  return Object.hasOwn(BIZ_CASES, value as string) ? (value as string) : 'default';
 };
 
-const apply = key => value => (BIZ_CASES[getBizCase()][key] ?? (v => v))(value);
+const current = () => BIZ_CASES[getBizCase()];
 
 // 공고 목록 (최신 등록순으로 받은 것)에 지금 상황을 입힌다
-export const applyCaseToJobs = apply('jobs');
+export const applyCaseToJobs = <T extends Job>(jobs: T[]): T[] => (current().jobs ?? (v => v))(jobs);
 // 회사 정보 (영업허가증·결제 대기·프로모션·쿠폰·이용권 포함)에 지금 상황을 입힌다
-export const applyCaseToCompany = apply('company');
-export const applyCaseToDrafts = apply('drafts');
+export const applyCaseToCompany = (company: Company): Company => (current().company ?? (v => v))(company);
+export const applyCaseToDrafts = (drafts: Draft[]): Draft[] => (current().drafts ?? (v => v))(drafts);

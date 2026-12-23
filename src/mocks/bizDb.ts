@@ -1,6 +1,7 @@
 import { applyCaseToCompany, applyCaseToDrafts } from '@/mocks/bizCase';
 import { atTime, dayText } from '@/mocks/date';
-import { AREAS, CATEGORIES, ownJobs } from '@/mocks/db';
+import { AREAS, CATEGORIES, ownJobs, type MockJob } from '@/mocks/db';
+import type { Company, Coupon, Draft, Pass, Promotion, Resume, ResumesData } from '@/types';
 
 /*
  * 기업 회원 홈 데이터: 회사 정보, 임시저장 공고, 인재(이력서 원본)
@@ -13,7 +14,7 @@ import { AREAS, CATEGORIES, ownJobs } from '@/mocks/db';
  *  - member: joinType SELF 직접 가입 / PROXY 가입 대행 (proxyManagerName 대행 담당자)
  *  - area: 회사 주소 지역, license: 영업허가증 { status, reason }
  */
-export const COMPANIES = {
+export const COMPANIES: Record<string, Pick<Company, 'companyName' | 'member' | 'area' | 'license'>> = {
   biz01: {
     companyName: '샘플 기업 A',
     member: { joinType: 'SELF' },
@@ -34,7 +35,7 @@ export const COMPANIES = {
  *  - coupons: usable 쓸 수 있는지, isFirstPurchase 첫 구매 쿠폰
  *  - promotions: 진행 중 프로모션, productIds 적용 상품
  */
-const holdings = userId => {
+const holdings = (userId: string): { passes: Pass[]; coupons: Coupon[]; promotions: Promotion[] } => {
   if (userId !== 'biz01') return { passes: [], coupons: [], promotions: [] };
   return {
     passes: [
@@ -52,16 +53,16 @@ const holdings = userId => {
 };
 
 // 입금 대기 공고 → 무통장입금 결제 대기
-const pendingPaymentsOf = jobs =>
+const pendingPaymentsOf = (jobs: MockJob[]) =>
   jobs
     .filter(job => job.payStatus === 'AWAITING_DEPOSIT' && job.deposit)
-    .map(job => ({ jobId: job.jobId, registeredAt: job.createdAt, dueAt: job.deposit.dueAt, amount: job.deposit.amount }));
+    .map(job => ({ jobId: job.jobId, registeredAt: job.createdAt, dueAt: job.deposit!.dueAt, amount: job.deposit!.amount }));
 
 // 공고는 최신 등록순이라 마지막이 첫 공고
-const firstRegisteredAt = jobs => jobs[jobs.length - 1]?.createdAt ?? null;
+const firstRegisteredAt = (jobs: MockJob[]) => jobs[jobs.length - 1]?.createdAt ?? null;
 
 // 회사 정보 + 기업 홈 판단에 쓰는 원본
-export const bizCompany = (userId, userName) => {
+export const bizCompany = (userId: string, userName: string): Company => {
   const jobs = ownJobs(userId);
   return applyCaseToCompany({
     ...COMPANIES[userId],
@@ -73,8 +74,8 @@ export const bizCompany = (userId, userName) => {
 };
 
 // 임시저장 공고 (저장 일시 최신순). biz01만 있음
-export const bizDrafts = userId => {
-  const drafts =
+export const bizDrafts = (userId: string): Draft[] => {
+  const drafts: Draft[] =
     userId === 'biz01'
       ? [
           { draftId: 9001, title: '디자인 담당자 채용 (작성 중)', savedAt: atTime(dayText(-1), 18, 30) },
@@ -96,7 +97,7 @@ const TITLES = [
   '꼼꼼하게 일정을 관리합니다',
 ];
 
-export const RESUMES = Array.from({ length: 24 }, (_, i) => ({
+export const RESUMES: Resume[] = Array.from({ length: 24 }, (_, i) => ({
   id: `R${100 + i}`,
   name: `${SURNAMES[i % SURNAMES.length]}샘플`,
   gender: i % 2 ? 'F' : 'M',
@@ -109,12 +110,12 @@ export const RESUMES = Array.from({ length: 24 }, (_, i) => ({
 }));
 
 // 우리 회사에 지원했거나 이력서를 열람한 인재 (추천에서 뺀다)
-const RESUME_HISTORY = {
+const RESUME_HISTORY: Record<string, { appliedIds: string[]; viewedIds: string[] }> = {
   biz01: { appliedIds: ['R100'], viewedIds: ['R108'] },
   biz02: { appliedIds: [], viewedIds: [] },
 };
 
-export const bizResumes = userId => ({
+export const bizResumes = (userId: string): ResumesData => ({
   list: RESUMES,
   ...(RESUME_HISTORY[userId] ?? { appliedIds: [], viewedIds: [] }),
 });

@@ -15,6 +15,13 @@ import { BIZ_CASES } from '@/mocks/bizCase';
  *  - __mock.bizCase('deposit')        : 기업 홈 상황 바꾸고 새로고침 (목록은 mocks/bizCase.js)
  *  - __mock.reset()                   : 시나리오·기업 홈 상황·토큰·데이터를 처음 상태로
  */
+// 콘솔에서 쓰는 도구 (window.__mock)
+declare global {
+  interface Window {
+    __mock?: typeof mockTools;
+  }
+}
+
 const mockTools = {
   scenario(name = 'success') {
     if (!SCENARIOS.includes(name)) return console.warn(`[msw] 시나리오: ${SCENARIOS.join(', ')}`);

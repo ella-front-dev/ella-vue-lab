@@ -14,13 +14,13 @@ export const SCENARIOS = ['success', 'empty', 'error', 'forbidden', 'slow', 'mai
 
 export const getScenario = () => {
   const value = localStorage.getItem('mswScenario');
-  return SCENARIOS.includes(value) ? value : 'success';
+  return SCENARIOS.includes(value as string) ? (value as string) : 'success';
 };
 
 // 응답 형식: { code, msg, data }. 성공은 code '0000'
-export const ok = (data = null) => HttpResponse.json({ code: '0000', msg: '성공', data });
+export const ok = (data: unknown = null) => HttpResponse.json({ code: '0000', msg: '성공', data });
 
-export const fail = (code, msg, status = 200) => HttpResponse.json({ code, msg, data: null }, { status });
+export const fail = (code: string, msg: string, status: number = 200) => HttpResponse.json({ code, msg, data: null }, { status });
 
 /*
  * 모든 핸들러가 맨 앞에서 부른다: 지연을 주고, error 시나리오면 HTTP 500 응답을 돌려준다

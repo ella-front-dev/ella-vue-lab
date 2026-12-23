@@ -37,7 +37,7 @@ export const bizHandlers = [
     const job = findJob(params.jobId);
     if (!job) return fail('E404', '공고를 찾을 수 없어요.');
     if (job.ownerId !== user.userId) return fail('E403', '내가 등록한 공고만 재등록할 수 있어요.');
-    return ok({ jobId: repostJob(params.jobId, user.userId).jobId });
+    return ok({ jobId: repostJob(params.jobId, user.userId)!.jobId });
   }),
 
   // 즉시 게재: 내 공고 중 결제를 마친 예약 대기 공고만
@@ -50,7 +50,7 @@ export const bizHandlers = [
     if (!job) return fail('E404', '공고를 찾을 수 없어요.');
     if (job.ownerId !== user.userId) return fail('E403', '내가 등록한 공고만 게재할 수 있어요.');
     if (!canPublishNow(job)) return fail('E409', '예약된 대기 공고만 바로 게재할 수 있어요.');
-    return ok({ jobId: publishJob(params.jobId).jobId });
+    return ok({ jobId: publishJob(params.jobId)!.jobId });
   }),
 
   // 임시저장 공고 → { list: [{ draftId, title, savedAt }] }
