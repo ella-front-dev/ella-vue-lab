@@ -137,11 +137,11 @@
   display: flex;
 }
 
+/* 바탕(회색)과 구분되도록 흰 카드 + 위쪽 주 색상 선. 틴트는 작은 강조에만 쓴다 */
 .biz-guest-page .biz-guest-promo {
   flex-grow: 1;
-  border-color: var(--biz-tint-line);
-  background: var(--biz-tint);
-  box-shadow: none;
+  border-top: 3px solid var(--eds-color-action-primary-bg);
+  background: var(--eds-color-bg-surface);
 }
 
 .biz-guest-promo .biz-guest-card-title {
@@ -222,9 +222,10 @@
   gap: 24px;
   margin-top: 16px;
   padding: var(--eds-size-card-padding);
-  border: 1px solid var(--biz-tint-line);
+  border: 1px solid var(--eds-color-border-default);
   border-radius: var(--eds-radius-card);
-  background: var(--biz-tint);
+  background: var(--eds-color-bg-surface);
+  box-shadow: var(--eds-shadow-card-sm);
 }
 
 .biz-guest-intro-head {
@@ -294,9 +295,8 @@
   flex-direction: column;
   gap: 4px;
   padding: 20px;
-  border: 1px solid var(--eds-color-border-default);
   border-radius: var(--eds-radius-control);
-  background: var(--eds-color-bg-surface);
+  background: var(--biz-tint);
 }
 
 .biz-guest-point-icon {
