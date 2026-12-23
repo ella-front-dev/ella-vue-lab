@@ -17,11 +17,8 @@ if (import.meta.env.MODE === 'dev' && import.meta.env.VITE_USE_MSW !== 'N') {
   await startMock();
 }
 
-// 스타일: .env.local에 VITE_STYLE=private이고 src/styles/private/이 있으면 그것을, 아니면 공개 스타일을 쓴다
-const privateStyle = import.meta.glob('./styles/private/main.css');
-const loadPrivateStyle = import.meta.env.VITE_STYLE === 'private' && privateStyle['./styles/private/main.css'];
-await (loadPrivateStyle ? loadPrivateStyle() : import('@/styles/public/main.css'));
-// 어느 스타일이든 함께 쓰는 화면 배치 (변수만 쓰므로 위에서 고른 스타일의 값으로 그려진다)
+// 화면 스타일 (공통·레이아웃, 그다음 화면 배치)
+await import('@/styles/public/main.css');
 await import('@/styles/shared/main.css');
 
 createApp(App)

@@ -14,9 +14,8 @@
 !apps/*/.env.stg
 !apps/*/.env.prd
 
-# 비공개 참고 자료와 비공개 스타일 (로컬 전용)
+# 비공개 참고 자료 (로컬 전용)
 _doc/
-apps/*/src/styles/private/
 
 node_modules/
 .DS_Store

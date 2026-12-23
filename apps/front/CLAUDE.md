@@ -23,8 +23,7 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 - 로그인 전 기업 화면(`/samples/biz`, `pages/biz/BizGuest.vue` + `components/biz/guest/`): 비로그인만 보임(로그인 상태면 기업 회원은 기업 홈, 그 외는 채용 공고 샘플 메인). 기업 홈에 로그인 없이 가면 이 화면으로 온다(`redirect` 쿼리). 로그인 폼·간편 로그인(MSW `POST /v1/login/social`)은 `composable/utils/useLoginForm.js`를 `LoginPage`와 같이 씀. 고정 문구는 `composable/utils/biz-guest.js`
 - 라우트 `meta.companyOnly`: 기업 회원만 (가드가 확인)
 - 레이아웃: `src/components/layout/PageLayout.vue` 하나. 라우트 `meta.layout.pageType`으로 헤더 종류 결정 (`main` 기본·채용 공고 샘플, `biz` 기업 홈 샘플(로고·로그아웃), `common` 로고만, `none` 헤더·푸터 없음)
-- 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`. 화면 전용 클래스는 비공개 스타일에 같은 이름이 없는지 확인하고 쓴다 (겹치면 `VITE_STYLE=private`에서 엉뚱한 스타일이 입혀짐)
-- 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
+- 화면 틀: `<section class="ly-contents 화면이름-page"><div class="cont-block-inner">…</div></section>`- 전역 컴포넌트: `src/components/common/` (AlertComp, SpinnerComp, MaintenanceView). 알림은 `alertUtil.showAlert()`, 로딩은 `useCommonStore().setLoading()`
 - **기반 기능** (새로 만들기 전에 먼저 확인, 상세와 레시피는 `../../docs/foundation.md`)
   - 공통 컴포넌트 `src/ds/`(칩·대화상자·말풍선·메뉴 포함, 기업 홈에서 먼저 씀. 다른 화면의 `v-chip`·`v-dialog`는 아직 그대로): 밖(`@/`·Vuetify·pinia·router·axios)을 import하지 않고, 화면은 `@ds`로만 쓴다(import 경계만 lint가 막음). 값은 `--ds-*` 토큰, 클래스는 `ds-` 접두사(이 둘은 지침)
   - API 재시도 `src/api/retry.js`: `useAxios.call()`을 거치면 GET만 자동 재시도(최대 2회). POST 등은 하지 않음
@@ -35,14 +34,7 @@ Vue 3.3 + Vite 4 + Vuetify 3.3.6 + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개�
 로그인 시 액세스·리프레시 토큰을 Pinia(persist)에 저장. API가 401+AUTH002면 재발급 1회 후 재시도, 실패하면 로그아웃 후 로그인 화면. `meta.requiresAuth` 화면은 가드가 토큰을 확인한다.
 테스트 계정(MSW): `user01`(개인) / `biz01`·`biz02`(기업), 비밀번호 `test1234`. 개발 모드(MSW)에서는 로그인 화면에 `biz01`/`test1234`가 미리 채워진다(운영 빌드에는 없음). 공고 수정·삭제는 작성자 본인만 (`ownerId`). 예전에 저장된 MSW 데이터는 전부 biz01 것으로 보이니, biz02 공고를 보려면 콘솔에서 `__mock.reset()`
 
-## CSS 전환
-`.env.local`에 `VITE_STYLE=private`이고 `src/styles/private/main.css`가 있으면 그것을, 아니면 `src/styles/public/main.css`를 쓴다.
-- 공개 스타일은 비공개 스타일과 파일 나눔(`base`, `layout`, `component`, 페이지별)과 레이아웃 클래스 이름(`wrapper`, `header`, `header-top`, `logo`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등)을 같게 둔다
-- 비공개 스타일이 참조하는 이미지·폰트는 `src/styles/private/assets/`에 대체 파일로 둔다 (git 제외)
-- **CSS 변수 이름은 비공개 스타일과 같다** (`--primary-blue-900`, `--cool-gray-600`, `--text-14`, `--radius-12` …). 공개 `base.css`는 이름만 같고 값은 따로
-- **공통 컴포넌트 클래스도 비공개 스타일과 같은 이름**을 Vuetify 컴포넌트에 붙여 쓴다. 공개용 정의는 `public/component.css`
-  - 버튼 `<v-btn class="btn _primary _size40" variant="flat">` (`_secondary` `_white` `_gray`, `_size40/36/32`, `_round`)
-  - 링크 `<v-btn class="btn-link _size12 _gray-600 no-line _arrow" variant="text">`
-  - 플래그 `<v-chip class="flag _primary" size="small">`
-  - 글자 `title-20/18/16/14`, `txt-16/14/13/12`, `text-bold`, `text-primary-900`, `text-gray-900/600/500`
-- `src/styles/shared/`: 어느 스타일이든 **항상** 불러오는 화면 배치(비공개 스타일에 없는, 시안으로 새로 만든 화면). 값은 쓰지 않고 변수만 쓴다 → private에서는 원본 값으로 그려진다. 지금은 기업 홈(`biz-home.css`)
+## 스타일
+`src/styles/public/main.css`(공통·레이아웃·페이지별)와 `src/styles/shared/main.css`(기업 홈 등 화면 배치)를 불러온다.
+- 레이아웃 클래스: `wrapper`, `header`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등. 글자 `title-20/18/16/14`, `txt-16/14/13/12`
+- 버튼·배지·카드 같은 일반 부품은 ella-ds 컴포넌트를 쓴다. 화면 배치와 업무 전용 부품만 여기서 그린다
