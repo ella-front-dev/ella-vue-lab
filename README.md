@@ -3,6 +3,8 @@
 Vue 연습장(Vue Lab). 직접 겪은 시행착오를 실험 기록으로 남기고, 채용 서비스 샘플 화면(공고 목록·상세·등록·수정·삭제, 로그인, 기업 홈)으로 확인한다. 백엔드 없이 MSW로 API를 흉내 낸다.
 
 ## 빠른 시작
+ella-ds는 로컬 tarball(`.ds-packs/`, git 제외)로 설치한다. 먼저 ella-ds 저장소에서 `pnpm pack:local ella-vue-lab`으로 만들어 둔다.
+
 ```bash
 npm ci
 npm run dev    # http://localhost:8080

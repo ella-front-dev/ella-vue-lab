@@ -29,7 +29,7 @@ module.exports = {
   },
   overrides: [
     {
-      // 공통 디자인 컴포넌트 층: 나중에 별도 패키지로 통째로 옮기므로 밖(프로젝트 코드·Vuetify·상태·라우터·API)을 import하지 않는다
+      // 공통 디자인 컴포넌트 층: 나중에 별도 패키지로 통째로 옮기므로 밖(프로젝트 코드·상태·라우터·API)을 import하지 않는다
       files: ['src/ds/**/*.{js,vue}'],
       rules: {
         'no-restricted-imports': ['error', {

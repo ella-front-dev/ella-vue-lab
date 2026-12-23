@@ -54,7 +54,7 @@
 
 ## 스타일
 `src/styles/main.css` 하나가 공통·레이아웃·페이지별 CSS를 모두 불러온다.
-- 레이아웃 클래스: `wrapper`, `header`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등. 글자 `title-20/18/16/14`, `txt-16/14/13/12`
+- 레이아웃 클래스: `wrapper`, `header`, `header-top`, `logo`, `ly-container`, `ly-contents`, `cont-block-inner`, `footer` 등. 글자 `title-20/18/16/14`, `txt-16/14/13/12`
 - 버튼·배지·카드 같은 일반 부품은 ella-ds 컴포넌트를 쓴다. 화면 배치와 업무 전용 부품만 여기서 그린다
 
 ## 하지 말 것

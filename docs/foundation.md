@@ -15,7 +15,7 @@
 
 | 규칙 | 수단 | 구분 |
 |---|---|---|
-| `ds/` 안에서 `@/`·Vuetify·pinia·vue-router·axios·`ds/` 밖을 import 금지 | lint (`no-restricted-imports`) | 강제 |
+| `ds/` 안에서 `@/`·pinia·vue-router·axios·`ds/` 밖을 import 금지 | lint (`no-restricted-imports`) | 강제 |
 | `ds/` 밖에서는 `@ds`(index.js)로만 가져오기 | lint | 강제 |
 | `ds/`의 색·글자·간격 값은 `--ds-*` 토큰으로만, 클래스는 `ds-` 접두사, 도메인 용어 금지(서비스 업무 용어인 공고·기업·지원 같은 이름을 쓰지 않고 `Button`·`Card`처럼 일반 UI 용어만) | 이 문서 | 지침 |
 | 모든 API 호출은 `useAxios.call()`을 거친다 (그래야 재시도·재발급이 적용됨) | 이 문서 | 지침 |
