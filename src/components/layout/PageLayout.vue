@@ -21,8 +21,7 @@ import FooterLayout from '@/components/layout/footer/FooterLayout.vue';
 
 /*
  * 레이아웃은 이것 하나다. 라우트의 meta.layout.pageType으로 헤더 종류만 바꾼다
- *  - main: 채용 공고 샘플 (공고 목록·등록, 로그인/로그아웃)
- *  - biz: 기업 홈 샘플 (로고 + 로그아웃)
+ *  - main: 채용 서비스 샘플 (공고 목록·등록, 기업 홈/기업 회원, 로그인/로그아웃)
  *  - common: 로고만 (로그인 등)
  *  - none: 헤더·푸터 없음
  */

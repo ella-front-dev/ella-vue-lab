@@ -6,9 +6,10 @@ import { routeBiz } from '../route-biz.js';
 import { experiments, findExperiment } from '@/lab/experiments.js';
 
 describe('연습장 주소', () => {
-  it('채용 공고 샘플은 /samples/jobs, 기업 홈 샘플은 /samples/biz 아래에 있다', () => {
-    const jobs = [Path.main, ...[...routeAuth, ...routeJob].map(r => r.path)];
-    jobs.forEach(p => expect(p.startsWith('/samples/jobs')).toBe(true));
+  it('샘플은 하나다: 메인은 /samples, 로그인·공고·기업 화면은 그 아래에 있다', () => {
+    expect(Path.main).toBe('/samples');
+    [...routeAuth, ...routeJob, ...routeBiz].forEach(r => expect(r.path.startsWith('/samples/')).toBe(true));
+    routeJob.forEach(r => expect(r.path.startsWith('/samples/jobs/')).toBe(true));
     routeBiz.forEach(r => expect(r.path.startsWith('/samples/biz')).toBe(true));
   });
 

@@ -7,7 +7,7 @@ import { routeAuth } from '@/routes/route-auth.js';
 import { routeJob } from '@/routes/route-job.js';
 import { guestRedirect, routeBiz } from '@/routes/route-biz.js';
 
-// 예전 주소 → 새 주소. 샘플로 옮기기 전(/job/list 등)과 하나였던 ATS 샘플(/samples/ats/...) 둘 다
+// 예전 주소 → 새 주소. 샘플로 옮기기 전(/job/list 등), 하나였던 ATS 샘플(/samples/ats/...), 둘로 나뉘었던 채용 공고 샘플(/samples/jobs)
 const OLD_PAGES = [
   ['/auth/login', Path.auth.login],
   ['/job/list', Path.job.list],
@@ -20,15 +20,14 @@ export const LEGACY_PATHS = [
   ...OLD_PAGES,
   ['/samples/ats', Path.main],
   ...OLD_PAGES.map(([from, to]) => [`/samples/ats${from}`, to]),
+  ['/samples/jobs', Path.main],
+  ['/samples/jobs/login', Path.auth.login],
 ];
-
-// 샘플 첫 화면. 샘플 안의 없는 주소(404)에 쓴다
-const SAMPLE_ROOTS = [Path.main, Path.biz.guest];
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
-    // 연습장(meta.lab): 실험 목록·상세, 샘플 목록. meta.lab이 있으면 App.vue가 연습장 틀로 그린다
+    // 연습장(meta.lab): 실험 목록·상세. meta.lab이 있으면 App.vue가 연습장 틀로 그린다
     {
       path: Path.lab.home,
       name: 'LabHome',
@@ -41,13 +40,7 @@ const router = createRouter({
       component: () => import('@/pages/lab/LabDetail.vue'),
       meta: { title: '실험', lab: 'experiment' },
     },
-    {
-      path: Path.samples,
-      name: 'Samples',
-      component: () => import('@/pages/lab/SamplesPage.vue'),
-      meta: { title: '샘플', lab: 'samples' },
-    },
-    // 채용 공고 샘플: Path.main(/samples/jobs)과 그 아래, 기업 홈 샘플: /samples/biz 아래
+    // 채용 서비스 샘플: Path.main(/samples)과 그 아래
     {
       path: Path.main,
       name: 'Main',
@@ -60,12 +53,12 @@ const router = createRouter({
     // 예전 주소 → 새 주소. 쿼리·해시는 그대로
     ...LEGACY_PATHS.map(([from, to]) => ({ path: from, redirect: r => ({ path: to, query: r.query, hash: r.hash }) })),
     // 샘플 안의 없는 주소는 샘플 레이아웃으로, 나머지는 연습장 틀로
-    ...SAMPLE_ROOTS.map((root, i) => ({
-      path: `${root}/:pathMatch(.*)*`,
-      name: `SampleNotFound${i}`,
+    {
+      path: `${Path.main}/:pathMatch(.*)*`,
+      name: 'SampleNotFound',
       component: () => import('@/pages/NotFound.vue'),
       meta: { title: '페이지 없음', layout: { pageType: 'common' } },
-    })),
+    },
     {
       path: '/:pathMatch(.*)*',
       name: 'NotFound',
@@ -109,12 +102,12 @@ router.beforeEach(async to => {
     return target === to.path ? true : target;
   }
   if (!to.meta.requiresAuth) return true;
-  // 로그인 화면은 샘플마다 다르다: 기업 홈 샘플은 로그인 전 기업 화면의 로그인 폼
+  // 기업 화면의 로그인은 로그인 전 기업 화면의 로그인 폼, 그 외는 로그인 화면
   const login = inBizSample(to.path) ? Path.biz.guest : Path.auth.login;
   if (!(await ensureValidToken())) return { path: login, query: { redirect: to.fullPath } };
   if (to.meta.companyOnly && !useAuthStore().isCompany) {
     showAlert({ contents: ['기업 회원만 이용할 수 있어요.'] });
-    // 지금 있는 샘플 안에 머문다
+    // 기업 화면이면 로그인 전 기업 화면, 그 외는 메인
     return inBizSample(to.path) ? Path.biz.guest : Path.main;
   }
   return true;

@@ -4,9 +4,9 @@
     <router-view />
   </lab-layout>
   <template v-else>
-    <!-- 샘플 화면: 원래 레이아웃 그대로, 위에 샘플 목록으로 가는 한 줄 -->
-    <nav class="lab-back" aria-label="샘플">
-      <router-link :to="Path.samples">← 샘플 목록</router-link>
+    <!-- 샘플 화면: 원래 레이아웃 그대로, 위에 연습장으로 돌아가는 한 줄 -->
+    <nav class="lab-back" aria-label="연습장">
+      <router-link :to="Path.lab.home">← 실험 목록</router-link>
     </nav>
     <page-layout>
       <router-view />

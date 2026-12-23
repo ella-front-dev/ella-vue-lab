@@ -1,18 +1,18 @@
 // 화면 주소는 이 객체로만 쓴다: router.push({ path: Path.job.detail, query: { jobId } })
-// 연습장(Vue Lab): 실험은 / 와 /lab/:slug, 샘플 목록은 /samples
-// 샘플은 두 개다. 채용 공고 샘플은 /samples/jobs (main이 첫 화면), 기업 홈 샘플은 /samples/biz
-const JOBS = '/samples/jobs';
-const BIZ = '/samples/biz';
+// 연습장(Vue Lab): 실험은 / 와 /lab/:slug
+// 샘플은 채용 서비스 하나다: /samples(메인) 아래에 로그인·공고(/samples/jobs)·기업 화면(/samples/biz)
+const SAMPLE = '/samples';
+const JOBS = `${SAMPLE}/jobs`;
+const BIZ = `${SAMPLE}/biz`;
 
 const Path = {
   lab: {
     home: '/',
     detail: slug => `/lab/${slug}`,
   },
-  samples: '/samples',
-  main: JOBS,
+  main: SAMPLE,
   auth: {
-    login: `${JOBS}/login`,
+    login: `${SAMPLE}/login`,
   },
   job: {
     list: `${JOBS}/list`,
@@ -25,7 +25,7 @@ const Path = {
   },
 };
 
-// 기업 홈 샘플(/samples/biz와 그 아래) 주소인지. 헤더 로고·404·로그인 화면 선택이 같이 쓴다
+// 기업 화면(/samples/biz와 그 아래) 주소인지. 로그인 화면 선택(기업 화면은 로그인 전 기업 화면의 폼)과 권한 없음 처리가 같이 쓴다
 export const inBizSample = path => path === Path.biz.guest || path.startsWith(`${Path.biz.guest}/`);
 
 export default Path;

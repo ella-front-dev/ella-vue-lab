@@ -100,11 +100,11 @@ onBeforeUnmount(() => {
 });
 watch(() => route.fullPath, () => closeDrawer());
 
-const isSamples = computed(() => route.path.startsWith(Path.samples));
-const withSidebar = computed(() => !isSamples.value && route.meta.lab === 'experiment');
+// 샘플은 연습장 틀 밖(원래 레이아웃)이라 샘플 탭은 바로 샘플 메인으로 간다
+const withSidebar = computed(() => route.meta.lab === 'experiment');
 const tabs = computed(() => [
-  { name: '실험', to: Path.lab.home, current: !isSamples.value && route.meta.lab === 'experiment' },
-  { name: '샘플', to: Path.samples, current: isSamples.value },
+  { name: '실험', to: Path.lab.home, current: route.meta.lab === 'experiment' },
+  { name: '샘플', to: Path.main, current: false },
 ]);
 const currentSlug = computed(() => route.params.slug ?? null);
 const byCategory = category => experiments.filter(e => e.category === category);

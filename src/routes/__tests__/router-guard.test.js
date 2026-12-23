@@ -73,7 +73,7 @@ describe('라우터 가드 (샘플 경로로 옮긴 뒤)', () => {
     expect(router.currentRoute.value.query.jobId).toBe('7');
   });
 
-  it('하나였던 ATS 샘플 주소(/samples/ats/...)도 나뉜 샘플 주소로 보낸다', async () => {
+  it('하나였던 ATS 샘플 주소(/samples/ats/...)도 새 주소로 보낸다', async () => {
     await router.push('/samples/ats/job/detail?jobId=8');
     expect(router.currentRoute.value.path).toBe(Path.job.detail);
     expect(router.currentRoute.value.query.jobId).toBe('8');
@@ -81,10 +81,22 @@ describe('라우터 가드 (샘플 경로로 옮긴 뒤)', () => {
     expect(router.currentRoute.value.path).toBe(Path.biz.guest);
   });
 
+  it('둘로 나뉘었던 채용 공고 샘플의 메인·로그인 주소는 합친 샘플 주소로 보낸다', async () => {
+    await router.push('/samples/jobs/login?redirect=x');
+    expect(router.currentRoute.value.path).toBe(Path.auth.login);
+    expect(router.currentRoute.value.query.redirect).toBe('x');
+    await router.push('/samples/jobs');
+    expect(router.currentRoute.value.path).toBe(Path.main);
+  });
+
+  it('샘플 목록 화면은 없다: /samples는 샘플 메인이다', () => {
+    expect(router.resolve('/samples').name).toBe('Main');
+  });
+
   it('샘플 안의 없는 주소는 샘플 레이아웃 404, 나머지는 연습장 404', () => {
-    [Path.main, Path.biz.guest].forEach(root => {
-      const inSample = router.resolve(`${root}/nope`);
-      expect(inSample.name.startsWith('SampleNotFound')).toBe(true);
+    ['/samples/nope', `${Path.biz.guest}/nope`, '/samples/jobs/nope'].forEach(path => {
+      const inSample = router.resolve(path);
+      expect(inSample.name).toBe('SampleNotFound');
       expect(inSample.meta.lab).toBeUndefined();
     });
     expect(router.resolve('/nope').meta.lab).toBe('page');

@@ -15,7 +15,7 @@ const prefill = import.meta.env.MODE === 'dev' && import.meta.env.VITE_USE_MSW !
 /*
  * 로그인 화면들이 함께 쓰는 폼 상태와 로그인 처리
  * 성공하면 토큰을 저장하고, ?redirect가 있으면 그곳으로 보낸다
- * 없으면 기업 홈 샘플(로그인 전 기업 화면)에서 로그인한 기업 회원은 기업 홈, 그 외는 채용 공고 샘플 메인으로
+ * 없으면 로그인 전 기업 화면에서 로그인한 기업 회원은 기업 홈, 그 외는 샘플 메인으로
  */
 export const useLoginForm = () => {
   const route = useRoute();
