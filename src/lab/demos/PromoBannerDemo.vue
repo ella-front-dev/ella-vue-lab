@@ -34,7 +34,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import { EdsButton, EdsCheckbox, EdsSelect } from '@ella-ds/vue';
 import BannerCard from './BannerCard.vue';
@@ -73,7 +73,7 @@ const views = computed(() => {
 });
 
 const guestLegacy = computed(() => buildGuestLegacy(ctx.value));
-const guestNew = computed(() => BANNER_DEFS.find(d => d.key === 'promotion').build(ctx.value));
+const guestNew = computed(() => BANNER_DEFS.find(d => d.key === 'promotion')!.build(ctx.value));
 
 const reroll = () => { seed.value = Math.random(); };
 </script>

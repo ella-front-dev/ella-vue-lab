@@ -57,7 +57,7 @@
   </eds-app>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { EdsApp } from '@ella-ds/vue';
@@ -71,8 +71,8 @@ import { categories, experiments } from '@/lab/experiments';
  */
 const route = useRoute();
 const drawerOpen = ref(false);
-const menuBtn = ref(null);
-const sidebar = ref(null);
+const menuBtn = ref<HTMLButtonElement | null>(null);
+const sidebar = ref<HTMLElement | null>(null);
 
 // 드로어: 열면 목록 첫 링크로 초점, 버튼·Esc로 닫으면 메뉴 버튼으로 초점을 돌려준다
 const openDrawer = async () => {
@@ -85,12 +85,12 @@ const closeDrawer = (returnFocus = false) => {
   drawerOpen.value = false;
   if (returnFocus) menuBtn.value?.focus();
 };
-const onKeydown = e => {
+const onKeydown = (e: KeyboardEvent) => {
   if (e.key === 'Escape') closeDrawer(true);
 };
 // 화면이 768px 이상으로 넓어지면 드로어 상태를 닫아 둔다 (PC 사이드바는 항상 보임)
-let wide = null;
-const onWide = e => e.matches && closeDrawer();
+let wide: MediaQueryList | null = null;
+const onWide = (e: MediaQueryListEvent) => e.matches && closeDrawer();
 onMounted(() => {
   document.addEventListener('keydown', onKeydown);
   wide = window.matchMedia?.('(min-width: 768px)') ?? null;
@@ -109,5 +109,5 @@ const tabs = computed(() => [
   { name: '샘플', to: Path.main, current: false },
 ]);
 const currentSlug = computed(() => route.params.slug ?? null);
-const byCategory = category => experiments.filter(e => e.category === category);
+const byCategory = (category: string) => experiments.filter(e => e.category === category);
 </script>

@@ -157,7 +157,7 @@ export const experiments = [
   },
 ];
 
-export const findExperiment = slug => experiments.find(e => e.slug === slug) ?? null;
+export const findExperiment = (slug: string) => experiments.find(e => e.slug === slug) ?? null;
 
 // 카테고리 목록 (배열에 나온 순서)
 export const categories = [...new Set(experiments.map(e => e.category))];

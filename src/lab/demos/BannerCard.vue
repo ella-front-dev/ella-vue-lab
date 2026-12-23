@@ -23,7 +23,7 @@
         v-if="banner.descFull"
         type="button"
         class="lab-banner-more"
-        :aria-expanded="String(open)"
+        :aria-expanded="ariaExpanded"
         :aria-controls="open ? fullId : undefined"
         @click="open = !open"
       >
@@ -36,14 +36,16 @@
   </article>
 </template>
 
-<script setup>
-import { ref, useId } from 'vue';
+<script setup lang="ts">
+import { computed, ref, useId, type PropType } from 'vue';
 import { EdsBadge, EdsButton } from '@ella-ds/vue';
-import { CERT_STATUS, toParts } from './banner-engine';
+import { CERT_STATUS, toParts, type DemoBanner } from './banner-engine';
 
-defineProps({ banner: { type: Object, required: true } });
+defineProps({ banner: { type: Object as PropType<DemoBanner>, required: true } });
 
 
 const fullId = useId();
 const open = ref(false);
+// 전환 전과 같은 값('true'·'false' 문자열)을 넘긴다
+const ariaExpanded = computed(() => String(open.value) as 'true' | 'false');
 </script>

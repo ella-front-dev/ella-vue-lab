@@ -51,7 +51,7 @@
         <ul v-if="!failed" class="lab-demo-areas">
           <li v-for="area in AREAS" :key="area.key">
             <strong>{{ area.label }}</strong>:
-            <span v-if="data[area.key]">{{ describe(area.key) }}</span>
+            <span v-if="data[area.key as AreaKey]">{{ describe(area.key) }}</span>
             <span v-else class="lab-demo-note">이 영역만 비움 (불러오지 못함)</span>
           </li>
         </ul>
@@ -60,10 +60,12 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import { EdsBadge, EdsButton, EdsSelect } from '@ella-ds/vue';
-import { AREAS, failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide } from './parallel-load';
+import { AREAS, failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide, type AreaKey, type LoadedData } from './parallel-load';
+
+type Way = '' | 'first' | 'fixed' | 'current';
 
 const MODE_OPTIONS = [
   { value: 'ok', label: '성공' },
@@ -71,16 +73,16 @@ const MODE_OPTIONS = [
   { value: 'throw', label: '네트워크 오류' },
   { value: 'slow', label: '느리게 성공' },
 ];
-const WAY_LABEL = { first: '원본 첫 구현', fixed: '원본 수정 후', current: '현재 방식' };
+const WAY_LABEL: Record<string, string> = { first: '원본 첫 구현', fixed: '원본 수정 후', current: '현재 방식' };
 const REQUIRED = AREAS.filter(a => a.required).map(a => a.key);
 
-const modes = reactive(Object.fromEntries(AREAS.map(a => [a.key, 'ok'])));
-const way = ref('');
+const modes = reactive<Record<string, string>>(Object.fromEntries(AREAS.map(a => [a.key, 'ok'])));
+const way = ref<Way>('');
 const busy = ref(false);
 const loaded = ref(false);
 const failed = ref(false);
-const failedKeys = ref([]);
-const data = ref({});
+const failedKeys = ref<string[]>([]);
+const data = ref<LoadedData>({});
 const retryCount = ref(0);
 const left = ref(false);
 
@@ -90,9 +92,10 @@ const emptyGuide = computed(() =>
   Boolean(way.value) && showsEmptyGuide({ loaded: loaded.value, failed: failed.value, jobs: data.value.jobs }, { guard: way.value !== 'first' }),
 );
 
-const describe = key => {
-  const value = data.value[key];
-  if (key === 'company') return value.name;
+// 그린 영역(data에 값이 있는 것)만 부른다
+const describe = (key: string) => {
+  if (key === 'company') return data.value.company!.name;
+  const value = data.value[key as Exclude<AreaKey, 'company'>]!;
   return value.list.length ? value.list.join(', ') : '0건';
 };
 
@@ -109,14 +112,14 @@ const load = async () => {
   busy.value = false;
 };
 
-const run = async next => {
+const run = async (next: Way) => {
   way.value = next;
   retryCount.value = 0;
   left.value = false;
   await load();
 };
 
-const onAction = async key => {
+const onAction = async (key: string) => {
   if (key === 'leave') {
     left.value = true;
     failed.value = false;

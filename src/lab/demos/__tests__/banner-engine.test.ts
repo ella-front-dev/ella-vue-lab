@@ -21,8 +21,8 @@ describe('글자 수 줄임', () => {
 
 describe('인증 상태 배너', () => {
   it('확인 대기면 버튼 비활성, 완료면 버튼 없음', () => {
-    expect(buildCertBanner('PENDING').button.disabled).toBe(true);
-    expect(buildCertBanner('APPROVED').button).toBeUndefined();
+    expect(buildCertBanner('PENDING')!.button!.disabled).toBe(true);
+    expect(buildCertBanner('APPROVED')!.button).toBeUndefined();
   });
 
   it('대상 아님이나 값이 없으면 배너 없음', () => {
@@ -32,8 +32,8 @@ describe('인증 상태 배너', () => {
 
   it('거절 사유가 길 때만 전체 사유를 준다', () => {
     const long = '가'.repeat(LIMIT.reason + 1);
-    expect(buildCertBanner('REJECTED', long).descFull).toBe(long);
-    expect(buildCertBanner('REJECTED', '짧음').descFull).toBeUndefined();
+    expect(buildCertBanner('REJECTED', long)!.descFull).toBe(long);
+    expect(buildCertBanner('REJECTED', '짧음')!.descFull).toBeUndefined();
   });
 });
 

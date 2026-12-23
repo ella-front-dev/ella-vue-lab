@@ -39,10 +39,10 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { computed, ref } from 'vue';
 import { EdsBadge, EdsSelect } from '@ella-ds/vue';
-import { PAGES, judge, resolveAfterLogin } from './login-redirect';
+import { PAGES, judge, resolveAfterLogin, type DemoMemberType, type RedirectWay } from './login-redirect';
 
 const NONE = '__none';
 const MEMBER_OPTIONS = [
@@ -62,13 +62,13 @@ const REDIRECT_OPTIONS = [
   { value: '//other.example', label: '다른 사이트 (//other.example)' },
   { value: 'https://other.example/login', label: '다른 사이트 (https://other.example/login)' },
 ];
-const WAYS = [
+const WAYS: { way: RedirectWay; label: string }[] = [
   { way: 'originalFirst', label: '원본 첫 구현' },
   { way: 'originalFixed', label: '원본 수정 후' },
   { way: 'current', label: '현재 구현' },
 ];
 
-const memberType = ref('company');
+const memberType = ref<DemoMemberType>('company');
 const from = ref(PAGES.GUEST);
 const redirect = ref(PAGES.GUEST);
 

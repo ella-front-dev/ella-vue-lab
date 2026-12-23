@@ -10,7 +10,7 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref, watch } from 'vue';
 import { EdsColorModeToggle } from '@ella-ds/vue';
 
@@ -25,7 +25,7 @@ const KEY = 'labTheme';
 const read = () => {
   try {
     const saved = localStorage.getItem(KEY);
-    return THEMES.includes(saved) ? saved : DEFAULT_THEME;
+    return THEMES.includes(saved as string) ? (saved as string) : DEFAULT_THEME;
   } catch {
     return DEFAULT_THEME;
   }

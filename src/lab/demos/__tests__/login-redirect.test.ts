@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PAGES, guestGuard, judge, resolveAfterLogin, safeRedirect } from '../login-redirect';
+import { PAGES, guestGuard, judge, resolveAfterLogin, safeRedirect, type DemoMemberType, type RedirectWay } from '../login-redirect';
 
-const go = (way, input) => resolveAfterLogin(way, { memberType: 'company', ...input });
+const go = (way: RedirectWay, input: { memberType?: DemoMemberType; redirect?: string; from?: string }) => resolveAfterLogin(way, { memberType: 'company', ...input });
 
 describe('원본 첫 구현', () => {
   it('돌아갈 주소가 로그인 전 화면이면 그대로 돌아가고 가드도 없다 (버그)', () => {

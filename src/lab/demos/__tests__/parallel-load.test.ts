@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { failDialogActions, loadAllOrNothing, loadSettled, makeFakeApi, showsEmptyGuide } from '../parallel-load';
 
 const now = () => Promise.resolve();
-const calls = modes => Object.fromEntries(Object.entries(modes).map(([k, m]) => [k, makeFakeApi(k, m, { wait: now })]));
+const calls = (modes: Record<string, string>) => Object.fromEntries(Object.entries(modes).map(([k, m]) => [k, makeFakeApi(k, m, { wait: now })]));
 
 describe('loadAllOrNothing (원본 방식)', () => {
   it('모두 성공하면 데이터를 합친다', async () => {
     const r = await loadAllOrNothing(calls({ company: 'ok', notices: 'slow' }));
     expect(r.failed).toBe(false);
-    expect(r.data.company.name).toBeTruthy();
-    expect(r.data.notices.list.length).toBe(2);
+    expect(r.data.company!.name).toBeTruthy();
+    expect(r.data.notices!.list.length).toBe(2);
   });
 
   it('선택 영역 하나만 실패해도 전체 실패이고 성공한 데이터도 버린다', async () => {
@@ -31,7 +31,7 @@ describe('loadSettled (현재 방식)', () => {
     const r = await loadSettled(calls({ company: 'ok', jobs: 'ok', notices: 'throw', talents: 'ok' }), required);
     expect(r.failed).toBe(false);
     expect(r.data.notices).toBeUndefined();
-    expect(r.data.talents.list.length).toBe(2);
+    expect(r.data.talents!.list.length).toBe(2);
     expect(r.missingOptional).toEqual(['notices']);
   });
 

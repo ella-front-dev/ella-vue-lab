@@ -15,22 +15,24 @@ export const PAGES = {
   PERSONAL_HOME: '/home',
 };
 
+export type RedirectWay = 'originalFirst' | 'originalFixed' | 'current';
+export type DemoMemberType = 'company' | 'personal';
+
 const GUEST_ONLY = [PAGES.GUEST];
 
-const pathOf = target => String(target).split(/[?#]/)[0];
+const pathOf = (target: unknown) => String(target).split(/[?#]/)[0];
 
-export const isExternal = target => typeof target === 'string' && /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(target);
+export const isExternal = (target: unknown): boolean => typeof target === 'string' && /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(target);
 
 // 현재 구현과 같은 규칙: 앱 안의 경로만 허용, 아니면 메인
-export const safeRedirect = value => (typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : PAGES.MAIN);
+export const safeRedirect = (value: unknown): string => (typeof value === 'string' && /^\/(?!\/)/.test(value) ? value : PAGES.MAIN);
 
-export const homeFor = memberType => (memberType === 'company' ? PAGES.COMPANY_HOME : PAGES.PERSONAL_HOME);
+export const homeFor = (memberType: DemoMemberType) => (memberType === 'company' ? PAGES.COMPANY_HOME : PAGES.PERSONAL_HOME);
 
 /**
  * 로그인 상태로 guestOnly 화면에 들어올 때 가드가 보내는 곳. 가드가 없으면 null(그대로 보여 줌)
- * @param {'originalFirst'|'originalFixed'|'current'} way
  */
-export const guestGuard = (way, path, memberType) => {
+export const guestGuard = (way: RedirectWay, path: string, memberType: DemoMemberType): string | null => {
   if (!GUEST_ONLY.includes(pathOf(path))) return null;
   if (way === 'originalFirst') return null;
   // 원본 수정 후: 개인 회원은 개인 홈, 그 외는 기업 홈
@@ -41,13 +43,14 @@ export const guestGuard = (way, path, memberType) => {
 
 /**
  * 로그인 직후 어디로 가는가
- * @param {'originalFirst'|'originalFixed'|'current'} way
- * @param {{ memberType: 'company'|'personal', redirect?: string, from?: string }} input from: 로그인한 화면
- * @returns {{ path: string, external: boolean, steps: string[] }}
+ * input.from: 로그인한 화면
  */
-export const resolveAfterLogin = (way, { memberType, redirect, from = PAGES.LOGIN }) => {
-  const steps = [];
-  let target;
+export const resolveAfterLogin = (
+  way: RedirectWay,
+  { memberType, redirect, from = PAGES.LOGIN }: { memberType: DemoMemberType; redirect?: string; from?: string },
+): { path: string; external: boolean; steps: string[] } => {
+  const steps: string[] = [];
+  let target: string;
 
   if (way === 'current') {
     if (redirect) {
@@ -84,9 +87,11 @@ export const resolveAfterLogin = (way, { memberType, redirect, from = PAGES.LOGI
 
 /**
  * 도착한 곳에 대한 판정 (데모 표시용)
- * @returns {{ bad: boolean, text: string }}
  */
-export const judge = ({ path, external }, { way, memberType }) => {
+export const judge = (
+  { path, external }: { path: string; external: boolean },
+  { way, memberType }: { way: RedirectWay; memberType: DemoMemberType },
+): { bad: boolean; text: string } => {
   if (external) return { bad: true, text: '다른 사이트로 나감 (열린 리다이렉트)' };
   if (isExternal(path)) return { bad: true, text: '앱 안 경로가 아닌 주소를 라우터에 넘김 (결과는 라우터에 달림, 추측)' };
   const p = pathOf(path);
