@@ -31,7 +31,7 @@
 2. `src/ds/index.js`에 `export { default as DsBadge } from './components/DsBadge.vue';`를 추가한다
 3. `src/ds/__tests__/DsBadge.test.js`를 만든다 (파일 맨 위 `// @vitest-environment jsdom`)
 4. 화면에서는 `import { DsBadge } from '@ds';`로 쓴다
-5. `npm run lint && npm run test`
+5. `pnpm lint && pnpm test`
 
 - **한계**: 토큰 사용·접두사·도메인 용어 금지는 린트로 못 잡는다(CSS 검사 도구가 필요해 의존성이 늘어난다). 지침으로 남겼다.
 
@@ -92,6 +92,6 @@
 
 **값을 바꿀 때**: 간격은 `chunkRecovery.js`의 `RELOAD_GAP_MS`(30초), 안내 문구는 `plugins/chunkRecovery.js`의 `defaultNotify`.
 
-**직접 확인하는 방법(아직 실행해 보지 못한 절차)**: `npm run build` → `npx vite preview`로 메인(`/`)을 연다 → `dist/assets/`에서 `LoginPage-*.js`를 지운다 → 메인에서 로그인 화면으로 이동한다. 한 번 새로고침되고, 30초 안에 같은 일을 반복하면 안내만 떠야 한다.
+**직접 확인하는 방법(아직 실행해 보지 못한 절차)**: `pnpm build` → `pnpm preview`로 메인(`/`)을 연다 → `dist/assets/`에서 `LoginPage-*.js`를 지운다 → 메인에서 로그인 화면으로 이동한다. 한 번 새로고침되고, 30초 안에 같은 일을 반복하면 안내만 떠야 한다.
 
 - **한계**: 위 절차를 실제 브라우저로 실행해 보지 못했다. 새 버전 감지 폴링과 서비스 워커 캐시 전략은 서버·배포 구조가 필요하거나 복잡해서 하지 않았다.

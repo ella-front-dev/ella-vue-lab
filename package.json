@@ -2,6 +2,7 @@
   "name": "ella-vue-lab",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.22.0",
   "type": "module",
   "scripts": {
     "dev": "vite serve --host --port 8080 --mode dev",

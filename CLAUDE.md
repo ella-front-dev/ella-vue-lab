@@ -3,7 +3,7 @@
 ## 프로젝트
 - 한 줄 설명: 채용 서비스 프론트엔드(PC 웹)를 직접 작성하는 실험 저장소이자 Vue 연습장. **퍼블릭으로 바뀔 수 있다**
 - 스택: Vue 3.3 + Vite 4 + ella-ds(`@ella-ds/vue`·`css`·`tokens`) + Pinia 2 + vue-router 4 + axios 1, MSW 2 (개발 모드 API 흉내). JavaScript. 백엔드 없음
-- 패키지 매니저: npm 11.19.0 — 다른 매니저로 설치하지 말 것
+- 패키지 매니저: pnpm 11.22.0 (package.json의 packageManager) — 다른 매니저로 설치하지 말 것
 - Node 24.21.0. 개발 포트 8080. 진행 상황은 `progress.md` 참고
 
 ## 비공개 참고 자료와 공개 범위
@@ -19,11 +19,11 @@
 - 커밋되는 파일(코드, 주석, 문서, 커밋 메시지)에는 참고 자료의 출처를 짐작할 수 있는 표현을 쓰지 않는다
 
 ## 명령어
-- 설치: `npm ci` (lockfile 갱신 금지)
-- 개발 서버: `npm run dev` (http://localhost:8080, `--mode dev`, MSW 켜짐. `VITE_USE_MSW=N`이면 끔)
-- 테스트: `npm run test` (Vitest 0.34.6, Vite 4에 맞춘 버전이라 올리지 말 것), `npm run test:watch`. 테스트 파일은 `src/**/*.test.js`. 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom` + `@vue/test-utils`
-- 린트: `npm run lint`. 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
-- 빌드: `npm run build` (prd), `build:dev`, `build:stg`
+- 설치: `pnpm install --frozen-lockfile` (lockfile 갱신 금지)
+- 개발 서버: `pnpm dev` (http://localhost:8080, `--mode dev`, MSW 켜짐. `VITE_USE_MSW=N`이면 끔)
+- 테스트: `pnpm test` (Vitest 0.34.6, Vite 4에 맞춘 버전이라 올리지 말 것), `pnpm test:watch`. 테스트 파일은 `src/**/*.test.js`. 컴포넌트 테스트는 파일 맨 위에 `// @vitest-environment jsdom` + `@vue/test-utils`
+- 린트: `pnpm lint`. 기준: error 0, warning 0. 타입체크 없음 (JavaScript)
+- 빌드: `pnpm build` (prd), `build:dev`, `build:stg`
 
 ## 구조
 - `src/api/useAxios.js` → `src/composable/actions/*` → 화면. 응답 `{ code, msg, data }`, 성공 `0000`
@@ -65,7 +65,7 @@
 - `.env`, 키, 토큰을 읽거나 출력하지 말 것. `.env`, `.env.dev/stg/prd`에는 더미 값(`xxx`, `localhost`)만 넣어 커밋한다. 실제 값은 `.env.local`에만. 예외: `reviewer`는 더미 값인지 확인하려고 env의 diff를 볼 수 있다
 - **`_doc/`의 코드·CSS·lockfile을 커밋 대상 파일에 복사하지 말 것.** 한 번 커밋하면 지워도 기록에 남는다
 - 회사·서비스 이름, 실제 도메인·IP, 키 값, 사람 이름을 넣지 말 것
-- 패키지 매니저를 바꾸거나 lockfile을 함부로 갱신하지 말 것 (`npm update`, `npm audit fix`, `@latest` 금지)
+- 패키지 매니저를 바꾸거나 lockfile을 함부로 갱신하지 말 것 (`pnpm update`, `pnpm audit --fix`, `@latest` 금지)
 - 커밋 메시지·PR 설명에 `Co-Authored-By`, "Generated with" 같은 AI 표기를 넣지 말 것
 
 ## 작업 방식
