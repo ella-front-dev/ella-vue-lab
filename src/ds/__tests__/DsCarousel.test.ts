@@ -118,4 +118,43 @@ describe('DsCarousel', () => {
     await vi.advanceTimersByTimeAsync(1000);
     expect(wrapper.emitted('change')).toEqual([[1]]);
   });
+
+  it('마지막 다음은 맨 뒤 첫 장 복제본으로 이어 넘기고, 전환이 끝나면 진짜 첫 장으로 바꾼다', async () => {
+    const wrapper = make({ autoplay: false });
+    const track = wrapper.find('.ds-carousel-track');
+    const clone = wrapper.find('.ds-carousel-clone');
+    expect(clone.text()).toBe('1');
+    expect(clone.attributes('aria-hidden')).toBe('true');
+    const [prev, next] = wrapper.findAll('.ds-carousel-btn');
+    await prev.trigger('click');
+    await next.trigger('click');
+    expect(wrapper.find('.ds-carousel-page').text()).toBe('1/3');
+    expect(track.attributes('style')).toContain('translateX(-300%)');
+    await track.trigger('transitionend');
+    await vi.runAllTimersAsync();
+    expect(track.attributes('style')).toContain('translateX(-0%)');
+  });
+
+  it('첫 장에서 이전은 복제본 위치를 거쳐 마지막 장으로 움직인다', async () => {
+    const wrapper = make({ autoplay: false });
+    const track = wrapper.find('.ds-carousel-track');
+    await wrapper.findAll('.ds-carousel-btn')[0].trigger('click');
+    await vi.runAllTimersAsync();
+    expect(wrapper.find('.ds-carousel-page').text()).toBe('3/3');
+    expect(track.attributes('style')).toContain('translateX(-200%)');
+  });
+
+  it('전환 끝 이벤트 없이 다시 넘겨도, 빠르게 연달아 눌러도 위치가 쪽 번호와 맞는다', async () => {
+    const wrapper = make({ autoplay: false });
+    const track = wrapper.find('.ds-carousel-track');
+    const [prev, next] = wrapper.findAll('.ds-carousel-btn');
+    await prev.trigger('click');
+    await next.trigger('click');
+    await next.trigger('click');
+    await prev.trigger('click');
+    await prev.trigger('click');
+    await vi.runAllTimersAsync();
+    expect(wrapper.find('.ds-carousel-page').text()).toBe('3/3');
+    expect(track.attributes('style')).toContain('translateX(-200%)');
+  });
 });
