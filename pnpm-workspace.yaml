@@ -2,3 +2,7 @@ allowBuilds:
   esbuild: true
   msw: false
   vue-demi: true
+minimumReleaseAgeExclude:
+  - '@ella-ds/css@0.2.0'
+  - '@ella-ds/tokens@0.2.0'
+  - '@ella-ds/vue@0.2.0'

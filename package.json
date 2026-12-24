@@ -16,9 +16,9 @@
     "lint": "eslint . --ext .vue,.ts,.js,.cjs,.mjs --ignore-path .gitignore"
   },
   "dependencies": {
-    "@ella-ds/css": "file:.ds-packs/ella-ds-css.tgz",
-    "@ella-ds/tokens": "file:.ds-packs/ella-ds-tokens.tgz",
-    "@ella-ds/vue": "file:.ds-packs/ella-ds-vue.tgz",
+    "@ella-ds/css": "^0.2.0",
+    "@ella-ds/tokens": "^0.2.0",
+    "@ella-ds/vue": "^0.2.0",
     "@mdi/js": "^7.4.47",
     "axios": "^1.8.4",
     "pinia": "^2.1.3",

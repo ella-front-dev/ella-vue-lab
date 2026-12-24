@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@ella-ds/css':
-        specifier: file:.ds-packs/ella-ds-css.tgz
-        version: file:.ds-packs/ella-ds-css.tgz
+        specifier: ^0.2.0
+        version: 0.2.0
       '@ella-ds/tokens':
-        specifier: file:.ds-packs/ella-ds-tokens.tgz
-        version: file:.ds-packs/ella-ds-tokens.tgz
+        specifier: ^0.2.0
+        version: 0.2.0
       '@ella-ds/vue':
-        specifier: file:.ds-packs/ella-ds-vue.tgz
-        version: file:.ds-packs/ella-ds-vue.tgz(vue@3.5.44(typescript@5.3.3))
+        specifier: ^0.2.0
+        version: 0.2.0(vue@3.5.44(typescript@5.3.3))
       '@mdi/js':
         specifier: ^7.4.47
         version: 7.4.47
@@ -101,17 +101,14 @@ packages:
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
 
-  '@ella-ds/css@file:.ds-packs/ella-ds-css.tgz':
-    resolution: {integrity: sha512-FKPQ565f2wkvYZTCcRlPI458KEvToILqO0rPDDNnF7kjgKvuSp9UbXZdEfNiWkn5vilELYeLE4w8sHrl++Libw==, tarball: file:.ds-packs/ella-ds-css.tgz}
-    version: 0.2.0-dev
+  '@ella-ds/css@0.2.0':
+    resolution: {integrity: sha512-d1q1LM5zpyWSiw0In3I2DD14R2eTIPQANm7DsGVn1TeaT+FHWnTuMS+BKASTM9fce9PG7NiqKEAD0SEZKL0vsA==}
 
-  '@ella-ds/tokens@file:.ds-packs/ella-ds-tokens.tgz':
-    resolution: {integrity: sha512-bc/PBRdfRvqIJdYwNnda4E/RpBgrqES4MSd5VCZ6yHXTMkNy49pbiASlfs2RHCXesTYFa5PrSSajKSoTLzgOGA==, tarball: file:.ds-packs/ella-ds-tokens.tgz}
-    version: 0.2.0-dev
+  '@ella-ds/tokens@0.2.0':
+    resolution: {integrity: sha512-XeKSlBf60lO9Xpxn5DT03I1P2NJ0/pRq+NPUXdSVuEiUg7LlAxpA+Fdh21tJsxmMpAjVrRwSyUmSU6hnRhH+3A==}
 
-  '@ella-ds/vue@file:.ds-packs/ella-ds-vue.tgz':
-    resolution: {integrity: sha512-kGzCnPVR6Xfz4VuHLMEoXJgBVJ44yJIL5HbumolBlsLp3BYjZYd1DDXvJiPw7NHFZRd7zttRSY09VHj8b9EYNQ==, tarball: file:.ds-packs/ella-ds-vue.tgz}
-    version: 0.2.0-dev
+  '@ella-ds/vue@0.2.0':
+    resolution: {integrity: sha512-XC4zcCQYxd6AyrOrhmjUxSMufnk63pmJeQviNmAqbneDBV9vKu8pzgjj0jNcKDmzV6RkrwmqMTLYHQdirHzhaw==}
     peerDependencies:
       vue: ^3.3.4
 
@@ -1748,11 +1745,11 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@ella-ds/css@file:.ds-packs/ella-ds-css.tgz': {}
+  '@ella-ds/css@0.2.0': {}
 
-  '@ella-ds/tokens@file:.ds-packs/ella-ds-tokens.tgz': {}
+  '@ella-ds/tokens@0.2.0': {}
 
-  '@ella-ds/vue@file:.ds-packs/ella-ds-vue.tgz(vue@3.5.44(typescript@5.3.3))':
+  '@ella-ds/vue@0.2.0(vue@3.5.44(typescript@5.3.3))':
     dependencies:
       vue: 3.5.44(typescript@5.3.3)
 
